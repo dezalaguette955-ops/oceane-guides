@@ -13,6 +13,7 @@
             --encre-profonde: #1E1815;
             --corail-velours: #D9785F;
             --or-champagne: #C99E57;
+            --bordeaux: #9E2A47;
             --font-serif: "Georgia", "Times New Roman", serif;
             --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
             --shadow-soft: 0 10px 30px rgba(30, 24, 21, 0.05);
@@ -195,6 +196,8 @@
         .pricing-card ul { list-style: none; text-align: left; margin: 20px 0; font-size: 0.9rem; }
         .pricing-card ul li { margin-bottom: 10px; padding-left: 20px; position: relative; }
         .pricing-card ul li::before { content: '✦'; position: absolute; left: 0; color: var(--or-champagne); }
+        .badge-offre { display: none; background: var(--or-champagne); color: var(--blanc-pur); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-top: 10px; }
+        .badge-offre.active { display: inline-block; }
 
         /* ================= FAQ ================= */
         .faq-section { padding: 80px 0; background: var(--papier-creme); }
@@ -235,8 +238,6 @@
         .avatar-selector { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
         .avatar-option { width: 40px; height: 40px; border-radius: 50%; background: var(--rose-poudre); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
         .avatar-option.selected { border-color: var(--or-champagne); background: var(--blanc-pur); }
-        .wishlist-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--rose-poudre); border-radius: 8px; margin-bottom: 8px; }
-        .wishlist-item button { padding: 5px 15px; border-radius: 20px; border: 1px solid var(--or-champagne); background: transparent; font-size: 0.8rem; }
 
         /* ================= ESPACE CLIENT / AUTEURS ================= */
         .espace-section { padding: 80px 0; }
@@ -471,7 +472,7 @@
         </div>
     </section>
 
-    <!-- STUDIO BERCEUSES RÉEL -->
+    <!-- STUDIO BERCEUSES -->
     <section id="berceuses" class="berceuses-section">
         <div class="container">
             <h2 class="text-center section-title" data-i18n="berceuses_title">Studio Berceuses Bébé & Veilleuse Nocturne</h2>
@@ -480,13 +481,15 @@
             <div class="berceuse-player">
                 <h3 data-i18n="berceuse_player_title">Lecteur de Berceuses</h3>
                 <div class="timer" id="berceuse-timer">30:00</div>
-                <div class="controls">
-                    <button id="btn-mode-musique" class="active" data-i18n="mode_musique">🎵 Boîte à Musique Douce</button>
-                    <button id="btn-mode-voix" data-i18n="mode_voix">🎤 Voix Féminine Douce + Mélodie</button>
-                    <button id="btn-mode-choeur" data-i18n="mode_choeur">✨ Chœur Doux & Harpe Cristal</button>
+                <div class="controls" id="berceuse-modes">
+                    <button id="btn-mode-musique" class="active" data-mode="musique" data-i18n="mode_musique">🎵 Mélodie Berceuse Douce</button>
+                    <button id="btn-mode-chant" data-mode="chant" data-i18n="mode_chant">🎤 Voix Chantée Mélodique</button>
+                    <button id="btn-mode-parole" data-mode="parole" data-i18n="mode_parole">🗣️ Voix Parlée Très Douce + Mélodie</button>
+                    <button id="btn-mode-choeur" data-mode="choeur" data-i18n="mode_choeur">✨ Chœur d'Enfants & Harpe Cristal</button>
                 </div>
                 <div class="controls" style="margin-top: 20px;">
                     <button id="btn-play-berceuse" data-i18n="btn_play">▶️ Lecture</button>
+                    <button id="btn-pause-berceuse" data-i18n="btn_pause">⏸️ Pause</button>
                     <button id="btn-stop-berceuse" data-i18n="btn_stop">⏹️ Arrêter</button>
                     <select id="berceuse-duration" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
                         <option value="30">30 minutes</option>
@@ -519,7 +522,7 @@
         </div>
     </section>
 
-    <!-- TARIFS -->
+    <!-- TARIFS AVEC BADGE 2 MOIS OFFERTS -->
     <section id="tarifs" class="pricing-section container">
         <h2 class="text-center section-title" data-i18n="tarifs_title">Tarifs & VIP</h2>
         <p class="text-center section-subtitle" data-i18n="tarifs_sub">Choisissez l'abonnement qui vous correspond.</p>
@@ -543,6 +546,7 @@
             <div class="pricing-card premium">
                 <h3 data-i18n="plan_or">Pass Lecteur Or</h3>
                 <div class="price" data-price-mois="6500" data-price-an="62000">6 500 FCFA / mois</div>
+                <span class="badge-offre" id="badge-or">✨ 2 mois offerts inclus</span>
                 <ul>
                     <li data-i18n="plan_or_1">Livre Audio Doux illimité</li>
                     <li data-i18n="plan_or_2">Mode Hors-Ligne sécurisé</li>
@@ -556,6 +560,7 @@
             <div class="pricing-card">
                 <h3 data-i18n="plan_famille">Pass Famille Royale</h3>
                 <div class="price" data-price-mois="10900" data-price-an="99000">10 900 FCFA / mois</div>
+                <span class="badge-offre" id="badge-famille">✨ 2 mois offerts inclus</span>
                 <ul>
                     <li data-i18n="plan_famille_1">Tout le catalogue illimité</li>
                     <li data-i18n="plan_famille_2">Cahiers de Coloriage illimités</li>
@@ -608,7 +613,7 @@
         </div>
     </section>
 
-    <!-- FONDATRICE AVEC MOTS-CLÉS EN GRAS -->
+    <!-- FONDATRICE AVEC 7 EXPRESSIONS EN GRAS BORDEAUX -->
     <section id="fondatrice" class="fondatrice-section container">
         <div class="fondatrice-container">
             <div class="fondatrice-img">
@@ -617,7 +622,7 @@
             <div class="fondatrice-text">
                 <h2 data-i18n="fondatrice_title">La Fondatrice</h2>
                 <p>
-                    Je suis Oceane Deza Laguette, <strong style="font-weight:800; color:#1E1815;">créatrice digitale</strong>, <strong style="font-weight:800; color:#1E1815;">autrice</strong> et <strong style="font-weight:800; color:#1E1815;">fondatrice de la maison d'édition indépendante Oceane Guides</strong>. Passionnée par la <strong style="font-weight:800; color:#1E1815;">transmission du savoir</strong>, l'<strong style="font-weight:800; color:#1E1815;">entrepreneuriat numérique</strong> et la <strong style="font-weight:800; color:#1E1815;">créativité sous toutes ses formes</strong>, j'ai imaginé Oceane Guides avec une conviction simple : le savoir et l'inspiration doivent être <strong style="font-weight:800; color:#1E1815;">accessibles</strong>, <strong style="font-weight:800; color:#1E1815;">lumineux</strong> et <strong style="font-weight:800; color:#1E1815;">utiles à toute la famille</strong>, des plus petits aux plus grands. À travers cette plateforme internationale, je conçois des <strong style="font-weight:800; color:#1E1815;">guides pratiques</strong>, des <strong style="font-weight:800; color:#1E1815;">contes illustrés</strong>, des <strong style="font-weight:800; color:#1E1815;">carnets de recettes</strong> et des <strong style="font-weight:800; color:#1E1815;">ressources digitales</strong> pensées pour accompagner les enfants dans leur éveil et aider les adultes à développer leurs projets, leur cuisine et leur quotidien. J'offre également aux <strong style="font-weight:800; color:#1E1815;">auteurs indépendants du monde entier</strong> un espace d'édition <strong style="font-weight:800; color:#1E1815;">libre</strong>, <strong style="font-weight:800; color:#1E1815;">équitable</strong> et <strong style="font-weight:800; color:#1E1815;">sécurisé</strong>.
+                    Je suis Oceane Deza Laguette, <strong style="font-weight:800; color:#9E2A47;">créatrice digitale</strong>, <strong style="font-weight:800; color:#9E2A47;">autrice</strong> et <strong style="font-weight:800; color:#9E2A47;">fondatrice de la maison d'édition indépendante Oceane Guides</strong>. Passionnée par la transmission du savoir, l'entrepreneuriat numérique et la <strong style="font-weight:800; color:#9E2A47;">créativité sous toutes ses formes</strong>, j'ai imaginé Oceane Guides avec une conviction simple : le savoir et l'inspiration doivent être <strong style="font-weight:800; color:#9E2A47;">accessibles, lumineux et utiles à toute la famille</strong>, des plus petits aux plus grands. À travers cette plateforme internationale, je conçois des guides pratiques, des contes illustrés, des carnets de recettes et des ressources digitales pensées pour accompagner les enfants dans leur éveil et aider les adultes à développer leurs projets, leur cuisine et leur quotidien. J'offre également aux <strong style="font-weight:800; color:#9E2A47;">auteurs indépendants du monde entier</strong> un espace d'édition <strong style="font-weight:800; color:#9E2A47;">libre, équitable et sécurisé</strong>.
                 </p>
                 <div class="fondatrice-contacts">
                     <span>@oceane_apps</span>
@@ -628,7 +633,7 @@
         </div>
     </section>
 
-    <!-- COMMUNAUTE AVEC SALONS INTERACTIFS -->
+    <!-- COMMUNAUTE -->
     <section id="communaute" class="communaute-section">
         <div class="container">
             <h2 class="text-center section-title" data-i18n="commu_title">Communauté</h2>
@@ -653,13 +658,11 @@
         </div>
     </section>
 
-    <!-- SALON DE DISCUSSION (MODALE) -->
+    <!-- MODALE SALON -->
     <div class="modal-overlay" id="modal-salon">
         <div class="modal-content" style="max-width: 800px;">
             <button class="modal-close" onclick="closeModal('modal-salon')">×</button>
-            <div id="salon-content">
-                <!-- Injecté par JS -->
-            </div>
+            <div id="salon-content"></div>
         </div>
     </div>
 
@@ -786,13 +789,16 @@
         </div>
     </div>
 
+    <!-- MODALE ADMIN AVEC ANTI-INTRUSION -->
     <div class="modal-overlay" id="modal-admin">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal('modal-admin')">×</button>
             <h2 data-i18n="admin_title">Accès Administrateur</h2>
             <p data-i18n="admin_desc">Veuillez saisir votre Code PIN secret pour accéder au tableau de bord.</p>
             <input type="password" id="admin-pin" placeholder="Code PIN" maxlength="6">
+            <p id="admin-error" style="color: red; font-size: 0.85rem; margin-bottom: 10px; display: none;">Code PIN incorrect. Tentative <span id="attempt-count">1</span>/3.</p>
             <button class="btn-primary" style="width: 100%;" onclick="verifyAdmin()" data-i18n="admin_btn">Déverrouiller</button>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: #999;">Code PIN par défaut : 2026 (modifiable dans les paramètres)</p>
         </div>
     </div>
 
@@ -856,7 +862,7 @@
         </div>
     </div>
 
-    <!-- TABLEAU DE BORD ADMIN EN PLEIN ÉCRAN -->
+    <!-- TABLEAU DE BORD ADMIN PRESTIGE -->
     <div class="admin-dashboard" id="admin-dashboard">
         <div class="admin-sidebar">
             <h2>⚙️ Admin Oceane</h2>
@@ -871,7 +877,7 @@
             <button onclick="closeAdminDashboard()" style="background: transparent; border: 1px solid var(--or-champagne); color: var(--or-champagne);">🛍️ Voir la boutique</button>
         </div>
         <div class="admin-main">
-            <!-- Panneau Radar -->
+            <!-- Panneau Radar avec faisceau animé -->
             <div class="admin-panel active" id="panel-radar">
                 <h3>📡 Radar de Détection 360° & Bouclier Sentinelle</h3>
                 <div class="admin-card">
@@ -879,15 +885,20 @@
                         <canvas id="radar-canvas" width="400" height="400" class="radar-canvas"></canvas>
                     </div>
                     <div style="text-align: center; margin-top: 20px;">
-                        <button class="btn-primary" onclick="runRadarScan()">🔄 Lancer un Scan Manuel</button>
+                        <button class="btn-primary" onclick="runRadarScan()">🔄 Lancer un Scan Complet Maintenant</button>
                         <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">Scan automatique toutes les heures. Alertes envoyées à Oceaneguides@gmail.com en cas de problème.</p>
                     </div>
                 </div>
                 <div class="admin-card">
-                    <h4>Journal des Alertes</h4>
+                    <h4>Journal de Sécurité en Direct</h4>
                     <div id="radar-log" style="max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; background: #f9f9f9; padding: 10px; border-radius: 8px;">
                         <p>[INFO] Système initialisé. En attente de scan...</p>
                     </div>
+                </div>
+                <div class="admin-card">
+                    <h4>Changer le Code PIN Administrateur</h4>
+                    <input type="password" id="new-pin" placeholder="Nouveau Code PIN (4-6 chiffres)" maxlength="6" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                    <button class="btn-outline" onclick="changePin()">💾 Mettre à jour le Code PIN</button>
                 </div>
             </div>
 
@@ -1047,6 +1058,8 @@
         let currentLang = "fr";
         let cart = [];
         let defiParticipants = [];
+        let adminPin = "2026";
+        let adminAttempts = 0;
 
         // ================= TRADUCTIONS =================
         const translations = {
@@ -1071,8 +1084,8 @@
                 atelier_books_title: "Nos Cahiers Magiques", btn_colorier: "Colorier ce cahier",
                 tool_crayon: "✏️ Crayon", tool_pinceau: "🖌️ Pinceau", tool_paillette: "✨ Pailleté", tool_gomme: "🧽 Gomme", btn_download_coloriage: "Télécharger mon œuvre",
                 berceuses_title: "Studio Berceuses Bébé & Veilleuse Nocturne", berceuses_sub: "Des mélodies apaisantes pour endormir bébé en douceur.",
-                berceuse_player_title: "Lecteur de Berceuses", mode_musique: "🎵 Boîte à Musique Douce", mode_voix: "🎤 Voix Féminine Douce + Mélodie", mode_choeur: "✨ Chœur Doux & Harpe Cristal",
-                btn_play: "▶️ Lecture", btn_stop: "⏹️ Arrêter",
+                berceuse_player_title: "Lecteur de Berceuses", mode_musique: "🎵 Mélodie Berceuse Douce", mode_chant: "🎤 Voix Chantée Mélodique", mode_parole: "🗣️ Voix Parlée Très Douce + Mélodie", mode_choeur: "✨ Chœur d'Enfants & Harpe Cristal",
+                btn_play: "▶️ Lecture", btn_pause: "⏸️ Pause", btn_stop: "⏹️ Arrêter",
                 berceuse_custom_title: "Créez une berceuse personnalisée", btn_creer_berceuse: "Créer ma Berceuse",
                 veilleuse_title: "Veilleuse Ciel Étoilé", btn_activer_veilleuse: "Activer la Veilleuse",
                 tarifs_title: "Tarifs & VIP", tarifs_sub: "Choisissez l'abonnement qui vous correspond.", tarifs_mois: "Mensuel", tarifs_an: "Annuel (-20%)",
@@ -1133,8 +1146,8 @@
                 atelier_books_title: "Our Magic Books", btn_colorier: "Color this book",
                 tool_crayon: "✏️ Pencil", tool_pinceau: "🖌️ Brush", tool_paillette: "✨ Glitter", tool_gomme: "🧽 Eraser", btn_download_coloriage: "Download my artwork",
                 berceuses_title: "Baby Lullaby Studio & Night Light", berceuses_sub: "Soothing melodies to gently lull baby to sleep.",
-                berceuse_player_title: "Lullaby Player", mode_musique: "🎵 Soft Music Box", mode_voix: "🎤 Soft Female Voice + Melody", mode_choeur: "✨ Sweet Choir & Crystal Harp",
-                btn_play: "▶️ Play", btn_stop: "⏹️ Stop",
+                berceuse_player_title: "Lullaby Player", mode_musique: "🎵 Soft Music Box Melody", mode_chant: "🎤 Melodic Sung Voice", mode_parole: "🗣️ Very Soft Spoken Voice + Melody", mode_choeur: "✨ Children's Choir & Crystal Harp",
+                btn_play: "▶️ Play", btn_pause: "⏸️ Pause", btn_stop: "⏹️ Stop",
                 berceuse_custom_title: "Create a personalized lullaby", btn_creer_berceuse: "Create my Lullaby",
                 veilleuse_title: "Starry Sky Night Light", btn_activer_veilleuse: "Activate Night Light",
                 tarifs_title: "Pricing & VIP", tarifs_sub: "Choose the subscription that suits you.", tarifs_mois: "Monthly", tarifs_an: "Annual (-20%)",
@@ -1229,6 +1242,21 @@
                     }
                 }
             });
+        }
+
+        // ================= BADGE 2 MOIS OFFERTS =================
+        function toggleBadges() {
+            const period = document.querySelector(".pricing-toggle .active").getAttribute("data-period");
+            const badgeOr = document.getElementById("badge-or");
+            const badgeFamille = document.getElementById("badge-famille");
+            
+            if (period === "an") {
+                badgeOr.classList.add("active");
+                badgeFamille.classList.add("active");
+            } else {
+                badgeOr.classList.remove("active");
+                badgeFamille.classList.remove("active");
+            }
         }
 
         // ================= CATALOGUE =================
@@ -1490,13 +1518,14 @@
             link.click();
         });
 
-        // ================= BERCEUSES RÉELLES =================
+        // ================= BERCEUSES (ARRÊT INSTANTANÉ) =================
         let audioContext = null;
         let currentOscillators = [];
         let berceuseInterval = null;
         let berceuseTimerInterval = null;
         let berceuseTimeLeft = 1800; // 30 min en secondes
         let currentMode = "musique";
+        let isPlaying = false;
 
         function initAudio() {
             if (!audioContext) {
@@ -1507,62 +1536,124 @@
             }
         }
 
-        function playNote(freq, duration, type = "sine", volume = 0.1) {
+        function playNote(freq, duration, type = "sine", volume = 0.1, startTime = null) {
             if (!audioContext) return;
             const osc = audioContext.createOscillator();
             const gain = audioContext.createGain();
             osc.type = type;
             osc.frequency.value = freq;
-            gain.gain.setValueAtTime(volume, audioContext.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+            const t = startTime !== null ? startTime : audioContext.currentTime;
+            gain.gain.setValueAtTime(volume, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
             osc.connect(gain);
             gain.connect(audioContext.destination);
-            osc.start(audioContext.currentTime);
-            osc.stop(audioContext.currentTime + duration);
+            osc.start(t);
+            osc.stop(t + duration);
             currentOscillators.push(osc);
         }
 
-        function playMelodyLoop(notes, duration, type = "sine", volume = 0.1) {
-            stopAllAudio();
-            const play = () => {
-                notes.forEach((freq, index) => {
-                    setTimeout(() => {
-                        if (berceuseInterval) playNote(freq, duration, type, volume);
-                    }, index * duration * 1000);
-                });
+        // Mode 1 : Mélodie Berceuse Douce (Instrumentale) - Boîte à musique 56 BPM
+        function playModeMusique() {
+            const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 698.46, 659.25, 587.33];
+            const bpm = 56;
+            const beatDuration = 60 / bpm;
+            let index = 0;
+            
+            const playNext = () => {
+                if (!isPlaying || currentMode !== "musique") return;
+                playNote(notes[index % notes.length], beatDuration * 0.8, "sine", 0.08);
+                index++;
+                berceuseInterval = setTimeout(playNext, beatDuration * 1000);
             };
-            play();
-            berceuseInterval = setInterval(play, notes.length * duration * 1000);
+            playNext();
         }
 
-        function playVoiceMelody() {
+        // Mode 2 : Voix Chantée Mélodique (Web Audio API formant vocal doux)
+        function playModeChant() {
+            const notes = [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 261.63];
+            const bpm = 56;
+            const beatDuration = 60 / bpm;
+            let index = 0;
+            
+            const playNext = () => {
+                if (!isPlaying || currentMode !== "chant") return;
+                const freq = notes[index % notes.length];
+                // Simulation d'une voix chantée avec modulation douce
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = "sine";
+                osc.frequency.value = freq;
+                // Ajout d'un vibrato doux
+                const lfo = audioContext.createOscillator();
+                const lfoGain = audioContext.createGain();
+                lfo.frequency.value = 5;
+                lfoGain.gain.value = 3;
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+                lfo.start();
+                gain.gain.setValueAtTime(0.06, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + beatDuration * 0.9);
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                osc.start();
+                osc.stop(audioContext.currentTime + beatDuration * 0.9);
+                currentOscillators.push(osc, lfo);
+                index++;
+                berceuseInterval = setTimeout(playNext, beatDuration * 1000);
+            };
+            playNext();
+        }
+
+        // Mode 3 : Voix Parlée Très Douce + Mélodie
+        function playModeParole() {
             if ('speechSynthesis' in window) {
                 const text = "Dors mon bébé, les étoiles veillent sur toi. Ferme les yeux, la nuit est douce et belle. Dors mon bébé, dans mes bras, le monde est calme et paisible.";
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = "fr-FR";
-                utterance.rate = 0.7;
-                utterance.pitch = 1.2;
+                utterance.rate = 0.72;
+                utterance.pitch = 1.15;
+                utterance.volume = 0.8;
                 window.speechSynthesis.speak(utterance);
-                setTimeout(playVoiceMelody, 15000);
             }
+            // Fond musical doux
+            const notes = [261.63, 293.66, 329.63, 349.23, 392.00, 349.23, 329.63, 293.66];
+            const bpm = 56;
+            const beatDuration = 60 / bpm;
+            let index = 0;
+            
+            const playNext = () => {
+                if (!isPlaying || currentMode !== "parole") return;
+                playNote(notes[index % notes.length], beatDuration * 0.9, "sine", 0.05);
+                index++;
+                berceuseInterval = setTimeout(playNext, beatDuration * 1000);
+            };
+            playNext();
         }
 
-        function playChoeurCristal() {
-            stopAllAudio();
-            const notes = [523.25, 659.25, 783.99, 1046.50];
-            const play = () => {
-                notes.forEach((freq, index) => {
-                    setTimeout(() => {
-                        if (berceuseInterval) playNote(freq, 1.5, "sine", 0.08);
-                    }, index * 400);
-                });
+        // Mode 4 : Chœur Doux d'Enfants + Harpe Cristal
+        function playModeChoeur() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 523.25, 440.00];
+            const bpm = 56;
+            const beatDuration = 60 / bpm;
+            let index = 0;
+            
+            const playNext = () => {
+                if (!isPlaying || currentMode !== "choeur") return;
+                const freq = notes[index % notes.length];
+                // Harmoniques cristallines (harpe)
+                playNote(freq, beatDuration * 0.6, "sine", 0.06);
+                playNote(freq * 2, beatDuration * 0.4, "sine", 0.03);
+                playNote(freq * 3, beatDuration * 0.3, "sine", 0.015);
+                index++;
+                berceuseInterval = setTimeout(playNext, beatDuration * 1000);
             };
-            play();
-            berceuseInterval = setInterval(play, 2000);
+            playNext();
         }
 
         function stopAllAudio() {
+            isPlaying = false;
             if (berceuseInterval) {
+                clearTimeout(berceuseInterval);
                 clearInterval(berceuseInterval);
                 berceuseInterval = null;
             }
@@ -1576,6 +1667,7 @@
         }
 
         function updateBerceuseTimer() {
+            if (!isPlaying) return;
             const minutes = Math.floor(berceuseTimeLeft / 60);
             const seconds = berceuseTimeLeft % 60;
             document.getElementById("berceuse-timer").innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
@@ -1588,21 +1680,28 @@
         function startBerceuse() {
             initAudio();
             stopBerceuse();
+            isPlaying = true;
             const duration = parseInt(document.getElementById("berceuse-duration").value);
             berceuseTimeLeft = duration * 60;
             
-            if (currentMode === "musique") {
-                playMelodyLoop([261.63, 293.66, 329.63, 349.23, 392.00, 349.23, 329.63, 293.66], 1.2, "sine", 0.08);
-            } else if (currentMode === "voix") {
-                playVoiceMelody();
-            } else if (currentMode === "choeur") {
-                playChoeurCristal();
-            }
+            if (currentMode === "musique") playModeMusique();
+            else if (currentMode === "chant") playModeChant();
+            else if (currentMode === "parole") playModeParole();
+            else if (currentMode === "choeur") playModeChoeur();
             
             berceuseTimerInterval = setInterval(updateBerceuseTimer, 1000);
         }
 
+        function pauseBerceuse() {
+            stopAllAudio();
+            if (berceuseTimerInterval) {
+                clearInterval(berceuseTimerInterval);
+                berceuseTimerInterval = null;
+            }
+        }
+
         function stopBerceuse() {
+            isPlaying = false;
             stopAllAudio();
             if (berceuseTimerInterval) {
                 clearInterval(berceuseTimerInterval);
@@ -1613,41 +1712,49 @@
         }
 
         document.getElementById("btn-play-berceuse").addEventListener("click", startBerceuse);
+        document.getElementById("btn-pause-berceuse").addEventListener("click", pauseBerceuse);
         document.getElementById("btn-stop-berceuse").addEventListener("click", stopBerceuse);
 
-        document.getElementById("btn-mode-musique").addEventListener("click", function() {
-            currentMode = "musique";
-            document.querySelectorAll(".berceuse-player .controls button").forEach(b => b.classList.remove("active-mode"));
-            this.classList.add("active-mode");
-            if (berceuseTimerInterval) startBerceuse();
-        });
-
-        document.getElementById("btn-mode-voix").addEventListener("click", function() {
-            currentMode = "voix";
-            document.querySelectorAll(".berceuse-player .controls button").forEach(b => b.classList.remove("active-mode"));
-            this.classList.add("active-mode");
-            if (berceuseTimerInterval) startBerceuse();
-        });
-
-        document.getElementById("btn-mode-choeur").addEventListener("click", function() {
-            currentMode = "choeur";
-            document.querySelectorAll(".berceuse-player .controls button").forEach(b => b.classList.remove("active-mode"));
-            this.classList.add("active-mode");
-            if (berceuseTimerInterval) startBerceuse();
+        document.querySelectorAll("#berceuse-modes button").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll("#berceuse-modes button").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                currentMode = this.getAttribute("data-mode");
+                if (isPlaying) startBerceuse();
+            });
         });
 
         function createCustomBerceuse() {
             const name = document.getElementById("baby-name").value;
             const theme = document.getElementById("berceuse-theme").value;
             if (!name) { alert("Veuillez entrer le prénom du bébé."); return; }
+            stopBerceuse();
+            initAudio();
             if ('speechSynthesis' in window) {
                 const utterance = new SpeechSynthesisUtterance(`Berceuse personnalisée pour ${name}. Douce nuit, ${name}, les étoiles veillent sur toi.`);
                 utterance.lang = "fr-FR";
-                utterance.rate = 0.7;
-                utterance.pitch = 1.2;
+                utterance.rate = 0.72;
+                utterance.pitch = 1.15;
                 window.speechSynthesis.speak(utterance);
             }
-            playMelodyLoop([261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63, 220.00], 1.0, "sine", 0.06);
+            const melodies = {
+                lune: [329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 261.63],
+                savane: [220.00, 261.63, 293.66, 349.23, 293.66, 261.63, 220.00, 196.00],
+                ocean: [174.61, 196.00, 220.00, 261.63, 220.00, 196.00, 174.61, 146.83],
+                nuage: [261.63, 293.66, 329.63, 392.00, 329.63, 293.66, 261.63, 220.00]
+            };
+            const notes = melodies[theme];
+            const bpm = 56;
+            const beatDuration = 60 / bpm;
+            let index = 0;
+            isPlaying = true;
+            const playNext = () => {
+                if (!isPlaying) return;
+                playNote(notes[index % notes.length], beatDuration * 0.8, "sine", 0.06);
+                index++;
+                berceuseInterval = setTimeout(playNext, beatDuration * 1000);
+            };
+            playNext();
         }
 
         // ================= VEILLEUSE =================
@@ -1763,7 +1870,12 @@
         // ================= EVENEMENTS =================
         document.getElementById("accessibility-btn").addEventListener("click", () => openModal("modal-accessibility"));
         document.getElementById("app-btn").addEventListener("click", () => openModal("modal-app"));
-        document.getElementById("admin-btn").addEventListener("click", () => openModal("modal-admin"));
+        document.getElementById("admin-btn").addEventListener("click", () => {
+            adminAttempts = 0;
+            document.getElementById("admin-error").style.display = "none";
+            document.getElementById("admin-pin").value = "";
+            openModal("modal-admin");
+        });
         document.getElementById("cart-btn").addEventListener("click", () => openModal("modal-cart"));
         document.getElementById("oracle-btn").addEventListener("click", () => { drawOracle(); openModal("modal-oracle"); });
         document.getElementById("ai-bubble-btn").addEventListener("click", toggleAIChat);
@@ -1779,16 +1891,38 @@
             document.getElementById("oracle-text").innerText = `"${pensees[Math.floor(Math.random() * pensees.length)]}"`;
         }
 
-        // ================= ADMIN =================
+        // ================= ADMIN AVEC ANTI-INTRUSION =================
         function verifyAdmin() {
             const pin = document.getElementById("admin-pin").value;
-            if (pin === "2026") {
+            if (pin === adminPin) {
+                adminAttempts = 0;
+                document.getElementById("admin-error").style.display = "none";
                 closeModal("modal-admin");
                 document.getElementById("admin-dashboard").classList.add("active");
                 initRadar();
             } else {
-                alert("Code PIN incorrect.");
+                adminAttempts++;
+                if (adminAttempts >= 3) {
+                    document.getElementById("admin-error").innerHTML = "🚫 Accès bloqué après 3 tentatives. Veuillez recharger la page.";
+                    document.getElementById("admin-error").style.display = "block";
+                    document.querySelector("#modal-admin button").disabled = true;
+                    document.querySelector("#modal-admin button").style.opacity = "0.5";
+                } else {
+                    document.getElementById("admin-error").innerHTML = `Code PIN incorrect. Tentative ${adminAttempts}/3.`;
+                    document.getElementById("admin-error").style.display = "block";
+                }
             }
+        }
+
+        function changePin() {
+            const newPin = document.getElementById("new-pin").value;
+            if (newPin.length < 4 || newPin.length > 6) {
+                alert("Le Code PIN doit contenir entre 4 et 6 chiffres.");
+                return;
+            }
+            adminPin = newPin;
+            alert("Code PIN Administrateur mis à jour avec succès !");
+            document.getElementById("new-pin").value = "";
         }
 
         function closeAdminDashboard() {
@@ -1802,19 +1936,21 @@
             event.target.classList.add("active");
         }
 
-        // ================= RADAR =================
-        let radarCanvas, radarCtx;
+        // ================= RADAR AVEC FAISCEAU ANIMÉ =================
+        let radarCanvas, radarCtx, radarAngle = 0, radarAnimation = null;
 
         function initRadar() {
             radarCanvas = document.getElementById("radar-canvas");
             radarCtx = radarCanvas.getContext("2d");
-            drawRadar();
+            if (radarAnimation) cancelAnimationFrame(radarAnimation);
+            animateRadar();
         }
 
-        function drawRadar() {
+        function animateRadar() {
             const cx = 200, cy = 200, r = 150;
             radarCtx.clearRect(0, 0, 400, 400);
             
+            // Cercles concentriques
             radarCtx.strokeStyle = "#C99E57";
             radarCtx.lineWidth = 1;
             for (let i = 1; i <= 3; i++) {
@@ -1823,6 +1959,7 @@
                 radarCtx.stroke();
             }
             
+            // Axes
             const axes = ["Sécurité", "Technique", "Conversions", "Engagement", "Catalogue"];
             for (let i = 0; i < 5; i++) {
                 const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
@@ -1837,9 +1974,10 @@
                 radarCtx.fillText(axes[i], cx + (r + 20) * Math.cos(angle), cy + (r + 20) * Math.sin(angle) + 5);
             }
             
+            // Polygone des valeurs
             const values = [0.85, 0.92, 0.78, 0.88, 0.95];
             radarCtx.beginPath();
-            radarCtx.fillStyle = "rgba(217, 120, 95, 0.3)";
+            radarCtx.fillStyle = "rgba(217, 120, 95, 0.2)";
             radarCtx.strokeStyle = "#D9785F";
             radarCtx.lineWidth = 2;
             for (let i = 0; i < 5; i++) {
@@ -1853,6 +1991,24 @@
             radarCtx.closePath();
             radarCtx.fill();
             radarCtx.stroke();
+            
+            // Faisceau radar tournant
+            radarCtx.save();
+            radarCtx.translate(cx, cy);
+            radarCtx.rotate(radarAngle);
+            const gradient = radarCtx.createLinearGradient(0, 0, r, 0);
+            gradient.addColorStop(0, "rgba(201, 158, 87, 0.6)");
+            gradient.addColorStop(1, "rgba(201, 158, 87, 0)");
+            radarCtx.fillStyle = gradient;
+            radarCtx.beginPath();
+            radarCtx.moveTo(0, 0);
+            radarCtx.arc(0, 0, r, -0.3, 0.3);
+            radarCtx.closePath();
+            radarCtx.fill();
+            radarCtx.restore();
+            
+            radarAngle += 0.02;
+            radarAnimation = requestAnimationFrame(animateRadar);
         }
 
         function runRadarScan() {
@@ -1992,8 +2148,6 @@
         }
 
         // ================= SALONS =================
-        let salonMessages = { lecteurs: [], auteurs: [] };
-
         function openSalon(type) {
             const content = document.getElementById("salon-content");
             if (type === "lecteurs") {
@@ -2201,6 +2355,7 @@
                 document.querySelectorAll(".pricing-toggle button").forEach(b => b.classList.remove("active"));
                 this.classList.add("active");
                 updatePrices();
+                toggleBadges();
             });
         });
 
