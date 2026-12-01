@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OCEANE GUIDES — Maison d'Édition Digitale Haute Couture</title>
+    <title>OCEANE GUIDES — Maison d'Édition Digitale & Marketplace Internationale</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="floating-bubbles"><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div></div>
 
-    <!-- Header Luxe -->
     <header class="main-header">
         <div class="container header-content">
             <div class="logo-area" onclick="navigateTo('view-home')" style="cursor: pointer;">
@@ -26,70 +26,44 @@
             </nav>
             <div class="header-actions">
                 <select id="currency-selector" class="currency-select">
-                    <option value="XOF">FCFA (XOF)</option>
-                    <option value="EUR">EUR (€)</option>
-                    <option value="USD">USD ($)</option>
+                    <option value="XOF">FCFA (XOF)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option>
                 </select>
-                <button id="btn-client-space" class="btn-luxe-outline" onclick="navigateTo('view-client')">
-                    <i class="far fa-user"></i> Mon Espace
-                </button>
-                <button class="cart-btn" onclick="navigateTo('view-cart')">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span id="cart-count">0</span>
-                </button>
-                <button class="admin-btn" onclick="navigateTo('view-admin-login')" title="Administration">
-                    <i class="fas fa-lock"></i>
-                </button>
+                <button class="btn-luxe-pill" onclick="navigateTo('view-client')"><i class="far fa-user"></i> Mon Espace</button>
+                <button class="cart-btn" onclick="navigateTo('view-cart')"><i class="fas fa-shopping-bag"></i><span id="cart-count">0</span></button>
+                <button class="admin-btn" onclick="navigateTo('view-admin-login')"><i class="fas fa-lock"></i></button>
             </div>
         </div>
-        <!-- Bandeau Admin (Caché par défaut) -->
         <div id="admin-banner" class="admin-banner" style="display: none;">
-            <span>Mode Admin actif — <a href="#" onclick="navigateTo('view-admin')">Retour au Tableau de Bord</a> | <a href="#" onclick="navigateTo('view-home')">Voir la boutique</a> | <a href="#" onclick="logoutAdmin()">Déconnexion</a></span>
+            <span>Mode Admin actif — <a href="#" onclick="navigateTo('view-admin')">Tableau de Bord</a> | <a href="#" onclick="navigateTo('view-home')">Boutique</a> | <a href="#" onclick="logoutAdmin()">Déconnexion</a></span>
         </div>
     </header>
 
-    <!-- VUE : ACCUEIL -->
     <section id="view-home" class="view-section active">
         <div class="hero-luxe">
             <div class="container hero-content-luxe">
                 <img src="logo-oceane-guides.png" alt="Oceane Guides" class="logo-hero" onerror="this.style.display='none'">
                 <h1 class="hero-title">L'Excellence Éditoriale Digitale</h1>
                 <p class="hero-slogan">Ebooks pour petits et grands — La bibliothèque internationale des esprits libres.</p>
-                <div class="hero-buttons">
-                    <button class="btn-luxe-primary" onclick="navigateTo('view-catalog')">Explorer la bibliothèque</button>
-                    <button class="btn-luxe-secondary" onclick="navigateTo('view-author')">Publier mon e-book</button>
+                <div class="nav-pills-container">
+                    <button class="nav-pill active" onclick="filterAndGo('all')">Tout</button>
+                    <button class="nav-pill" onclick="filterAndGo('enfants')">Enfants & Jeunesse</button>
+                    <button class="nav-pill" onclick="filterAndGo('business')">Adultes & Business</button>
+                    <button class="nav-pill" onclick="filterAndGo('cuisine')">Recettes & Cuisine</button>
+                    <button class="nav-pill" onclick="filterAndGo('animaux')">Animaux & Bien-être</button>
+                    <button class="nav-pill highlight" onclick="navigateTo('view-author')">Devenir Auteur (85%)</button>
                 </div>
+                <div class="hero-buttons"><button class="btn-luxe-primary" onclick="navigateTo('view-catalog')">Explorer la bibliothèque</button></div>
             </div>
         </div>
-        
         <div class="container section-luxe">
-            <h2 class="section-title-luxe">Nos Collections Signature</h2>
-            <div class="collections-grid">
-                <div class="collection-card" onclick="filterAndGo('enfants')">
-                    <i class="fas fa-child"></i>
-                    <h3>Enfants & Jeunesse</h3>
-                    <p>Contes illustrés et éveils ludiques</p>
-                </div>
-                <div class="collection-card" onclick="filterAndGo('business')">
-                    <i class="fas fa-briefcase"></i>
-                    <h3>Business & Développement</h3>
-                    <p>Entrepreneuriat et finance personnelle</p>
-                </div>
-                <div class="collection-card" onclick="filterAndGo('cuisine')">
-                    <i class="fas fa-utensils"></i>
-                    <h3>Recettes de Cuisine</h3>
-                    <p>Gastronomie mondiale et douceurs</p>
-                </div>
-                <div class="collection-card" onclick="filterAndGo('animaux')">
-                    <i class="fas fa-paw"></i>
-                    <h3>Animaux & Art de Vivre</h3>
-                    <p>Bien-être et éducation douce</p>
-                </div>
+            <h2 class="section-title-luxe">Questions Fréquentes</h2>
+            <div class="faq-container">
+                <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Comment fonctionne le paiement international ? <i class="fas fa-plus"></i></button><div class="faq-answer"><p>Nous acceptons Wave/Orange Money (+221 71 131 48 27), les cartes via notre passerelle sécurisée, et les transferts Xoom/TapTap Send.</p></div></div>
+                <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Puis-je télécharger mes e-books en PDF ? <i class="fas fa-plus"></i></button><div class="faq-answer"><p>Pour protéger le travail de nos auteurs, la lecture se fait exclusivement via notre liseuse immersive sécurisée, avec option audio.</p></div></div>
             </div>
         </div>
     </section>
 
-    <!-- VUE : LA FONDATRICE (Dédiée & Épurée) -->
     <section id="view-founder" class="view-section">
         <div class="container founder-luxe-container">
             <div class="founder-portrait-frame">
@@ -110,25 +84,20 @@
         </div>
     </section>
 
-    <!-- VUE : CATALOGUE -->
     <section id="view-catalog" class="view-section">
         <div class="container section-luxe">
             <h2 class="section-title-luxe">La Bibliothèque</h2>
             <div class="catalog-filters-luxe">
                 <input type="text" id="search-bar" placeholder="Rechercher un titre, un auteur..." class="input-luxe">
                 <select id="filter-collection" class="select-luxe">
-                    <option value="all">Toutes les collections</option>
-                    <option value="enfants">Enfants & Jeunesse</option>
-                    <option value="business">Business & Développement</option>
-                    <option value="cuisine">Recettes de Cuisine</option>
-                    <option value="animaux">Animaux & Art de Vivre</option>
+                    <option value="all">Toutes les collections</option><option value="enfants">Enfants & Jeunesse</option>
+                    <option value="business">Adultes & Business</option><option value="cuisine">Recettes & Cuisine</option><option value="animaux">Animaux & Bien-être</option>
                 </select>
             </div>
             <div id="books-grid" class="books-grid-luxe"></div>
         </div>
     </section>
 
-    <!-- VUE : ESPACE CLIENT (Mon Espace Lecteur) -->
     <section id="view-client" class="view-section">
         <div class="container section-luxe">
             <div id="client-auth-view">
@@ -146,10 +115,10 @@
                 <div class="client-header-luxe">
                     <h2>Bonjour, <span id="client-display-name"></span></h2>
                     <div id="loyalty-badge-luxe" class="loyalty-badge-luxe"></div>
-                    <button class="btn-luxe-outline" onclick="logoutClient()">Déconnexion</button>
+                    <button class="btn-luxe-pill" onclick="logoutClient()">Déconnexion</button>
                 </div>
                 <div class="loyalty-info-luxe">
-                    <p>Programme Cercle des Lecteurs : <strong id="loyalty-text"></strong></p>
+                    <p>Programme Cercle des Lecteurs : <strong id="loyalty-text"></strong> <button class="btn-luxe-pill" style="font-size:0.8rem; padding: 5px 15px; margin-left:15px;" onclick="alert('Lien cadeau généré et copié !')"><i class="fas fa-gift"></i> Offrir en cadeau</button></p>
                 </div>
                 <h3 style="margin: 30px 0 20px; font-family: 'Playfair Display', serif;">Ma Bibliothèque Privée</h3>
                 <div id="my-books-grid" class="books-grid-luxe"></div>
@@ -157,27 +126,59 @@
         </div>
     </section>
 
-    <!-- VUE : ESPACE AUTEURS -->
+    <section id="view-reader" class="view-section reader-fullscreen">
+        <div class="reader-header-luxe">
+            <button class="btn-luxe-pill" onclick="navigateTo('view-client')"><i class="fas fa-arrow-left"></i> Ma Bibliothèque</button>
+            <h3 id="reader-book-title">Titre du livre</h3>
+            <div class="reader-controls-luxe">
+                <button onclick="setReaderTheme('cream')" class="theme-dot cream"></button>
+                <button onclick="setReaderTheme('sepia')" class="theme-dot sepia"></button>
+                <button onclick="setReaderTheme('night')" class="theme-dot night"></button>
+                <button onclick="changeReaderFontSize(-1)" class="control-dot">A-</button>
+                <button onclick="changeReaderFontSize(1)" class="control-dot">A+</button>
+            </div>
+        </div>
+        <div class="reader-body-luxe" id="reader-body" oncontextmenu="return false;" onselectstart="return false;" oncopy="return false;">
+            <div class="watermark-luxe" id="reader-watermark">OCEANE GUIDES - COPIE INTERDITE</div>
+            <div class="reader-toc-luxe"><h4>Sommaire</h4><ul id="reader-chapters-list"></ul></div>
+            <div class="reader-text-luxe" id="reader-text-content"></div>
+        </div>
+        <div class="audio-player-luxe">
+            <div class="audio-controls-luxe">
+                <button onclick="toggleAudio()" id="audio-play-btn" class="btn-audio"><i class="fas fa-play"></i> Écouter</button>
+                <button onclick="stopAudio()" class="btn-audio"><i class="fas fa-stop"></i> Stop</button>
+            </div>
+            <div class="audio-settings-luxe">
+                <select id="voice-select" class="select-luxe-sm"><option>Chargement des voix...</option></select>
+                <select id="rate-select" class="select-luxe-sm" onchange="updateAudioRate()">
+                    <option value="0.85">Doux (0.85x)</option><option value="0.92" selected>Apaisant (0.92x)</option><option value="1.15">Rapide (1.15x)</option>
+                </select>
+                <select id="sleep-timer" class="select-luxe-sm" onchange="setSleepTimer(this.value)">
+                    <option value="0">Minuterie: Off</option><option value="15">Sommeil: 15 min</option><option value="30">Sommeil: 30 min</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
     <section id="view-author" class="view-section">
         <div class="container section-luxe">
             <h2 class="section-title-luxe">Espace Auteurs & Vendeurs Internationaux</h2>
             <div class="author-luxe-layout">
                 <div class="author-form-luxe">
-                    <h3>1. Créer mon profil Auteur</h3>
+                    <h3>1. Créer mon profil Auteur (Obligatoire)</h3>
                     <form id="author-profile-form">
                         <input type="text" id="auth-name" placeholder="Nom complet / Pseudonyme" class="input-luxe" required>
                         <input type="text" id="auth-country" placeholder="Pays de résidence" class="input-luxe" required>
-                        <input type="text" id="auth-specialty" placeholder="Spécialité (ex: Cuisine, Finance...)" class="input-luxe" required>
-                        <textarea id="auth-bio" placeholder="Votre biographie complète" class="input-luxe" rows="4" required></textarea>
+                        <input type="text" id="auth-specialty" placeholder="Spécialité" class="input-luxe" required>
+                        <textarea id="auth-bio" placeholder="Votre biographie publique complète" class="input-luxe" rows="4" required></textarea>
+                        <button type="button" class="btn-luxe-pill" style="width:100%; margin-bottom:20px;" onclick="generateSnapBadge()"><i class="fas fa-share-alt"></i> Générer mon Badge "Snap"</button>
                     </form>
                     <h3 style="margin-top:30px;">2. Soumettre un e-book</h3>
                     <form id="author-book-form">
                         <input type="text" id="book-title" placeholder="Titre de l'e-book" class="input-luxe" required>
                         <select id="book-collection" class="select-luxe" required>
-                            <option value="enfants">Enfants & Jeunesse</option>
-                            <option value="business">Business & Développement</option>
-                            <option value="cuisine">Recettes de Cuisine</option>
-                            <option value="animaux">Animaux & Art de Vivre</option>
+                            <option value="enfants">Enfants & Jeunesse</option><option value="business">Adultes & Business</option>
+                            <option value="cuisine">Recettes & Cuisine</option><option value="animaux">Animaux & Bien-être</option>
                         </select>
                         <input type="number" id="book-price" placeholder="Prix en FCFA" class="input-luxe" required>
                         <textarea id="book-desc" placeholder="Description / Résumé" class="input-luxe" rows="3" required></textarea>
@@ -191,15 +192,11 @@
                         <li><i class="fas fa-crown"></i> Page vitrine publique luxueuse avec votre biographie</li>
                         <li><i class="fas fa-crown"></i> Tableau de bord de suivi des ventes en temps réel</li>
                     </ul>
-                    <div id="author-stats-luxe" class="stats-box-luxe">
-                        <p>Connectez-vous et soumettez un livre pour voir vos statistiques.</p>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- VUE : PANIER & CHECKOUT -->
     <section id="view-cart" class="view-section">
         <div class="container section-luxe">
             <h2 class="section-title-luxe">Votre Panier & Paiement Sécurisé</h2>
@@ -209,82 +206,36 @@
                     <h3>Récapitulatif</h3>
                     <div id="loyalty-discount-display" style="color: var(--coral); font-weight: 600; margin-bottom: 10px;"></div>
                     <div class="total-luxe">Total : <span id="cart-total-luxe">0 FCFA</span></div>
-                    
                     <h4 style="margin-top: 30px; margin-bottom: 15px;">Méthode de paiement international</h4>
                     <div class="payment-methods-luxe">
-                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('wave')">
-                            <i class="fas fa-mobile-alt"></i> Wave / Orange Money
-                        </button>
-                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('card')">
-                            <i class="fas fa-credit-card"></i> Carte Bancaire (Intl)
-                        </button>
-                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('xoom')">
-                            <i class="fas fa-globe-americas"></i> Xoom / TapTap Send
-                        </button>
+                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('wave')"><i class="fas fa-mobile-alt"></i> Wave / Orange Money</button>
+                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('card')"><i class="fas fa-credit-card"></i> Carte Bancaire (Intl)</button>
+                        <button class="payment-btn-luxe" onclick="selectPaymentMethod('xoom')"><i class="fas fa-globe-americas"></i> Xoom / TapTap Send</button>
                     </div>
-
                     <div id="payment-wave-details" class="payment-details-luxe" style="display:none;">
                         <p>1. Envoyez le montant exact au : <strong>+221 71 131 48 27</strong></p>
-                        <input type="text" id="wave-trans-id" placeholder="ID de transaction" class="input-luxe">
-                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Wave/OM')">Confirmer sur WhatsApp</button>
+                        <input type="text" id="wave-trans-id" placeholder="ID de transaction Wave/OM" class="input-luxe">
+                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Wave/OM')">Confirmer sur WhatsApp Business</button>
                     </div>
                     <div id="payment-card-details" class="payment-details-luxe" style="display:none;">
-                        <p>Paiement sécurisé via Passerelle (PayTech/NabooPay). Reversement direct sur notre compte Wave.</p>
-                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Carte Bancaire')">Payer par Carte</button>
+                        <p>Paiement sécurisé via Passerelle PayTech Business. Reversement direct sur notre compte Wave / Orange Money.</p>
+                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Carte Bancaire')">Payer par Carte (Visa / Mastercard)</button>
                     </div>
                     <div id="payment-xoom-details" class="payment-details-luxe" style="display:none;">
-                        <p>1. Utilisez Xoom, TapTap Send ou Sendwave.<br>2. Envoyez au : <strong>+221 71 131 48 27</strong> (Sénégal).<br>3. Saisissez l'ID ci-dessous.</p>
+                        <p><strong>Instructions pour USA / Canada / Europe :</strong></p>
+                        <ol style="margin-left:20px; margin-bottom:15px; font-size:0.9rem;">
+                            <li>Utilisez Xoom, TapTap Send ou Sendwave.</li>
+                            <li>Envoyez au : <strong>+221 71 131 48 27</strong> (Wave / OM Sénégal).</li>
+                            <li>Saisissez l'ID de transfert ci-dessous.</li>
+                        </ol>
                         <input type="text" id="xoom-trans-id" placeholder="ID de transfert" class="input-luxe">
-                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Transfert International')">Confirmer le transfert</button>
+                        <button class="btn-luxe-primary" style="width:100%" onclick="processPayment('Transfert International')">Confirmer le transfert sur WhatsApp</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- VUE : LECTEUR IMMERSIF (Plein écran, Anti-piratage) -->
-    <section id="view-reader" class="view-section reader-fullscreen">
-        <div class="reader-header-luxe">
-            <button class="btn-luxe-outline" onclick="navigateTo('view-client')"><i class="fas fa-arrow-left"></i> Ma Bibliothèque</button>
-            <h3 id="reader-book-title">Titre du livre</h3>
-            <div class="reader-controls-luxe">
-                <button onclick="setReaderTheme('cream')" class="theme-dot cream" title="Papier Crème"></button>
-                <button onclick="setReaderTheme('sepia')" class="theme-dot sepia" title="Sépia Doux"></button>
-                <button onclick="setReaderTheme('night')" class="theme-dot night" title="Mode Nuit"></button>
-                <button onclick="changeReaderFontSize(-1)" class="control-dot">A-</button>
-                <button onclick="changeReaderFontSize(1)" class="control-dot">A+</button>
-            </div>
-        </div>
-        <div class="reader-body-luxe" id="reader-body" oncontextmenu="return false;" onselectstart="return false;" oncopy="return false;">
-            <div class="watermark-luxe" id="reader-watermark">OCEANE GUIDES - COPIE INTERDITE</div>
-            <div class="reader-toc-luxe">
-                <h4>Sommaire</h4>
-                <ul id="reader-chapters-list"></ul>
-            </div>
-            <div class="reader-text-luxe" id="reader-text-content"></div>
-        </div>
-        <div class="audio-player-luxe">
-            <div class="audio-controls-luxe">
-                <button onclick="toggleAudio()" id="audio-play-btn" class="btn-audio"><i class="fas fa-play"></i> Écouter</button>
-                <button onclick="stopAudio()" class="btn-audio"><i class="fas fa-stop"></i> Stop</button>
-            </div>
-            <div class="audio-settings-luxe">
-                <select id="voice-select" class="select-luxe-sm"><option>Chargement des voix...</option></select>
-                <select id="rate-select" class="select-luxe-sm" onchange="updateAudioRate()">
-                    <option value="0.85">Doux (0.85x)</option>
-                    <option value="0.95" selected>Naturel (0.95x)</option>
-                    <option value="1.15">Rapide (1.15x)</option>
-                </select>
-                <select id="sleep-timer" class="select-luxe-sm" onchange="setSleepTimer(this.value)">
-                    <option value="0">Minuterie: Off</option>
-                    <option value="15">Sommeil: 15 min</option>
-                    <option value="30">Sommeil: 30 min</option>
-                </select>
-            </div>
-        </div>
-    </section>
-
-    <!-- VUE : ADMIN LOGIN -->
     <section id="view-admin-login" class="view-section">
         <div class="container section-luxe" style="max-width: 500px; text-align: center;">
             <h2 class="section-title-luxe">Accès Propriétaire</h2>
@@ -295,17 +246,16 @@
         </div>
     </section>
 
-    <!-- VUE : TABLEAU DE BORD ADMIN (Plein écran) -->
     <section id="view-admin" class="view-section admin-fullscreen">
         <div class="admin-layout">
             <aside class="admin-sidebar">
                 <div class="admin-logo-small">OG Admin</div>
                 <nav class="admin-nav">
-                    <button class="admin-nav-btn active" onclick="switchAdminTab('overview')"><i class="fas fa-chart-line"></i> Vue d'ensemble</button>
+                    <button class="admin-nav-btn active" onclick="switchAdminTab('overview')"><i class="fas fa-chart-line"></i> Vue d'Ensemble & IA</button>
                     <button class="admin-nav-btn" onclick="switchAdminTab('studio')"><i class="fas fa-pen-fancy"></i> Studio Publication</button>
-                    <button class="admin-nav-btn" onclick="switchAdminTab('validation')"><i class="fas fa-check-circle"></i> Validation Auteurs</button>
-                    <button class="admin-nav-btn" onclick="switchAdminTab('payouts')"><i class="fas fa-coins"></i> Auteurs & Reversements</button>
-                    <button class="admin-nav-btn" onclick="switchAdminTab('clients')"><i class="fas fa-users"></i> Base Clients</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('validation')"><i class="fas fa-check-circle"></i> Catalogue & Modération</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('payouts')"><i class="fas fa-coins"></i> Auteurs & Reversements (85%)</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('clients')"><i class="fas fa-users"></i> Clients, Commandes & CSV</button>
                     <button class="admin-nav-btn" onclick="switchAdminTab('config')"><i class="fas fa-cog"></i> Configuration</button>
                 </nav>
                 <button class="admin-logout-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Déconnexion Admin</button>
@@ -314,6 +264,11 @@
                 <div id="admin-tab-overview" class="admin-tab-content active">
                     <h2>Vue d'Ensemble Globale</h2>
                     <div class="stats-grid-luxe" id="admin-stats-grid"></div>
+                    <div style="margin-top: 30px; background: var(--white); padding: 25px; border-radius: 8px; border: 1px solid var(--gold);">
+                        <h4 style="margin-bottom: 15px;"><i class="fas fa-robot" style="color: var(--coral);"></i> Analyse IA des Avis & Tendances</h4>
+                        <button class="btn-luxe-pill" onclick="simulateAIAnalysis()">Lancer l'analyse intelligente</button>
+                        <div id="ai-analysis-result" style="margin-top: 15px; font-style: italic; color: #555; display: none;"></div>
+                    </div>
                 </div>
                 <div id="admin-tab-studio" class="admin-tab-content">
                     <h2>Studio de Publication Rapide (100% Revenus)</h2>
@@ -325,9 +280,24 @@
                             <option value="cuisine">Gabarit : Carnet de Recettes Gourmand</option>
                             <option value="bienetre">Gabarit : Bien-être & Animaux</option>
                         </select>
-                        <input type="number" id="studio-price" placeholder="Prix en FCFA" class="input-luxe" required>
-                        <textarea id="studio-chapters" placeholder="Chapitre 1: ...\nChapitre 2: ..." class="input-luxe" rows="8" required></textarea>
-                        <div style="display: flex; gap: 15px;">
+                        <input type="number" id="studio-price" placeholder="Prix normal en FCFA" class="input-luxe" required>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; padding: 15px; background: var(--bg-pink); border-radius: 8px; border: 1px dashed var(--gold);">
+                            <div>
+                                <label style="font-size: 0.85rem; font-weight: 600; color: var(--coral);">Prix Promotionnel (FCFA) - Optionnel</label>
+                                <input type="number" id="studio-promo-price" placeholder="Laisser vide si aucun" class="input-luxe">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.85rem; font-weight: 600; color: var(--coral);">Durée de la promotion</label>
+                                <select id="studio-promo-duration" class="select-luxe">
+                                    <option value="0">Aucune promotion</option>
+                                    <option value="24">24 heures</option>
+                                    <option value="48">48 heures</option>
+                                    <option value="168">7 jours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea id="studio-chapters" placeholder="Chapitre 1: ...\nChapitre 2: ..." class="input-luxe" rows="6" required style="margin-top:15px;"></textarea>
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
                             <button type="submit" class="btn-luxe-primary">Publier Immédiatement</button>
                             <button type="button" class="btn-luxe-outline" onclick="alert('Mode série activé : le formulaire sera réinitialisé pour un ajout enchaîné.')">+ Ajouter en série</button>
                         </div>
@@ -343,6 +313,7 @@
                 </div>
                 <div id="admin-tab-clients" class="admin-tab-content">
                     <h2>Base de Données Clients & Commandes</h2>
+                    <button class="btn-luxe-pill" onclick="exportCSV()" style="margin-bottom: 20px;"><i class="fas fa-file-csv"></i> Exporter mes données (CSV)</button>
                     <div id="admin-clients-list"></div>
                 </div>
                 <div id="admin-tab-config" class="admin-tab-content">
