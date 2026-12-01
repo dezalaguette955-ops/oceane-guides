@@ -1,13 +1,12 @@
 // ==========================================
-// OCEANE GUIDES - Moteur Haute Couture
-// Navigation Plein Écran, Anti-Piratage, Audio, Auto-Devise
+// OCEANE GUIDES - Moteur Haute Couture (Avec Promo & Compte à Rebours)
 // ==========================================
 
 const EXCHANGE_RATES = { XOF: 1, EUR: 0.00152, USD: 0.00165 };
 const CURRENCY_SYMBOLS = { XOF: ' FCFA', EUR: ' €', USD: ' $' };
 
 const DEFAULT_BOOKS = [
-    { id: 1, title: "Le Petit Lion du Sénégal", authorId: "admin", collection: "enfants", price: 3500, status: "approved", chapters: ["Le réveil de la savane", "La rencontre avec la tortue", "Le retour au village"] },
+    { id: 1, title: "Le Petit Lion du Sénégal", authorId: "admin", collection: "enfants", price: 3500, promoPrice: 2450, promoEndDate: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(), status: "approved", chapters: ["Le réveil de la savane", "La rencontre avec la tortue", "Le retour au village"] },
     { id: 2, title: "Entrepreneuriat Digital en Afrique", authorId: "admin", collection: "business", price: 7500, status: "approved", chapters: ["Introduction", "Le marché local", "Passer à l'échelle"] },
     { id: 3, title: "Gastronomie Africaine Moderne", authorId: "admin", collection: "cuisine", price: 5000, status: "approved", chapters: ["Les bases des épices", "Le Thiéboudienne revisité", "Desserts traditionnels"] },
     { id: 4, title: "Guide Complet du Chien Épanoui", authorId: "admin", collection: "animaux", price: 5500, status: "approved", chapters: ["Comprendre son animal", "L'éducation positive", "La santé au quotidien"] }
@@ -41,17 +40,10 @@ function detectLocalCurrency() {
     try {
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const lang = navigator.language;
-        
-        if (timeZone.includes('Africa/Dakar') || timeZone.includes('Africa/Abidjan') || lang.includes('wo')) {
-            currentCurrency = 'XOF';
-        } else if (timeZone.includes('Europe/') || lang.includes('fr-FR') || lang.includes('de') || lang.includes('es')) {
-            currentCurrency = 'EUR';
-        } else {
-            currentCurrency = 'USD';
-        }
-    } catch (e) {
-        currentCurrency = 'XOF'; // Fallback
-    }
+        if (timeZone.includes('Africa/Dakar') || timeZone.includes('Africa/Abidjan') || lang.includes('wo')) currentCurrency = 'XOF';
+        else if (timeZone.includes('Europe/') || lang.includes('fr-FR') || lang.includes('de') || lang.includes('es')) currentCurrency = 'EUR';
+        else currentCurrency = 'USD';
+    } catch (e) { currentCurrency = 'XOF'; }
     document.getElementById('currency-selector').value = currentCurrency;
 }
 
@@ -62,40 +54,21 @@ function formatPrice(priceInXOF) {
 
 document.getElementById('currency-selector').addEventListener('change', (e) => {
     currentCurrency = e.target.value;
-    renderBooks();
-    renderCart();
+    renderBooks(); renderCart();
     if (currentUser) renderClientDashboard();
 });
 
-// --- 2. NAVIGATION PLEIN ÉCRAN (ROUTER) ---
+// --- 2. NAVIGATION PLEIN ÉCRAN ---
 function navigateTo(viewId) {
-    // Masquer toutes les vues
-    document.querySelectorAll('.view-section').forEach(el => {
-        el.classList.remove('active');
-        if (el.id === 'view-reader') el.style.display = 'none'; // Force hide reader
-    });
-    
-    // Afficher la vue cible
+    document.querySelectorAll('.view-section').forEach(el => { el.classList.remove('active'); if (el.id === 'view-reader') el.style.display = 'none'; });
     const target = document.getElementById(viewId);
     if (target) {
-        if (viewId === 'view-reader') {
-            target.style.display = 'flex';
-            target.classList.add('active');
-        } else {
-            target.classList.add('active');
-        }
+        if (viewId === 'view-reader') { target.style.display = 'flex'; target.classList.add('active'); } 
+        else { target.classList.add('active'); }
         window.scrollTo(0, 0);
     }
-
-    // Gestion état Admin
     const adminBanner = document.getElementById('admin-banner');
-    if (isAdmin && viewId !== 'view-admin-login') {
-        adminBanner.style.display = 'block';
-    } else {
-        adminBanner.style.display = 'none';
-    }
-
-    // Rafraîchir les données spécifiques aux vues
+    adminBanner.style.display = (isAdmin && viewId !== 'view-admin-login') ? 'block' : 'none';
     if (viewId === 'view-catalog') renderBooks();
     if (viewId === 'view-client') renderClientView();
     if (viewId === 'view-cart') renderCart();
@@ -108,7 +81,7 @@ function filterAndGo(collection) {
     renderBooks();
 }
 
-// --- 3. GESTION UTILISATEUR & FIDÉLITÉ ---
+// --- 3. UTILISATEUR & FIDÉLITÉ ---
 function renderClientView() {
     if (currentUser) {
         document.getElementById('client-auth-view').style.display = 'none';
@@ -126,22 +99,13 @@ document.getElementById('client-login-form').addEventListener('submit', (e) => {
     const email = document.getElementById('client-email').value;
     let users = JSON.parse(localStorage.getItem('og_users'));
     let user = users.find(u => u.email === email);
-    
-    if (!user) {
-        user = { id: Date.now().toString(), name, email, purchases: [] };
-        users.push(user);
-        localStorage.setItem('og_users', JSON.stringify(users));
-    }
+    if (!user) { user = { id: Date.now().toString(), name, email, purchases: [] }; users.push(user); localStorage.setItem('og_users', JSON.stringify(users)); }
     currentUser = user;
     sessionStorage.setItem('og_currentUser', JSON.stringify(currentUser));
     renderClientView();
 });
 
-function logoutClient() {
-    currentUser = null;
-    sessionStorage.removeItem('og_currentUser');
-    renderClientView();
-}
+function logoutClient() { currentUser = null; sessionStorage.removeItem('og_currentUser'); renderClientView(); }
 
 function getLoyaltyDiscount() {
     if (!currentUser) return 0;
@@ -154,36 +118,34 @@ function getLoyaltyDiscount() {
 function renderClientDashboard() {
     document.getElementById('client-display-name').textContent = currentUser.name;
     const count = currentUser.purchases.length;
-    let level = "Nouveau Lecteur";
-    let discountText = "0% de réduction";
-    let badgeClass = "loyalty-badge-luxe";
-    
+    let level = "Nouveau Lecteur", discountText = "0% de réduction";
     if (count >= 5) { level = "Lecteur Ambassadeur"; discountText = "-15% sur votre panier"; }
     else if (count >= 2) { level = "Lecteur Assidu"; discountText = "-10% sur votre panier"; }
-    
     document.getElementById('loyalty-badge-luxe').textContent = level;
     document.getElementById('loyalty-text').textContent = `${count} achat(s) effectué(s). Prochain palier : ${discountText}`;
 
     const books = getBooks().filter(b => currentUser.purchases.includes(b.id));
     const grid = document.getElementById('my-books-grid');
-    grid.innerHTML = books.length ? '' : '<p style="text-align:center; padding:40px; color:#777;">Votre bibliothèque est vide. Explorez notre catalogue.</p>';
-    
+    grid.innerHTML = books.length ? '' : '<p style="text-align:center; padding:40px; color:#777;">Votre bibliothèque est vide.</p>';
     books.forEach(book => {
-        grid.innerHTML += `
-            <div class="book-card-luxe">
-                <div class="book-collection-luxe">${book.collection.toUpperCase()}</div>
-                <h4 class="book-title-luxe">${book.title}</h4>
-                <button class="btn-luxe-primary" style="width:100%; margin-top:15px;" onclick="openReader(${book.id})">
-                    <i class="fas fa-book-open"></i> Lire en ligne (Sécurisé)
-                </button>
-            </div>
-        `;
+        grid.innerHTML += `<div class="book-card-luxe"><div class="book-collection-luxe">${book.collection.toUpperCase()}</div><h4 class="book-title-luxe">${book.title}</h4><button class="btn-luxe-primary" style="width:100%; margin-top:15px;" onclick="openReader(${book.id})"><i class="fas fa-book-open"></i> Lire en ligne (Sécurisé)</button></div>`;
     });
 }
 
-// --- 4. CATALOGUE & AUTEURS ---
+// --- 4. CATALOGUE, AUTEURS & PROMO LOGIC ---
 function getBooks() { return JSON.parse(localStorage.getItem('og_books')); }
 function getAuthors() { return JSON.parse(localStorage.getItem('og_authors')); }
+
+function getActivePromo(book) {
+    if (!book.promoPrice || !book.promoEndDate) return null;
+    const now = new Date().getTime();
+    const end = new Date(book.promoEndDate).getTime();
+    if (now < end && book.promoPrice < book.price) {
+        const discount = Math.round(((book.price - book.promoPrice) / book.price) * 100);
+        return { price: book.promoPrice, discount, endTime: end };
+    }
+    return null;
+}
 
 function renderBooks() {
     const books = getBooks().filter(b => b.status === 'approved');
@@ -198,13 +160,33 @@ function renderBooks() {
         return matchSearch && (collectionFilter === 'all' || book.collection === collectionFilter);
     }).forEach(book => {
         const author = getAuthors()[book.authorId] || { name: "Auteur Inconnu" };
+        const promo = getActivePromo(book);
+        const displayPrice = promo ? promo.price : book.price;
+        
+        let priceHTML = `<div class="book-price-luxe">${formatPrice(displayPrice)}</div>`;
+        let promoHTML = '';
+        
+        if (promo) {
+            promoHTML = `
+                <div class="promo-badge">-${promo.discount}%</div>
+                <div class="price-container">
+                    <span class="old-price">${formatPrice(book.price)}</span>
+                    <span class="book-price-luxe">${formatPrice(displayPrice)}</span>
+                </div>
+                <div class="countdown-timer" data-end="${promo.endTime}">
+                    <i class="fas fa-clock"></i> <span class="countdown-display" id="countdown-${book.id}">Calcul...</span>
+                </div>
+            `;
+        }
+
         const card = document.createElement('div');
         card.className = 'book-card-luxe';
         card.innerHTML = `
+            ${promoHTML}
             <div class="book-collection-luxe">${book.collection.toUpperCase()}</div>
             <h3 class="book-title-luxe" onclick="openReader(${book.id})">${book.title}</h3>
             <p class="book-author-luxe" onclick="showAuthorProfile('${book.authorId}')">par ${author.name} ${author.verified ? '<i class="fas fa-check-circle" style="color:var(--gold); font-size:0.8rem;"></i>' : ''}</p>
-            <div class="book-price-luxe">${formatPrice(book.price)}</div>
+            ${!promo ? `<div class="book-price-luxe">${formatPrice(displayPrice)}</div>` : ''}
             <div class="book-actions-luxe">
                 <button class="btn-luxe-outline" onclick="openReader(${book.id})">Feuilleter</button>
                 <button class="btn-luxe-primary" onclick="addToCart(${book.id})">Ajouter</button>
@@ -213,6 +195,28 @@ function renderBooks() {
         grid.appendChild(card);
     });
 }
+
+// Compte à rebours en temps réel
+setInterval(() => {
+    document.querySelectorAll('.countdown-timer').forEach(timer => {
+        const endTime = parseInt(timer.dataset.end);
+        const now = new Date().getTime();
+        const diff = endTime - now;
+        const bookId = timer.querySelector('.countdown-display').id.replace('countdown-', '');
+        
+        if (diff <= 0) {
+            timer.querySelector('.countdown-display').textContent = "Promotion terminée";
+            // Re-render pour retirer l'UI promo et revenir au prix normal
+            renderBooks(); renderCart();
+        } else {
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            timer.querySelector('.countdown-display').textContent = `${d}j : ${h}h : ${m}m : ${s}s`;
+        }
+    });
+}, 1000);
 
 function showAuthorProfile(authorId) {
     const author = getAuthors()[authorId];
@@ -223,20 +227,11 @@ function showAuthorProfile(authorId) {
 document.getElementById('search-bar').addEventListener('input', renderBooks);
 document.getElementById('filter-collection').addEventListener('change', renderBooks);
 
-// Soumission Auteur
 document.getElementById('author-profile-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    // Simulation: on utilise un ID temporaire si pas connecté
     const tempId = currentUser ? currentUser.id : "temp_" + Date.now();
     const authors = getAuthors();
-    authors[tempId] = {
-        name: document.getElementById('auth-name').value,
-        country: document.getElementById('auth-country').value,
-        specialty: document.getElementById('auth-specialty').value,
-        bio: document.getElementById('auth-bio').value,
-        verified: false,
-        photo: "https://via.placeholder.com/100"
-    };
+    authors[tempId] = { name: document.getElementById('auth-name').value, country: document.getElementById('auth-country').value, specialty: document.getElementById('auth-specialty').value, bio: document.getElementById('auth-bio').value, verified: false, photo: "https://via.placeholder.com/100" };
     localStorage.setItem('og_authors', JSON.stringify(authors));
     alert("Profil auteur enregistré avec succès !");
 });
@@ -245,27 +240,17 @@ document.getElementById('author-book-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const tempId = currentUser ? currentUser.id : "temp_" + Date.now();
     const books = getBooks();
-    books.push({
-        id: Date.now(),
-        title: document.getElementById('book-title').value,
-        authorId: tempId,
-        collection: document.getElementById('book-collection').value,
-        price: parseInt(document.getElementById('book-price').value),
-        status: 'pending',
-        chapters: ["Chapitre 1 (En attente de validation)"]
-    });
+    books.push({ id: Date.now(), title: document.getElementById('book-title').value, authorId: tempId, collection: document.getElementById('book-collection').value, price: parseInt(document.getElementById('book-price').value), status: 'pending', chapters: ["Chapitre 1 (En attente de validation)"] });
     localStorage.setItem('og_books', JSON.stringify(books));
-    alert("E-book soumis pour validation éditoriale. Vous recevrez une notification.");
+    alert("E-book soumis pour validation éditoriale.");
     e.target.reset();
 });
 
-// --- 5. PANIER & CHECKOUT ---
+function generateSnapBadge() { alert("Badge 'Snap' généré ! Copiez ce lien pour le partager sur vos réseaux : https://oceane-guides.com/author/" + (currentUser ? currentUser.id : 'new')); }
+
+// --- 5. PANIER & CHECKOUT (Avec Prix Promo) ---
 function getCart() { return JSON.parse(localStorage.getItem('og_cart')); }
-function saveCart(cart) {
-    localStorage.setItem('og_cart', JSON.stringify(cart));
-    document.getElementById('cart-count').textContent = cart.length;
-    renderCart();
-}
+function saveCart(cart) { localStorage.setItem('og_cart', JSON.stringify(cart)); document.getElementById('cart-count').textContent = cart.length; renderCart(); }
 
 function addToCart(bookId) {
     if (!currentUser) { alert("Veuillez vous connecter dans 'Mon Espace' pour ajouter des livres."); navigateTo('view-client'); return; }
@@ -284,17 +269,19 @@ function renderCart() {
     let total = 0;
     
     cart.forEach((item, index) => {
-        total += item.price;
+        const promo = getActivePromo(item);
+        const displayPrice = promo ? promo.price : item.price;
+        total += displayPrice;
+        
+        let priceDisplay = `<div style="font-weight:700; color:var(--coral);">${formatPrice(displayPrice)}</div>`;
+        if (promo) {
+            priceDisplay = `<div style="text-decoration:line-through; color:#999; font-size:0.85rem;">${formatPrice(item.price)}</div><div style="font-weight:700; color:var(--coral);">${formatPrice(displayPrice)}</div>`;
+        }
+
         container.innerHTML += `
             <div class="cart-item-luxe">
-                <div>
-                    <strong style="font-family:'Playfair Display', serif; font-size:1.1rem;">${item.title}</strong><br>
-                    <small style="color:#777;">${getAuthors()[item.authorId]?.name || 'Auteur'}</small>
-                </div>
-                <div style="text-align:right;">
-                    <div style="font-weight:700; color:var(--coral);">${formatPrice(item.price)}</div>
-                    <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#999; cursor:pointer; font-size:0.8rem; margin-top:5px;">Retirer</button>
-                </div>
+                <div><strong style="font-family:'Playfair Display', serif; font-size:1.1rem;">${item.title}</strong><br><small style="color:#777;">${getAuthors()[item.authorId]?.name || 'Auteur'}</small></div>
+                <div style="text-align:right;">${priceDisplay}<button onclick="removeFromCart(${index})" style="background:none; border:none; color:#999; cursor:pointer; font-size:0.8rem; margin-top:5px;">Retirer</button></div>
             </div>`;
     });
 
@@ -309,15 +296,10 @@ function renderCart() {
     } else {
         discountDisplay.textContent = "";
     }
-    
     document.getElementById('cart-total-luxe').textContent = formatPrice(total);
 }
 
-function removeFromCart(index) {
-    const cart = getCart();
-    cart.splice(index, 1);
-    saveCart(cart);
-}
+function removeFromCart(index) { const cart = getCart(); cart.splice(index, 1); saveCart(cart); }
 
 function selectPaymentMethod(method) {
     document.querySelectorAll('.payment-btn-luxe').forEach(el => el.classList.remove('selected'));
@@ -330,7 +312,10 @@ function processPayment(method) {
     const cart = getCart();
     if (cart.length === 0) return;
     
-    const totalXOF = cart.reduce((sum, item) => sum + item.price, 0);
+    // Calculer le total réel en tenant compte des promos dans le panier
+    let totalXOF = 0;
+    cart.forEach(item => { const promo = getActivePromo(item); totalXOF += (promo ? promo.price : item.price); });
+    
     const discount = getLoyaltyDiscount();
     const finalTotal = discount > 0 ? Math.round(totalXOF * (1 - discount)) : (cart.length >=3 ? Math.round(totalXOF * 0.8) : totalXOF);
     
@@ -349,13 +334,11 @@ function processPayment(method) {
         waMessage = `Bonjour, je viens d'effectuer le paiement par Carte Bancaire de ${formatPrice(finalTotal)} via la passerelle.`;
     }
 
-    // Enregistrement
     const order = { id: Date.now(), date: new Date().toLocaleDateString(), items: cart, total: finalTotal, method, status: 'Payé' };
     const orders = JSON.parse(localStorage.getItem('og_orders'));
     orders.push(order);
     localStorage.setItem('og_orders', JSON.stringify(orders));
 
-    // Mise à jour utilisateur
     currentUser.purchases.push(...cart.map(c => c.id));
     const users = JSON.parse(localStorage.getItem('og_users'));
     const idx = users.findIndex(u => u.id === currentUser.id);
@@ -364,21 +347,17 @@ function processPayment(method) {
     sessionStorage.setItem('og_currentUser', JSON.stringify(currentUser));
     
     saveCart([]);
+    if (method !== 'Carte Bancaire') window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(waMessage)}`, '_blank');
+    else window.open(cfg.card || 'https://paypal.me/oceaneguides', '_blank');
     
-    if (method !== 'Carte Bancaire') {
-        window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(waMessage)}`, '_blank');
-    } else {
-        window.open(cfg.card || 'https://paypal.me/oceaneguides', '_blank');
-    }
     alert("Merci ! Vos e-books sont maintenant disponibles dans 'Mon Espace Lecteur'.");
     navigateTo('view-client');
 }
 
-// --- 6. LECTEUR IMMERSIF & AUDIO (ANTI-PIRATAGE) ---
+// --- 6. LECTEUR IMMERSIF & AUDIO ---
 function openReader(bookId) {
     currentReaderBook = getBooks().find(b => b.id === bookId);
     document.getElementById('reader-book-title').textContent = currentReaderBook.title;
-    
     const wmName = currentUser ? currentUser.name : "Invité";
     document.getElementById('reader-watermark').textContent = `OCEANE GUIDES - ${wmName} - COPIE INTERDITE`;
 
@@ -388,24 +367,15 @@ function openReader(bookId) {
     const textArea = document.getElementById('reader-text-content');
     textArea.innerHTML = currentReaderBook.chapters.map((ch, i) => `
         <h4 id="chapter-${i}" style="color:var(--coral); margin-top:40px; margin-bottom:20px; font-family:'Playfair Display', serif;">${ch}</h4>
-        <p>Ceci est un extrait de lecture immersive du chapitre ${i+1}. Le texte complet est protégé contre la copie et le téléchargement non autorisé. Profitez de la lecture ou de l'écoute audio grâce à notre technologie de synthèse vocale intégrée, conçue pour votre confort visuel et auditif.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Ceci est un extrait de lecture immersive du chapitre ${i+1}. Le texte complet est protégé contre la copie et le téléchargement non autorisé. Profitez de la lecture ou de l'écoute audio grâce à notre technologie de synthèse vocale intégrée.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
     `).join('');
 
-    stopAudio();
-    loadVoices();
-    navigateTo('view-reader');
+    stopAudio(); loadVoices(); navigateTo('view-reader');
 }
 
-function scrollToChapter(index) {
-    document.getElementById(`chapter-${index}`).scrollIntoView({ behavior: 'smooth' });
-}
-
-function setReaderTheme(theme) {
-    const body = document.getElementById('reader-body');
-    body.className = 'reader-body-luxe theme-' + theme;
-}
-
+function scrollToChapter(index) { document.getElementById(`chapter-${index}`).scrollIntoView({ behavior: 'smooth' }); }
+function setReaderTheme(theme) { document.getElementById('reader-body').className = 'reader-body-luxe theme-' + theme; }
 function changeReaderFontSize(delta) {
     currentFontSize += delta * 0.1;
     if (currentFontSize < 0.8) currentFontSize = 0.8;
@@ -413,7 +383,6 @@ function changeReaderFontSize(delta) {
     document.getElementById('reader-text-content').style.fontSize = currentFontSize + 'rem';
 }
 
-// Audio
 function loadVoices() {
     voices = synth.getVoices();
     const select = document.getElementById('voice-select');
@@ -450,21 +419,16 @@ function stopAudio() {
     document.getElementById('audio-play-btn').innerHTML = '<i class="fas fa-play"></i> Écouter';
     if (sleepTimerInterval) { clearTimeout(sleepTimerInterval); sleepTimerInterval = null; }
 }
-
 function updateAudioRate() { if (synth.speaking) { stopAudio(); toggleAudio(); } }
 function setSleepTimer(minutes) {
     if (sleepTimerInterval) clearTimeout(sleepTimerInterval);
-    if (minutes > 0) {
-        sleepTimerInterval = setTimeout(() => { stopAudio(); alert("Minuterie : Lecture arrêtée."); }, minutes * 60 * 1000);
-    }
+    if (minutes > 0) sleepTimerInterval = setTimeout(() => { stopAudio(); alert("Minuterie : Lecture arrêtée."); }, minutes * 60 * 1000);
 }
 
-// Anti-copie clavier
 document.addEventListener('keydown', function(e) {
     if (document.getElementById('view-reader').classList.contains('active')) {
         if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'p' || e.key === 's')) {
-            e.preventDefault();
-            alert("La copie et l'impression sont désactivées pour protéger les droits d'auteur.");
+            e.preventDefault(); alert("La copie et l'impression sont désactivées pour protéger les droits d'auteur.");
         }
     }
 });
@@ -474,37 +438,29 @@ function checkAdminPin() {
     const input = document.getElementById('admin-pin-input').value;
     const cfg = JSON.parse(localStorage.getItem('og_config'));
     if (input === cfg.pin) {
-        isAdmin = true;
-        sessionStorage.setItem('og_isAdmin', 'true');
+        isAdmin = true; sessionStorage.setItem('og_isAdmin', 'true');
         document.getElementById('admin-pin-input').value = '';
         navigateTo('view-admin');
-    } else {
-        alert("Code PIN incorrect.");
-    }
+    } else { alert("Code PIN incorrect."); }
 }
 
-function logoutAdmin() {
-    isAdmin = false;
-    sessionStorage.removeItem('og_isAdmin');
-    navigateTo('view-home');
-}
+function logoutAdmin() { isAdmin = false; sessionStorage.removeItem('og_isAdmin'); navigateTo('view-home'); }
 
 function switchAdminTab(tabId) {
     document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
     document.getElementById(`admin-tab-${tabId}`).classList.add('active');
     event.currentTarget.classList.add('active');
-    if (tabId === 'overview' || tabId === 'payouts' || tabId === 'clients') renderAdminDashboard();
+    if (['overview', 'payouts', 'clients'].includes(tabId)) renderAdminDashboard();
 }
 
 function renderAdminDashboard() {
     const orders = JSON.parse(localStorage.getItem('og_orders'));
     const books = getBooks();
     const users = JSON.parse(localStorage.getItem('og_users'));
-    
     const totalRev = orders.reduce((sum, o) => sum + o.total, 0);
     const commission = Math.round(totalRev * 0.15);
-    const ownRevenue = totalRev - commission; // Simplifié pour l'exemple
+    const ownRevenue = totalRev - commission;
 
     document.getElementById('admin-stats-grid').innerHTML = `
         <div class="stat-card-luxe"><h4>Chiffre d'affaires Total</h4><div class="value">${formatPrice(totalRev)}</div></div>
@@ -513,7 +469,6 @@ function renderAdminDashboard() {
         <div class="stat-card-luxe"><h4>Clients Inscrits</h4><div class="value">${users.length}</div></div>
     `;
 
-    // Validation
     const pending = books.filter(b => b.status === 'pending');
     document.getElementById('admin-pending-list').innerHTML = pending.length ? pending.map(b => `
         <div class="pending-item-luxe">
@@ -525,20 +480,17 @@ function renderAdminDashboard() {
         </div>
     `).join('') : '<p>Aucune attente.</p>';
 
-    // Reversements
     const authorBooks = books.filter(b => b.status === 'approved' && b.authorId !== 'admin' && !b.authorId.startsWith('temp_'));
     document.getElementById('admin-payouts-list').innerHTML = authorBooks.length ? authorBooks.map(b => {
         const net = Math.round(b.price * 0.85);
         return `<div class="pending-item-luxe"><div><strong>${b.title}</strong> (${getAuthors()[b.authorId]?.name})</div><div style="color:var(--coral); font-weight:bold;">À reverser: ${formatPrice(net)} / vente</div></div>`;
     }).join('') : '<p>Aucun auteur externe validé pour le moment.</p>';
 
-    // Clients
     document.getElementById('admin-clients-list').innerHTML = users.map(u => {
         const level = u.purchases.length >= 5 ? "Ambassadeur" : (u.purchases.length >= 2 ? "Assidu" : "Nouveau");
         return `<div class="client-item-luxe"><div><strong>${u.name}</strong> (${u.email})</div><div style="color:var(--gold); font-weight:600;">${level} (${u.purchases.length} achats)</div></div>`;
     }).join('');
     
-    // Config pre-fill
     const cfg = JSON.parse(localStorage.getItem('og_config'));
     document.getElementById('cfg-card').value = cfg.card || '';
     document.getElementById('cfg-wave').value = cfg.wave || '+221 71 131 48 27';
@@ -552,33 +504,35 @@ document.getElementById('admin-studio-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const books = getBooks();
     const template = document.getElementById('studio-template').value;
+    const price = parseInt(document.getElementById('studio-price').value);
+    const promoPriceInput = document.getElementById('studio-promo-price').value;
+    const duration = parseInt(document.getElementById('studio-promo-duration').value);
+    
+    let promoData = {};
+    if (promoPriceInput && duration > 0) {
+        const pPrice = parseInt(promoPriceInput);
+        if (pPrice < price) {
+            const endDate = new Date(Date.now() + duration * 60 * 60 * 1000).toISOString();
+            promoData = { promoPrice: pPrice, promoEndDate: endDate };
+        }
+    }
+
     books.push({
-        id: Date.now(),
-        title: document.getElementById('studio-title').value,
-        authorId: "admin",
+        id: Date.now(), title: document.getElementById('studio-title').value, authorId: "admin",
         collection: template === 'conte' ? 'enfants' : (template === 'cuisine' ? 'cuisine' : 'business'),
-        price: parseInt(document.getElementById('studio-price').value),
-        status: "approved",
-        chapters: document.getElementById('studio-chapters').value.split('\n').filter(line => line.trim() !== "")
+        price: price, status: "approved",
+        chapters: document.getElementById('studio-chapters').value.split('\n').filter(line => line.trim() !== ""),
+        ...promoData
     });
     localStorage.setItem('og_books', JSON.stringify(books));
     alert("Ouvrage publié avec succès (100% revenus).");
     document.getElementById('studio-title').value = "";
     document.getElementById('studio-chapters').value = "";
+    document.getElementById('studio-promo-price').value = "";
 });
 
-function approveBook(id) {
-    const books = getBooks();
-    books.find(b => b.id === id).status = 'approved';
-    localStorage.setItem('og_books', JSON.stringify(books));
-    renderAdminDashboard();
-}
-
-function rejectBook(id) {
-    let books = getBooks().filter(b => b.id !== id);
-    localStorage.setItem('og_books', JSON.stringify(books));
-    renderAdminDashboard();
-}
+function approveBook(id) { const books = getBooks(); books.find(b => b.id === id).status = 'approved'; localStorage.setItem('og_books', JSON.stringify(books)); renderAdminDashboard(); }
+function rejectBook(id) { let books = getBooks().filter(b => b.id !== id); localStorage.setItem('og_books', JSON.stringify(books)); renderAdminDashboard(); }
 
 function saveAdminConfig() {
     const cfg = JSON.parse(localStorage.getItem('og_config'));
@@ -590,6 +544,37 @@ function saveAdminConfig() {
     cfg.whatsapp = document.getElementById('cfg-whatsapp').value;
     localStorage.setItem('og_config', JSON.stringify(cfg));
     alert("Configuration sauvegardée avec succès !");
+}
+
+function simulateAIAnalysis() {
+    const res = document.getElementById('ai-analysis-result');
+    res.style.display = 'block';
+    res.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Analyse en cours...";
+    setTimeout(() => {
+        res.innerHTML = "📊 <strong>Tendances détectées :</strong> Forte demande pour les 'Recettes de Cuisine Africaine Moderne' et les 'Guides d'Éducation Positive'. Les clients plébiscitent les promotions de 48h. Recommandation : Lancer une collection 'Bien-être en Famille' avec un prix d'appel promotionnel.";
+    }, 1500);
+}
+
+function exportCSV() {
+    const users = JSON.parse(localStorage.getItem('og_users'));
+    let csvContent = "data:text/csv;charset=utf-8,Nom,Email,Achats,Statut\n";
+    users.forEach(u => {
+        const level = u.purchases.length >= 5 ? "Ambassadeur" : (u.purchases.length >= 2 ? "Assidu" : "Nouveau");
+        csvContent += `${u.name},${u.email},${u.purchases.length},${level}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "clients_oceane_guides.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function toggleFaq(btn) {
+    btn.classList.toggle('active');
+    const answer = btn.nextElementSibling;
+    answer.classList.toggle('open');
 }
 
 // --- INITIALISATION ---
