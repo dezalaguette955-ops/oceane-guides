@@ -88,10 +88,34 @@
         .header-actions select, .header-actions button { background: transparent; border: 1px solid var(--or-champagne); padding: 5px 10px; border-radius: 20px; color: var(--encre-profonde); font-size: 0.85rem; }
         .admin-btn { font-size: 0.75rem; color: #999; border-color: #ddd; }
 
-        /* ================= HERO SECTION ================= */
+        /* ================= HERO SECTION (Finition 4) ================= */
         .hero { padding: 60px 0; text-align: center; }
-        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; }
-        .hero h1 span { color: var(--corail-velours); }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--or-champagne);
+            color: var(--or-champagne);
+            padding: 5px 20px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        .hero-title .accent-or { color: var(--or-champagne); font-style: italic; }
+        .hero-title .accent-corail { color: var(--corail-velours); }
+        .hero-divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--or-champagne), transparent);
+            margin: 20px auto 30px auto;
+        }
         .hero-video-container { max-width: 900px; margin: 40px auto; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-soft); background: var(--rose-poudre); }
         .hero-video-container video { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: block; }
         .impact-counters { display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
@@ -110,7 +134,9 @@
         .quiz-option { display: block; width: 100%; text-align: left; padding: 15px; margin: 10px 0; border: 1px solid #eee; border-radius: 8px; transition: var(--transition); }
         .quiz-option:hover { border-color: var(--or-champagne); background: var(--rose-poudre); }
 
-        /* ================= CARTES E-BOOKS ================= */
+        /* ================= SECTIONS PAR CATÉGORIE (Finition 5) ================= */
+        .catalog-section { margin-bottom: 60px; }
+        .catalog-section h2 { font-size: 2rem; border-bottom: 2px solid var(--or-champagne); display: inline-block; padding-bottom: 10px; margin-bottom: 30px; }
         .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
         .book-card { background: var(--blanc-pur); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-soft); transition: var(--transition); display: flex; flex-direction: column; }
         .book-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
@@ -122,15 +148,22 @@
         .book-actions button { flex: 1; padding: 8px; font-size: 0.85rem; border-radius: 20px; border: 1px solid var(--or-champagne); background: transparent; transition: var(--transition); }
         .book-actions button:hover { background: var(--or-champagne); color: var(--blanc-pur); }
 
-        /* ================= ATELIER COLORIAGE ================= */
+        /* ================= ATELIER COLORIAGE (Finition 2) ================= */
         .coloriage-section { background: var(--papier-creme); padding: 80px 0; }
-        .canvas-container { text-align: center; margin-top: 40px; }
+        .coloriage-layout { display: flex; gap: 40px; margin-top: 40px; align-items: flex-start; }
+        .coloriage-books-sidebar { flex: 1; max-width: 350px; }
+        .coloriage-books-sidebar h3 { font-size: 1.4rem; margin-bottom: 20px; color: var(--or-champagne); }
+        .coloriage-book-item { background: var(--blanc-pur); padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: var(--shadow-soft); display: flex; align-items: center; gap: 15px; }
+        .coloriage-book-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+        .coloriage-book-item button { padding: 5px 15px; font-size: 0.8rem; border-radius: 20px; border: 1px solid var(--corail-velours); color: var(--corail-velours); background: transparent; transition: var(--transition); margin-left: auto; }
+        .coloriage-book-item button:hover { background: var(--corail-velours); color: white; }
+        .canvas-container { flex: 1.5; text-align: center; }
         .canvas-tools { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
         .canvas-tools button { padding: 8px 15px; border-radius: 20px; border: 1px solid var(--or-champagne); background: var(--blanc-pur); transition: var(--transition); }
         .canvas-tools button.active { background: var(--corail-velours); color: var(--blanc-pur); }
         canvas { border: 2px solid var(--or-champagne); border-radius: var(--border-radius); cursor: crosshair; background: var(--blanc-pur); max-width: 100%; }
 
-        /* ================= TARIFS & VIP ================= */
+        /* ================= TARIFS & VIP (Finition 1) ================= */
         .pricing-section { padding: 80px 0; }
         .pricing-toggle { display: flex; justify-content: center; gap: 20px; margin-bottom: 40px; }
         .pricing-toggle button { padding: 10px 30px; border-radius: 30px; border: 1px solid var(--or-champagne); background: transparent; transition: var(--transition); }
@@ -169,7 +202,7 @@
         .commu-card h3 { margin-bottom: 15px; color: var(--or-champagne); }
         .defi-box { background: var(--blanc-pur); padding: 30px; border-radius: var(--border-radius); margin-top: 30px; border: 2px dashed var(--or-champagne); text-align: center; }
 
-        /* ================= ESPACE CLIENT / AUTEURS ================= */
+        /* ================= ESPACE CLIENT / AUTEURS (Finition 3) ================= */
         .espace-section { padding: 80px 0; }
         .espace-tabs { display: flex; gap: 20px; margin-bottom: 30px; justify-content: center; }
         .espace-tab { padding: 10px 30px; border-radius: 30px; border: 1px solid var(--or-champagne); transition: var(--transition); }
@@ -178,7 +211,7 @@
         .auteur-jauges { display: flex; gap: 20px; margin: 20px 0; }
         .jauge { flex: 1; background: #eee; height: 20px; border-radius: 10px; overflow: hidden; position: relative; }
         .jauge-fill { height: 100%; background: var(--corail-velours); width: 80%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: white; font-weight: bold; }
-        .jauge-fill.plateforme { background: var(--or-champagne); width: 20%; }
+        .jauge-fill.plateforme { background: var(--or-champagne); width: 20%; min-width: 115px; white-space: nowrap; }
 
         /* ================= MODALES ================= */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 2000; display: none; justify-content: center; align-items: center; }
@@ -203,13 +236,15 @@
             .header-inner { flex-wrap: wrap; gap: 10px; }
             .nav-menu { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; font-size: 0.8rem; margin-top: 10px; }
             .logo-container img { height: 72px; }
-            .hero h1 { font-size: 2.5rem; }
+            .hero-title { font-size: 2.5rem; }
             .grid-2, .grid-3, .grid-4, .pricing-grid, .commu-grid { grid-template-columns: 1fr; }
             .fondatrice-container { flex-direction: column; padding: 30px; }
             .pricing-card.premium { transform: none; }
+            .coloriage-layout { flex-direction: column; }
+            .coloriage-books-sidebar { max-width: 100%; width: 100%; }
         }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
+            .hero-title { font-size: 2rem; }
             .header-actions { font-size: 0.75rem; gap: 8px; flex-wrap: wrap; justify-content: center; }
             .impact-counters { gap: 20px; }
             .espace-tabs { flex-direction: column; align-items: center; }
@@ -252,9 +287,14 @@
         </div>
     </header>
 
-    <!-- SECTION HERO -->
+    <!-- SECTION HERO (Finition 4) -->
     <section id="accueil" class="hero container">
-        <h1 data-i18n="hero_title">L'Excellence Éditoriale Digitale — <span>Ebooks pour petits et grands</span></h1>
+        <div class="hero-badge" data-i18n="hero_badge">Maison d'Édition Digitale</div>
+        <h1 class="hero-title">
+            <span class="accent-or">L'Excellence</span> Éditoriale Digitale<br>
+            <span class="accent-corail">— Ebooks pour petits et grands</span>
+        </h1>
+        <div class="hero-divider"></div>
         <div class="hero-video-container">
             <video src="video-oceane.mp4" autoplay muted loop playsinline controls style="width:100%; aspect-ratio:16/9; object-fit:contain; background:#FDF4F2;"></video>
         </div>
@@ -322,39 +362,51 @@
         </div>
     </section>
 
-    <!-- APERCU RAPIDE & AVIS -->
-    <section class="container section-padding">
+    <!-- APERCU RAPIDE & CATALOGUE (Finition 5) -->
+    <section id="bibliotheque" class="container section-padding">
         <h2 class="text-center section-title" data-i18n="apercu_title">Aperçu Rapide 15 Secondes & Avis Clients Vérifiés</h2>
         <p class="text-center section-subtitle" data-i18n="apercu_sub">Écoutez un extrait ou lisez la première page.</p>
-        <div class="book-grid" id="book-catalog">
-            <!-- Les livres seront injectés par JS -->
+        
+        <div id="catalog-sections">
+            <!-- Les sections seront injectées par JS -->
         </div>
     </section>
 
-    <!-- ATELIER COLORIAGE -->
+    <!-- ATELIER COLORIAGE (Finition 2) -->
     <section id="atelier" class="coloriage-section">
         <div class="container">
             <h2 class="text-center section-title" data-i18n="atelier_title">Atelier de Coloriage Magique</h2>
             <p class="text-center section-subtitle" data-i18n="atelier_sub">Éveillez la créativité de vos enfants avec nos crayons magiques.</p>
             
-            <div class="canvas-container">
-                <div class="canvas-tools">
-                    <button class="tool-btn active" data-tool="crayon" data-i18n="tool_crayon">✏️ Crayon</button>
-                    <button class="tool-btn" data-tool="pinceau" data-i18n="tool_pinceau">🖌️ Pinceau</button>
-                    <button class="tool-btn" data-tool="paillette" data-i18n="tool_paillette">✨ Pailleté</button>
-                    <button class="tool-btn" data-tool="gomme" data-i18n="tool_gomme">🧽 Gomme</button>
-                    <input type="color" id="color-picker" value="#D9785F" style="width: 40px; height: 40px; border: none; border-radius: 50%; cursor: pointer;">
-                    <input type="range" id="brush-size" min="2" max="20" value="5" style="width: 100px;">
+            <div class="coloriage-layout">
+                <!-- Cahiers de coloriage dédiés -->
+                <div class="coloriage-books-sidebar">
+                    <h3 data-i18n="atelier_books_title">Nos Cahiers Magiques</h3>
+                    <div id="coloriage-books-list">
+                        <!-- Injecté par JS -->
+                    </div>
                 </div>
-                <canvas id="coloriage-canvas" width="800" height="500"></canvas>
-                <div style="margin-top: 20px;">
-                    <button class="btn-primary" id="download-coloriage" data-i18n="btn_download_coloriage">Télécharger mon œuvre</button>
+
+                <!-- Chevalet de dessin -->
+                <div class="canvas-container">
+                    <div class="canvas-tools">
+                        <button class="tool-btn active" data-tool="crayon" data-i18n="tool_crayon">✏️ Crayon</button>
+                        <button class="tool-btn" data-tool="pinceau" data-i18n="tool_pinceau">🖌️ Pinceau</button>
+                        <button class="tool-btn" data-tool="paillette" data-i18n="tool_paillette">✨ Pailleté</button>
+                        <button class="tool-btn" data-tool="gomme" data-i18n="tool_gomme">🧽 Gomme</button>
+                        <input type="color" id="color-picker" value="#D9785F" style="width: 40px; height: 40px; border: none; border-radius: 50%; cursor: pointer;">
+                        <input type="range" id="brush-size" min="2" max="20" value="5" style="width: 100px;">
+                    </div>
+                    <canvas id="coloriage-canvas" width="800" height="500"></canvas>
+                    <div style="margin-top: 20px;">
+                        <button class="btn-primary" id="download-coloriage" data-i18n="btn_download_coloriage">Télécharger mon œuvre</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TARIFS & VIP -->
+    <!-- TARIFS & VIP (Finition 1) -->
     <section id="tarifs" class="pricing-section container">
         <h2 class="text-center section-title" data-i18n="tarifs_title">Tarifs & VIP</h2>
         <p class="text-center section-subtitle" data-i18n="tarifs_sub">Choisissez l'abonnement qui vous correspond.</p>
@@ -367,7 +419,7 @@
         <div class="pricing-grid">
             <div class="pricing-card">
                 <h3 data-i18n="plan_decouverte">Découverte</h3>
-                <div class="price">0 FCFA</div>
+                <div class="price" data-price-mois="0" data-price-an="0">0 FCFA</div>
                 <ul>
                     <li data-i18n="plan_decouverte_1">Extraits gratuits</li>
                     <li data-i18n="plan_decouverte_2">1 coloriage d'essai</li>
@@ -485,7 +537,7 @@
         </div>
     </section>
 
-    <!-- ESPACE CLIENT & AUTEURS -->
+    <!-- ESPACE CLIENT & AUTEURS (Finition 3) -->
     <section class="espace-section container">
         <div class="espace-tabs">
             <button class="espace-tab active" onclick="switchEspace('client')" data-i18n="espace_client">Espace Client</button>
@@ -632,19 +684,19 @@
             { id: 2, title: "Cahier de Coloriage : Animaux", cat: "Coloriage", desc: "Cahier de coloriage magique avec crayons tactiles.", price: 3500, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Coloriage+Animaux" },
             { id: 3, title: "Cahier de Coloriage : Mandalas", cat: "Coloriage", desc: "Mandalas pour petits et grands.", price: 3500, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Coloriage+Mandalas" },
             { id: 4, title: "Cahier de Coloriage : Espace", cat: "Coloriage", desc: "Voyagez dans l'espace en couleurs.", price: 3500, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Coloriage+Espace" },
-            { id: 5, title: "Le Pouvoir du Mindset", cat: "Développement Personnel", desc: "Transformez votre mentalité pour réussir.", price: 7900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Mindset" },
+            { id: 5, title: "Le Pouvoir du Mindset", cat: "Adultes", desc: "Transformez votre mentalité pour réussir.", price: 7900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Mindset" },
             { id: 6, title: "Cuisine du Monde", cat: "Cuisine", desc: "Recettes du monde avec mode mains libres.", price: 5900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Cuisine+Monde" },
             { id: 7, title: "Recettes pour Enfants", cat: "Cuisine", desc: "Des recettes ludiques à faire en famille.", price: 4900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Recettes+Enfants" },
             { id: 8, title: "Guide des Animaux", cat: "Animaux", desc: "Tout sur le soin et le bien-être des animaux.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Guide+Animaux" },
-            { id: 9, title: "Spiritualité Quotidienne", cat: "Spiritualité", desc: "Rituels et prières pour l'apaisement.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Spiritualite" },
-            { id: 10, title: "Entrepreneuriat Digital", cat: "Business", desc: "Lancez votre business en ligne.", price: 9900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Business" },
+            { id: 9, title: "Spiritualité Quotidienne", cat: "Adultes", desc: "Rituels et prières pour l'apaisement.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Spiritualite" },
+            { id: 10, title: "Entrepreneuriat Digital", cat: "Adultes", desc: "Lancez votre business en ligne.", price: 9900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Business" },
             { id: 11, title: "Co-Créateur d'Histoires", cat: "Enfants", desc: "Créez vos propres histoires magiques.", price: 5900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=CoCreateur" },
             { id: 12, title: "Contes du Soir", cat: "Enfants", desc: "Histoires pour s'endormir paisiblement.", price: 4900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Contes+Soir" },
-            { id: 13, title: "Livre du Mois : Éveil & Conscience", cat: "Développement Personnel", desc: "Notre sélection du mois pour grandir.", price: 7900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Livre+du+Mois" },
+            { id: 13, title: "Livre du Mois : Éveil & Conscience", cat: "Adultes", desc: "Notre sélection du mois pour grandir.", price: 7900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Livre+du+Mois" },
             { id: 14, title: "Art de Vivre", cat: "Animaux", desc: "Décoration et bien-être à la maison.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Art+de+Vivre" },
             { id: 15, title: "Cahier Coloriage : Noël", cat: "Coloriage", desc: "Magie de Noël à colorier.", price: 3500, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Coloriage+Noel" },
             { id: 16, title: "Cuisine Végétarienne", cat: "Cuisine", desc: "Recettes saines et savoureuses.", price: 5900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Cuisine+Veggie" },
-            { id: 17, title: "L'Art de la Prière", cat: "Spiritualité", desc: "Connectez-vous à votre spiritualité.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Priere" },
+            { id: 17, title: "L'Art de la Prière", cat: "Adultes", desc: "Connectez-vous à votre spiritualité.", price: 6900, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Priere" },
             { id: 18, title: "Cahier Coloriage : Océan", cat: "Coloriage", desc: "Explorez les fonds marins en couleur.", price: 3500, img: "https://via.placeholder.com/300x200/FDF4F2/C99E57?text=Coloriage+Ocean" }
         ];
 
@@ -656,6 +708,7 @@
         const translations = {
             fr: {
                 nav_accueil: "Accueil", nav_biblio: "Bibliothèque", nav_atelier: "Atelier Coloriage", nav_tarifs: "Tarifs & VIP", nav_fondatrice: "La Fondatrice", nav_commu: "Communauté", nav_client: "Espace Client", nav_auteurs: "Espace Auteurs",
+                hero_badge: "Maison d'Édition Digitale",
                 hero_title: "L'Excellence Éditoriale Digitale — Ebooks pour petits et grands",
                 counter_lecteurs: "Lecteurs", counter_pays: "Pays", counter_avis: "Avis Vérifiés", counter_note: "Note Moyenne",
                 btn_oracle: "Tirer ma Pensée du Jour",
@@ -666,7 +719,13 @@
                 quiz_q3: "Quel format préférez-vous ?", quiz_q3_a: "Livre Audio Doux", quiz_q3_b: "Lecture classique", quiz_q3_c: "Interactif / Coloriage",
                 quiz_result_title: "Nos recommandations pour vous :", quiz_restart: "Recommencer",
                 apercu_title: "Aperçu Rapide 15 Secondes & Avis Clients Vérifiés", apercu_sub: "Écoutez un extrait ou lisez la première page.",
+                cat_enfants: "1. Enfants & Jeunesse",
+                cat_adultes: "2. Adultes, Développement Personnel, Spiritualité & Business",
+                cat_cuisine: "3. Recettes de Cuisine",
+                cat_animaux: "4. Animaux & Art de Vivre",
                 atelier_title: "Atelier de Coloriage Magique", atelier_sub: "Éveillez la créativité de vos enfants avec nos crayons magiques.",
+                atelier_books_title: "Nos Cahiers Magiques",
+                btn_colorier: "Colorier ce cahier",
                 tool_crayon: "✏️ Crayon", tool_pinceau: "🖌️ Pinceau", tool_paillette: "✨ Pailleté", tool_gomme: "🧽 Gomme", btn_download_coloriage: "Télécharger mon œuvre",
                 tarifs_title: "Tarifs & VIP", tarifs_sub: "Choisissez l'abonnement qui vous correspond.", tarifs_mois: "Mensuel", tarifs_an: "Annuel (-20%)",
                 plan_decouverte: "Découverte", plan_decouverte_1: "Extraits gratuits", plan_decouverte_2: "1 coloriage d'essai", plan_decouverte_3: "Oracle du Jour", plan_decouverte_4: "Achats à l'unité", plan_decouverte_5: "Club des Lecteurs",
@@ -706,6 +765,7 @@
             },
             en: {
                 nav_accueil: "Home", nav_biblio: "Library", nav_atelier: "Coloring Workshop", nav_tarifs: "Pricing & VIP", nav_fondatrice: "The Founder", nav_commu: "Community", nav_client: "Client Area", nav_auteurs: "Authors Area",
+                hero_badge: "Digital Publishing House",
                 hero_title: "Digital Editorial Excellence — Ebooks for young and old",
                 counter_lecteurs: "Readers", counter_pays: "Countries", counter_avis: "Verified Reviews", counter_note: "Average Rating",
                 btn_oracle: "Draw my Daily Thought",
@@ -716,7 +776,13 @@
                 quiz_q3: "Which format do you prefer?", quiz_q3_a: "Soft Audiobook", quiz_q3_b: "Classic reading", quiz_q3_c: "Interactive / Coloring",
                 quiz_result_title: "Our recommendations for you:", quiz_restart: "Restart",
                 apercu_title: "15-Second Quick Preview & Verified Customer Reviews", apercu_sub: "Listen to an excerpt or read the first page.",
+                cat_enfants: "1. Children & Youth",
+                cat_adultes: "2. Adults, Personal Development, Spirituality & Business",
+                cat_cuisine: "3. Cooking Recipes",
+                cat_animaux: "4. Animals & Art of Living",
                 atelier_title: "Magic Coloring Workshop", atelier_sub: "Awaken your children's creativity with our magic pencils.",
+                atelier_books_title: "Our Magic Books",
+                btn_colorier: "Color this book",
                 tool_crayon: "✏️ Pencil", tool_pinceau: "🖌️ Brush", tool_paillette: "✨ Glitter", tool_gomme: "🧽 Eraser", btn_download_coloriage: "Download my artwork",
                 tarifs_title: "Pricing & VIP", tarifs_sub: "Choose the subscription that suits you.", tarifs_mois: "Monthly", tarifs_an: "Annual (-20%)",
                 plan_decouverte: "Discovery", plan_decouverte_1: "Free excerpts", plan_decouverte_2: "1 trial coloring page", plan_decouverte_3: "Daily Oracle", plan_decouverte_4: "Single purchases", plan_decouverte_5: "Readers Club",
@@ -765,11 +831,9 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
-            // Mise à jour des prix
             updatePrices();
-            // Mise à jour du placeholder de la barre de recherche
-            renderCatalog();
-            // Mise à jour du quiz si nécessaire
+            renderCatalogSections();
+            renderColoriageBooks();
             resetQuiz();
         }
 
@@ -786,48 +850,123 @@
                 
                 if (baseMois !== undefined && baseAn !== undefined) {
                     let baseVal = period === "mois" ? baseMois : baseAn;
-                    let converted = Math.round(baseVal * rates[currentCurrency]);
                     
-                    if (currentCurrency === "EUR" && converted < 1) converted = baseVal === 4900 ? 7.90 : 14.90;
-                    if (currentCurrency === "USD" && converted < 1) converted = baseVal === 4900 ? 8.90 : 15.90;
+                    if (baseVal === 0) {
+                        el.innerText = `0${symbols[currentCurrency]}`;
+                    } else {
+                        let converted = Math.round(baseVal * rates[currentCurrency]);
+                        
+                        if (currentCurrency === "EUR" && converted < 1) {
+                            if (baseVal === 4900) converted = 7.90;
+                            else if (baseVal === 47000) converted = 75;
+                            else if (baseVal === 8900) converted = 14.90;
+                            else if (baseVal === 85000) converted = 142;
+                            else converted = (baseVal / 655).toFixed(2);
+                        }
+                        if (currentCurrency === "USD" && converted < 1) {
+                            if (baseVal === 4900) converted = 8.90;
+                            else if (baseVal === 47000) converted = 85;
+                            else if (baseVal === 8900) converted = 15.90;
+                            else if (baseVal === 85000) converted = 152;
+                            else converted = (baseVal / 600).toFixed(2);
+                        }
 
-                    el.innerText = `${converted.toLocaleString("fr-FR")}${symbols[currentCurrency]} / ${period === "mois" ? "mois" : "an"}`;
-                } else if (el.innerText.includes("0 ")) {
-                    el.innerText = `0${symbols[currentCurrency]}`;
+                        el.innerText = `${converted.toLocaleString("fr-FR")}${symbols[currentCurrency]} / ${period === "mois" ? "mois" : "an"}`;
+                    }
                 }
             });
         }
 
-        // ================= GESTION DU CATALOGUE =================
-        function renderCatalog(filterCat = null) {
-            const container = document.getElementById("book-catalog");
+        // ================= GESTION DU CATALOGUE (Finition 5) =================
+        function renderCatalogSections() {
+            const container = document.getElementById("catalog-sections");
             container.innerHTML = "";
-            
-            const filtered = filterCat ? catalogue.filter(b => b.cat === filterCat) : catalogue;
+
+            const sections = [
+                { key: "cat_enfants", cat: "Enfants" },
+                { key: "cat_adultes", cat: "Adultes" },
+                { key: "cat_cuisine", cat: "Cuisine" },
+                { key: "cat_animaux", cat: "Animaux" }
+            ];
+
             const rates = { FCFA: 1, EUR: 0.0015, USD: 0.0017 };
             const symbols = { FCFA: " FCFA", EUR: " €", USD: " $" };
 
-            filtered.forEach(book => {
-                let priceConv = Math.round(book.price * rates[currentCurrency]);
-                if (currentCurrency === "EUR" && priceConv < 1) priceConv = (book.price / 655).toFixed(2);
-                if (currentCurrency === "USD" && priceConv < 1) priceConv = (book.price / 600).toFixed(2);
+            sections.forEach(section => {
+                const books = catalogue.filter(b => b.cat === section.cat && b.cat !== "Coloriage");
+                if (books.length === 0) return;
 
-                const card = document.createElement("div");
-                card.className = "book-card";
-                card.innerHTML = `
-                    <div class="book-cover" style="background-image: url('${book.img}'); background-size: cover; background-position: center;"></div>
-                    <div class="book-info">
-                        <div class="book-title">${book.title}</div>
-                        <div class="book-desc">${book.desc}</div>
-                        <div style="font-weight: bold; color: var(--corail-velours); margin-bottom: 10px;">${priceConv}${symbols[currentCurrency]}</div>
-                        <div class="book-actions">
-                            <button onclick="addToCart(${book.id})">${translations[currentLang].btn_add_cart}</button>
-                            <button onclick="playPreview('${book.title}')">${translations[currentLang].btn_preview}</button>
+                const sectionEl = document.createElement("div");
+                sectionEl.className = "catalog-section";
+                
+                const title = document.createElement("h2");
+                title.className = "section-title";
+                title.innerText = translations[currentLang][section.key];
+                sectionEl.appendChild(title);
+
+                const grid = document.createElement("div");
+                grid.className = "book-grid";
+
+                books.forEach(book => {
+                    let priceConv = Math.round(book.price * rates[currentCurrency]);
+                    if (currentCurrency === "EUR" && priceConv < 1) priceConv = (book.price / 655).toFixed(2);
+                    if (currentCurrency === "USD" && priceConv < 1) priceConv = (book.price / 600).toFixed(2);
+
+                    const card = document.createElement("div");
+                    card.className = "book-card";
+                    card.innerHTML = `
+                        <div class="book-cover" style="background-image: url('${book.img}'); background-size: cover; background-position: center;"></div>
+                        <div class="book-info">
+                            <div class="book-title">${book.title}</div>
+                            <div class="book-desc">${book.desc}</div>
+                            <div style="font-weight: bold; color: var(--corail-velours); margin-bottom: 10px;">${priceConv}${symbols[currentCurrency]}</div>
+                            <div class="book-actions">
+                                <button onclick="addToCart(${book.id})">${translations[currentLang].btn_add_cart}</button>
+                                <button onclick="playPreview('${book.title}')">${translations[currentLang].btn_preview}</button>
+                            </div>
                         </div>
-                    </div>
-                `;
-                container.appendChild(card);
+                    `;
+                    grid.appendChild(card);
+                });
+
+                sectionEl.appendChild(grid);
+                container.appendChild(sectionEl);
             });
+        }
+
+        // ================= ATELIER COLORIAGE : CAHIERS (Finition 2) =================
+        function renderColoriageBooks() {
+            const container = document.getElementById("coloriage-books-list");
+            container.innerHTML = "";
+
+            const coloriageBooks = catalogue.filter(b => b.cat === "Coloriage");
+
+            coloriageBooks.forEach(book => {
+                const item = document.createElement("div");
+                item.className = "coloriage-book-item";
+                item.innerHTML = `
+                    <img src="${book.img}" alt="${book.title}">
+                    <div>
+                        <div style="font-weight: 600; font-size: 0.9rem;">${book.title}</div>
+                        <div style="font-size: 0.8rem; color: #666;">${book.desc}</div>
+                    </div>
+                    <button onclick="loadColoriage(${book.id})">${translations[currentLang].btn_colorier}</button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function loadColoriage(id) {
+            // Simulation : charge un dessin de fond dans le canvas
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = "#1E1815";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(100, 100, 600, 300);
+            ctx.beginPath();
+            ctx.arc(400, 250, 100, 0, Math.PI * 2);
+            ctx.stroke();
+            alert(`Cahier "${catalogue.find(b => b.id === id).title}" chargé dans l'atelier !`);
         }
 
         // ================= BAROMETRE =================
@@ -836,12 +975,26 @@
                 document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
                 this.classList.add("active");
                 const mood = this.getAttribute("data-mood");
-                let cat = "Développement Personnel";
+                let cat = "Adultes";
                 if (mood === "famille" || mood === "apaisement") cat = "Enfants";
                 if (mood === "cuisiner") cat = "Cuisine";
-                if (mood === "inspiration") cat = "Spiritualité";
-                if (mood === "entreprendre") cat = "Business";
-                renderCatalog(cat);
+                if (mood === "inspiration") cat = "Adultes";
+                if (mood === "entreprendre") cat = "Adultes";
+                
+                // Afficher uniquement la section correspondante ou filtrer le catalogue
+                document.getElementById("catalog-sections").scrollIntoView({ behavior: "smooth" });
+                // Optionnel : mettre en évidence la section
+                document.querySelectorAll(".catalog-section").forEach(s => s.style.display = "none");
+                const sections = document.querySelectorAll(".catalog-section");
+                sections.forEach(s => {
+                    const title = s.querySelector("h2").innerText;
+                    if ((cat === "Enfants" && title.includes("Enfants")) ||
+                        (cat === "Cuisine" && title.includes("Recettes")) ||
+                        (cat === "Adultes" && title.includes("Adultes")) ||
+                        (cat === "Animaux" && title.includes("Animaux"))) {
+                        s.style.display = "block";
+                    }
+                });
             });
         });
 
@@ -911,7 +1064,6 @@
         let currentColor = "#D9785F";
         let brushSize = 5;
 
-        // Initialisation fond blanc
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -996,7 +1148,6 @@
             document.getElementById(id).classList.remove("active");
         }
 
-        // Fermer les modales en cliquant à l'extérieur ou avec Échap
         document.querySelectorAll(".modal-overlay").forEach(overlay => {
             overlay.addEventListener("click", function(e) {
                 if (e.target === this) {
@@ -1034,7 +1185,6 @@
             if (pin === "2026" || pin === "1234") {
                 closeModal("modal-admin");
                 alert("Bienvenue dans votre tableau de bord Administrateur. (Simulation)");
-                // Ici on ouvrirait l'espace admin complet
             } else {
                 alert("Code PIN incorrect.");
             }
@@ -1061,7 +1211,6 @@
 
         // ================= APERCU AUDIO =================
         function playPreview(title) {
-            // Simulation d'écoute
             if ('speechSynthesis' in window) {
                 const utterance = new SpeechSynthesisUtterance(`Ceci est un extrait de ${title}.`);
                 utterance.lang = currentLang === "fr" ? "fr-FR" : "en-US";
@@ -1138,10 +1287,9 @@
         document.getElementById("currency-select").addEventListener("change", (e) => {
             currentCurrency = e.target.value;
             updatePrices();
-            renderCatalog();
+            renderCatalogSections();
         });
 
-        // Tarifs Mensuel / Annuel
         document.querySelectorAll(".pricing-toggle button").forEach(btn => {
             btn.addEventListener("click", function() {
                 document.querySelectorAll(".pricing-toggle button").forEach(b => b.classList.remove("active"));
@@ -1152,17 +1300,15 @@
 
         // ================= INITIALISATION =================
         window.addEventListener("DOMContentLoaded", () => {
-            // Détection de la langue
             const userLang = navigator.language || navigator.userLanguage;
             const lang = userLang.startsWith("fr") ? "fr" : "en";
             document.getElementById("lang-select").value = lang;
             setLanguage(lang);
             
-            // Rendu initial du catalogue
-            renderCatalog();
+            renderCatalogSections();
+            renderColoriageBooks();
             updateCartDisplay();
 
-            // Gestion du bouton "Ajouter au panier" dans les modales
             document.addEventListener("click", (e) => {
                 if (e.target.tagName === "BUTTON" && e.target.innerText.includes("caisse")) {
                     alert("Redirection vers la passerelle de paiement sécurisée PayTech / Wave / Xoom... (Simulation)");
