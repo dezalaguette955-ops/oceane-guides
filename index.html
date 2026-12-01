@@ -1,593 +1,2260 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="OCEANE GUIDES — Maison d'édition digitale, atelier créatif & marketplace internationale inclusive. Ebooks pour petits et grands.">
-<meta name="theme-color" content="#FDF4F2">
-<title>OCEANE GUIDES — Maison d'Édition Digitale</title>
-<link rel="icon" href="logo-oceane-guides.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="OCEANE GUIDES - Livres, coloriages, livres audio et contenus éducatifs bilingues FR/EN par Oceane Deza Laguette" />
+<meta name="theme-color" content="#6D1A36" />
+<link rel="icon" href="logo-oceane-guides.png" type="image/png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="logo-oceane-guides.png" />
+<title>OCEANE GUIDES — Studio Digital Oceane Deza Laguette</title>
+
+<style>
+/* ============ RESET & VARIABLES ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blanc-ivoire: #FAF7F5;
+  --rouge-bordeaux: #6D1A36;
+  --dore-champagne: #C5A059;
+  --texte: #2b2b2b;
+  --gris-doux: #6b6b6b;
+  --bordure: #e8e2d8;
+  --ombre: rgba(109, 26, 54, 0.15);
+  --ombre-forte: rgba(0, 0, 0, 0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--blanc-ivoire);
+  color: var(--texte);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.modal-open { overflow: hidden; }
+
+img, video { max-width: 100%; display: block; }
+
+a { color: var(--rouge-bordeaux); text-decoration: none; }
+a:hover { color: var(--dore-champagne); }
+
+/* ============ HEADER ============ */
+.header {
+  background: linear-gradient(135deg, var(--rouge-bordeaux), #8a2445);
+  color: white;
+  padding: 0.8rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px var(--ombre);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid var(--dore-champagne);
+  object-fit: cover;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background-color: white;
+  color: var(--rouge-bordeaux);
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--dore-champagne), #d4b06a);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--rouge-bordeaux);
+  color: white;
+  border: 1px solid var(--dore-champagne);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+.lang-switch {
+  display: flex;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.lang-switch button {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.lang-switch button.active {
+  background: var(--dore-champagne);
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: white;
+  background: rgba(255,255,255,0.1);
+  padding: 0.4rem 0.7rem;
+  border-radius: 50%;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--dore-champagne);
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.cart-badge.show { display: flex; }
+
+/* ============ ONGLETS ============ */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 78px;
+  z-index: 900;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--rouge-bordeaux);
+  background: white;
+  color: var(--rouge-bordeaux);
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+  background: var(--rouge-bordeaux);
+  color: white;
+}
+
+/* ============ SECTIONS ============ */
+.main-content {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--gris-doux);
+  margin-bottom: 2rem;
+}
+
+/* ============ HERO ACCUEIL ============ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(109,26,54,0.05), rgba(197,160,89,0.08));
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  color: var(--gris-doux);
+  margin-bottom: 1.5rem;
+}
+
+.hero-media {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px var(--ombre);
+}
+
+.hero-media img,
+.hero-media video {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+/* ============ COLLECTIONS ============ */
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.collection-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  border-top: 4px solid var(--dore-champagne);
+}
+
+.collection-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px var(--ombre);
+}
+
+.collection-cover {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.collection-info {
+  padding: 1.2rem;
+}
+
+.collection-title {
+  font-size: 1.15rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 0.4rem;
+}
+
+.collection-desc {
+  color: var(--gris-doux);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* ============ LIVRES / GRILLE ============ */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+}
+
+.book-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px var(--ombre);
+}
+
+.book-cover {
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  position: relative;
+}
+
+.book-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--dore-champagne);
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.book-info { padding: 1.2rem; }
+
+.book-title {
+  font-size: 1.1rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 0.3rem;
+}
+
+.book-author {
+  color: var(--gris-doux);
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.book-price {
+  font-weight: bold;
+  color: var(--rouge-bordeaux);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.book-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.book-actions .btn {
+  flex: 1;
+  font-size: 0.85rem;
+  padding: 0.5rem;
+}
+
+/* ============ COLORIAGE ============ */
+.coloring-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.coloring-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.coloring-card:hover { transform: translateY(-4px); }
+
+.coloring-preview {
+  width: 100%;
+  height: 180px;
+  background: var(--blanc-ivoire);
+  border: 2px dashed var(--dore-champagne);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 0.8rem;
+}
+
+/* ============ LISEUSE ============ */
+.reader-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  min-height: 500px;
+}
+
+.reader-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--blanc-ivoire);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.reader-content {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  text-align: justify;
+  min-height: 400px;
+}
+
+.reader-protected {
+  background: #fff3cd;
+  border-left: 4px solid var(--dore-champagne);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #856404;
+}
+
+/* ============ AUDIO ============ */
+.audio-player {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.audio-cover {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 4rem;
+  box-shadow: 0 10px 30px var(--ombre);
+}
+
+.audio-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.audio-progress {
+  width: 100%;
+  height: 6px;
+  background: var(--blanc-ivoire);
+  border-radius: 3px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.audio-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rouge-bordeaux), var(--dore-champagne));
+  transition: width 0.3s ease;
+}
+
+/* ============ ACCESSIBILITÉ ============ */
+.accessibility-panel {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.accessibility-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.accessibility-option {
+  background: var(--blanc-ivoire);
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.accessibility-option:hover,
+.accessibility-option.active {
+  border-color: var(--dore-champagne);
+  transform: translateY(-3px);
+}
+
+.accessibility-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ============ VIP / ABONNEMENTS ============ */
+.vip-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.vip-card {
+  background: white;
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  border-top: 5px solid var(--dore-champagne);
+}
+
+.vip-card:hover { transform: translateY(-5px); }
+
+.vip-card.featured {
+  border-top-color: var(--rouge-bordeaux);
+  background: linear-gradient(135deg, white, var(--blanc-ivoire));
+}
+
+.vip-title {
+  font-size: 1.5rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 0.5rem;
+}
+
+.vip-price {
+  font-size: 2.5rem;
+  color: var(--dore-champagne);
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.vip-price small {
+  font-size: 1rem;
+  color: var(--gris-doux);
+}
+
+.vip-features {
+  list-style: none;
+  text-align: left;
+  margin: 1.5rem 0;
+}
+
+.vip-features li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--blanc-ivoire);
+}
+
+.vip-features li::before {
+  content: "✓ ";
+  color: var(--dore-champagne);
+  font-weight: bold;
+}
+
+/* ============ QUIZ ============ */
+.quiz-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.quiz-question {
+  font-size: 1.3rem;
+  color: var(--rouge-bordeaux);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.quiz-option {
+  background: var(--blanc-ivoire);
+  padding: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.quiz-option:hover {
+  border-color: var(--dore-champagne);
+}
+
+.quiz-option.correct {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.quiz-option.wrong {
+  background: #f8d7da;
+  border-color: #dc3545;
+}
+
+.quiz-progress {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--gris-doux);
+}
+
+/* ============ DÉFI MENSUEL ============ */
+.defi-card {
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  color: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  margin: 2rem 0;
+  box-shadow: 0 10px 30px var(--ombre);
+}
+
+.defi-price {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.defi-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+  text-align: left;
+}
+
+.defi-feature {
+  background: rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+/* ============ ESPACE CLIENT ============ */
+.client-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border-left: 4px solid var(--dore-champagne);
+}
+
+.dashboard-card h3 {
+  color: var(--rouge-bordeaux);
+  margin-bottom: 1rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  color: var(--dore-champagne);
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+/* ============ ESPACE AUTEURS ============ */
+.authors-panel {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.split-info {
+  background: linear-gradient(135deg, var(--blanc-ivoire), white);
+  padding: 2rem;
+  border-radius: 15px;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.split-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.split-bar {
+  height: 80px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.split-author {
+  background: var(--dore-champagne);
+  width: 80%;
+}
+
+.split-platform {
+  background: var(--rouge-bordeaux);
+  width: 20%;
+}
+
+/* ============ ADMIN ============ */
+.admin-panel {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: white;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--blanc-ivoire);
+}
+
+.admin-table th {
+  background: var(--rouge-bordeaux);
+  color: white;
+  font-weight: 600;
+}
+
+.admin-table tr:hover { background: var(--blanc-ivoire); }
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-stat {
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.admin-stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+/* ============ MODALES — CORRECTION MAJEURE ============ */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ombre-forte);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: white;
+  border-radius: 15px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--rouge-bordeaux), var(--dore-champagne));
+  color: white;
+  padding: 1.3rem 1.5rem;
+  border-radius: 15px 15px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.3); }
+
+.modal-body { padding: 1.8rem; }
+
+.modal-footer {
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid var(--blanc-ivoire);
+  display: flex;
+  gap: 0.8rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ============ INSTALLATION PWA ============ */
+.install-steps { margin: 1.2rem 0; }
+
+.install-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+  padding: 1rem;
+  background: var(--blanc-ivoire);
+  border-radius: 8px;
+}
+
+.step-number {
+  background: var(--rouge-bordeaux);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.install-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--dore-champagne), var(--rouge-bordeaux));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.install-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--ombre);
+}
+
+.confirmation-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  display: none;
+  border-left: 4px solid #28a745;
+}
+
+.confirmation-message.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ FORMULAIRES ============ */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--rouge-bordeaux);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--blanc-ivoire);
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--dore-champagne);
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--rouge-bordeaux);
+  color: white;
+  padding: 2.5rem 2rem 1.5rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.footer-section h4 {
+  color: var(--dore-champagne);
+  margin-bottom: 1rem;
+}
+
+.footer-section p,
+.footer-section a {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.footer-section a:hover { color: var(--dore-champagne); }
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+}
+
+/* ============ NOTIFICATION ============ */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--dore-champagne);
+  color: white;
+  padding: 1rem 1.8rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  z-index: 10001;
+  animation: slideInRight 0.3s ease;
+  font-weight: 600;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+/* ============ ACCESSIBILITÉ DYNAMIQUE ============ */
+body.high-contrast {
+  --blanc-ivoire: #000;
+  --texte: #fff;
+  background: #000;
+  color: #fff;
+}
+
+body.large-text { font-size: 1.2rem; }
+body.extra-large-text { font-size: 1.4rem; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .header-content { flex-direction: column; gap: 0.8rem; }
+  .nav-buttons { justify-content: center; }
+  .hero { grid-template-columns: 1fr; padding: 1.5rem; }
+  .hero-text h1 { font-size: 1.8rem; }
+  .tabs { top: 140px; }
+  .books-grid { grid-template-columns: 1fr 1fr; }
+  .modal-content { margin: 0.5rem; max-height: 95vh; }
+  .modal-body { padding: 1.3rem; }
+  .split-info { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.5rem; }
+  .main-content { padding: 0 1rem; }
+}
+
+@media (max-width: 480px) {
+  .books-grid { grid-template-columns: 1fr; }
+  .btn { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
+}
+
+/* ============ GARANTIE CLIQUABILITÉ ============ */
+button, .btn, .tab-btn, .book-card, .cart-icon,
+.modal-close, .install-button, .collection-card,
+.coloring-card, .quiz-option, .accessibility-option {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+.modal * { pointer-events: auto; }
+</style>
 </head>
+
 <body>
 
 <!-- ============ HEADER ============ -->
-<header id="siteHeader">
-  <div class="header-inner">
-    <a class="logo-wrap" href="#accueil" aria-label="OCEANE GUIDES — Accueil">
-      <img id="logoImg" src="logo-oceane-guides.png" alt="Logo Oceane Guides — couronne au-dessus d'un livre ouvert">
+<header class="header">
+  <div class="header-content">
+    <a href="#" class="logo" data-fr="OCEANE GUIDES" data-en="OCEANE GUIDES">
+      <img src="logo-oceane-guides.png" alt="Logo OCEANE GUIDES" onerror="this.style.background='linear-gradient(135deg,#C5A059,#6D1A36)';this.style.display='flex';this.alt='OG'" />
+      <span>OCEANE GUIDES</span>
     </a>
-    <nav id="mainNav" aria-label="Navigation principale">
-      <a href="#accueil" class="nav-link active" data-page="page-home" data-i18n-en="Home">Accueil</a>
-      <a href="#bibliotheque" class="nav-link" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
-      <a href="#atelier" class="nav-link" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
-      <a href="#tarifs" class="nav-link" data-page="page-pricing" data-i18n-en="Pricing &amp; Plans">Tarifs &amp; Abonnements</a>
-      <a href="#fondatrice" class="nav-link" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
-      <a href="#communaute" class="nav-link" data-page="page-community" data-i18n-en="Community">Communauté</a>
-    </nav>
-    <div class="header-tools">
-      <div class="lang-switch" role="group" aria-label="Langue / Language">
-        <button id="btnFr" class="lang-btn active" aria-pressed="true">🇫🇷 FR</button>
-        <button id="btnEn" class="lang-btn" aria-pressed="false">🇬🇧 EN</button>
+
+    <div class="nav-buttons">
+      <button class="btn btn-ghost client-login" data-fr="Espace Client" data-en="Client Area">Espace Client</button>
+      <button class="btn btn-ghost admin-access" data-fr="Admin" data-en="Admin">Admin</button>
+      <div class="lang-switch">
+        <button class="active" data-lang="fr">FR</button>
+        <button data-lang="en">EN</button>
       </div>
-      <select id="currencySel" class="mini-select" aria-label="Devise / Currency">
-        <option value="XOF">FCFA</option>
-        <option value="EUR">EUR €</option>
-        <option value="USD">USD $</option>
-      </select>
-      <button id="btnCart" class="tool-btn" aria-label="Panier / Cart">🛒 <span id="cartCount" class="badge">0</span></button>
-      <button id="btnA11y" class="tool-btn" aria-label="Accessibilité / Accessibility" data-i18n-en="Accessibility">♿</button>
-      <button id="btnInstall" class="tool-btn install-btn" data-i18n-en="📲 App">📲 App</button>
-      <a href="#client" class="tool-btn solid" data-page="page-client" data-i18n-en="Client Space">Espace Client</a>
-      <a href="#auteurs" class="tool-btn" data-page="page-authors" data-i18n-en="Authors Space">Espace Auteurs</a>
-      <a href="#admin" class="admin-discreet" aria-label="Administration" data-i18n-en="Admin">🔒</a>
+      <div class="cart-icon" title="Panier">
+        🛒
+        <span class="cart-badge">0</span>
+      </div>
+      <button class="btn btn-primary open-install" data-fr="Installer l'App" data-en="Install App">Installer l'App</button>
     </div>
-    <button id="burger" aria-label="Menu">☰</button>
-  </div>
-  <div id="mobileMenu" hidden>
-    <a href="#accueil" data-page="page-home" data-i18n-en="Home">Accueil</a>
-    <a href="#bibliotheque" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
-    <a href="#atelier" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
-    <a href="#tarifs" data-page="page-pricing" data-i18n-en="Pricing &amp; Plans">Tarifs &amp; Abonnements</a>
-    <a href="#fondatrice" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
-    <a href="#communaute" data-page="page-community" data-i18n-en="Community">Communauté</a>
-    <a href="#client" data-page="page-client" data-i18n-en="Client Space">Espace Client</a>
-    <a href="#auteurs" data-page="page-authors" data-i18n-en="Authors Space">Espace Auteurs</a>
   </div>
 </header>
 
-<main id="app">
+<!-- ============ ONGLETS ============ -->
+<nav class="tabs">
+  <button class="tab-btn active" data-section="accueil" data-fr="Accueil" data-en="Home">Accueil</button>
+  <button class="tab-btn" data-section="coloriage" data-fr="Coloriage" data-en="Coloring">Coloriage</button>
+  <button class="tab-btn" data-section="liseuse" data-fr="Liseuse" data-en="Reader">Liseuse</button>
+  <button class="tab-btn" data-section="audio" data-fr="Audio" data-en="Audio">Audio</button>
+  <button class="tab-btn" data-section="accessibilite" data-fr="Accessibilité" data-en="Accessibility">Accessibilité</button>
+  <button class="tab-btn" data-section="vip" data-fr="VIP" data-en="VIP">VIP</button>
+  <button class="tab-btn" data-section="quiz" data-fr="Quiz" data-en="Quiz">Quiz</button>
+  <button class="tab-btn" data-section="defi" data-fr="Défi Mensuel" data-en="Monthly Challenge">Défi Mensuel</button>
+  <button class="tab-btn" data-section="auteurs" data-fr="Auteurs" data-en="Authors">Auteurs</button>
+</nav>
 
-<!-- ============ ACCUEIL ============ -->
-<section id="page-home" class="page active">
-  <div class="hero">
-    <p class="hero-kicker" data-i18n-en="Digital Publishing House · Creative Workshop · Inclusive International Marketplace">Maison d'Édition Digitale · Atelier Créatif · Marketplace Internationale Inclusive</p>
-    <h1 class="hero-title" data-i18n-en="Ebooks for little ones &amp; grown-ups">Ebooks pour petits et grands</h1>
-    <div class="video-stage">
-      <video id="heroVideo" src="video-oceane.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo de présentation Oceane Guides"></video>
-    </div>
-    <div class="hero-actions">
-      <button id="btnOracle" class="btn-gold" data-i18n-en="✨ Draw my Thought of the Day">✨ Tirer ma Pensée du Jour</button>
-      <a href="#bibliotheque" class="btn-coral" data-page="page-library" data-i18n-en="Explore the Library">Explorer la Bibliothèque</a>
-    </div>
-  </div>
+<!-- ============ CONTENU PRINCIPAL ============ -->
+<main class="main-content">
 
-  <!-- Baromètre d'humeur -->
-  <div class="mood-bar">
-    <h3 data-i18n-en="🧭 Today's Mood Barometer">🧭 Baromètre d'Humeur du Jour</h3>
-    <div class="mood-chips">
-      <button class="mood-chip" data-mood="inspiration" data-i18n-en="Need inspiration">💡 Besoin d'inspiration</button>
-      <button class="mood-chip" data-mood="calm" data-i18n-en="Craving calm">🕊️ Envie d'apaisement</button>
-      <button class="mood-chip" data-mood="entrepreneur" data-i18n-en="Ready to build">🚀 Prêt à entreprendre</button>
-      <button class="mood-chip" data-mood="family" data-i18n-en="Family creative time">🎨 Moment créatif en famille</button>
-      <button class="mood-chip" data-mood="cooking" data-i18n-en="Craving to cook">🍲 Envie de cuisiner</button>
-    </div>
-    <p id="moodResult" class="mood-result" hidden></p>
-  </div>
-
-  <!-- Quiz express -->
-  <div class="quiz-express card-luxe">
-    <h3 data-i18n-en="⚡ Express Quiz — Which book is made for me?">⚡ Quiz Express — Quel Livre est fait pour moi ?</h3>
-    <div id="quizBox">
-      <p id="quizQuestion" class="quiz-q"></p>
-      <div id="quizAnswers" class="quiz-answers"></div>
-    </div>
-    <p id="quizResult" class="quiz-result" hidden></p>
-    <button id="quizRestart" class="btn-ghost" hidden data-i18n-en="↻ Retake the quiz">↻ Recommencer le quiz</button>
-  </div>
-
-  <!-- Livre du mois -->
-  <div class="book-of-month card-luxe" id="bookOfMonth">
-    <span class="ribbon" data-i18n-en="👑 Book of the Month">👑 Livre du Mois</span>
-    <div class="bom-body" id="bomBody"></div>
-  </div>
-
-  <!-- Collections -->
-  <h2 class="section-title" data-i18n-en="Our Literary Collections">Nos Collections Littéraires</h2>
-  <div class="collections-grid">
-    <a href="#bibliotheque" class="collection-card" data-cat="jeunesse" data-page="page-library">
-      <span class="cc-emoji">🧚</span><h3 data-i18n-en="Children &amp; Young Adult">Enfants &amp; Jeunesse</h3>
-      <p data-i18n-en="Illustrated tales, bedtime stories, interactive &quot;You are the Hero&quot; &amp; Magic Co-Creator.">Contes illustrés, histoires du soir, Contes Interactifs « Dont Vous êtes le Héros » &amp; Co-Créateur d'Histoires Magiques.</p>
-    </a>
-    <a href="#atelier" class="collection-card" data-page="page-atelier">
-      <span class="cc-emoji">🖍️</span><h3 data-i18n-en="Magic Coloring Workshop">Atelier de Coloriage Magique</h3>
-      <p data-i18n-en="A dedicated creative space — never mixed with books. Free trial page included!">Un espace créatif dédié — jamais mélangé aux livres. 1 coloriage gratuit d'essai inclus !</p>
-    </a>
-    <a href="#bibliotheque" class="collection-card" data-cat="adulte" data-page="page-library">
-      <span class="cc-emoji">🦁</span><h3 data-i18n-en="Adults, Personal Development, Spirituality &amp; Business">Adultes, Développement Personnel, Spiritualité &amp; Business</h3>
-      <p data-i18n-en="Inner growth, mindset, digital entrepreneurship, Magic Highlighter &amp; Time Capsule.">Croissance intérieure, mindset, entrepreneuriat digital, Surligneur Magique &amp; Capsule Temporelle.</p>
-    </a>
-    <a href="#bibliotheque" class="collection-card" data-cat="cuisine" data-page="page-library">
-      <span class="cc-emoji">🍲</span><h3 data-i18n-en="Cooking Recipes (Global &amp; Kids)">Recettes de Cuisine (Global &amp; Spécial Enfants)</h3>
-      <p data-i18n-en="With Hands-Free Cooking Mode, auto portion scaling &amp; built-in timer.">Avec Mode Cuisine Mains Libres, ajustement automatique des portions &amp; minuteur intégré.</p>
-    </a>
-    <a href="#bibliotheque" class="collection-card" data-cat="animaux" data-page="page-library">
-      <span class="cc-emoji">🐾</span><h3 data-i18n-en="Animals &amp; Art of Living">Animaux &amp; Art de Vivre</h3>
-      <p data-i18n-en="Complete care &amp; home well-being guides.">Guides complets de soin et bien-être maison.</p>
-    </a>
-    <a href="#tarifs" class="collection-card gold" data-page="page-pricing">
-      <span class="cc-emoji">👑</span><h3 data-i18n-en="Royale Family Pass">Pass Famille Royale</h3>
-      <p data-i18n-en="Everything unlimited — reading, audio, coloring &amp; 4 family profiles.">Tout illimité — lecture, audio, coloriage &amp; 4 profils famille.</p>
-    </a>
-  </div>
-</section>
-
-<!-- ============ BIBLIOTHÈQUE ============ -->
-<section id="page-library" class="page">
-  <h2 class="page-title" data-i18n-en="The Library">La Bibliothèque</h2>
-  <div class="lib-toolbar card-luxe">
-    <input id="libSearch" type="search" class="input" placeholder="Rechercher un livre…" data-i18n-en-ph="Search a book…">
-    <div class="lib-filters" id="libFilters">
-      <button class="chip active" data-f="all" data-i18n-en="All">Tous</button>
-      <button class="chip" data-f="jeunesse" data-i18n-en="Children">Enfants</button>
-      <button class="chip" data-f="adulte" data-i18n-en="Adults">Adultes</button>
-      <button class="chip" data-f="cuisine" data-i18n-en="Recipes">Recettes</button>
-      <button class="chip" data-f="animaux" data-i18n-en="Animals">Animaux</button>
-      <button class="chip" data-f="coloriage" data-i18n-en="Coloring">Coloriage</button>
-    </div>
-  </div>
-  <div id="libGrid" class="lib-grid"></div>
-</section>
-
-<!-- ============ ATELIER COLORIAGE ============ -->
-<section id="page-atelier" class="page">
-  <h2 class="page-title" data-i18n-en="🖍️ The Magic Coloring Workshop">🖍️ L'Atelier de Coloriage Magique</h2>
-  <p class="page-sub" data-i18n-en="Dedicated creative space — never mixed with books.">Espace créatif dédié — jamais mélangé aux livres.</p>
-  <div id="parentGate" class="card-luxe gate">
-    <h3 data-i18n-en="🔒 Parental Lock">🔒 Verrou Parental</h3>
-    <p id="parentQ" class="quiz-q"></p>
-    <input id="parentA" class="input" type="number" inputmode="numeric" placeholder="Réponse">
-    <button id="parentGo" class="btn-gold" data-i18n-en="Unlock the workshop">Déverrouiller l'atelier</button>
-  </div>
-  <div id="atelierZone" hidden>
-    <div class="atelier-layout">
-      <div class="coloring-stage card-luxe">
-        <div class="canvas-wrap">
-          <canvas id="tplCanvas" width="640" height="480"></canvas>
-          <canvas id="drawCanvas" width="640" height="480"></canvas>
-        </div>
-        <div class="tools">
-          <div class="swatches" id="swatches"></div>
-          <button class="tool active" data-tool="crayon" title="Crayon vif" data-i18n-en="Vivid pencil">✏️</button>
-          <button class="tool" data-tool="glitter" title="Crayon pailleté doré" data-i18n-en="Golden glitter">✨</button>
-          <button class="tool" data-tool="felt" title="Feutre doux" data-i18n-en="Soft felt">🖊️</button>
-          <button class="tool" data-tool="eraser" title="Gomme" data-i18n-en="Eraser">🧽</button>
-          <label class="thick" data-i18n-en="Thickness">Épaisseur <input id="brushSize" type="range" min="2" max="28" value="8"></label>
-          <button id="clearBtn" class="btn-ghost" data-i18n-en="Clear">Vider</button>
-          <button id="saveArtBtn" class="btn-gold" data-i18n-en="🖼️ Add to Honor Gallery">🖼️ Galerie d'Honneur</button>
-        </div>
-        <div class="page-pick">
-          <span data-i18n-en="Free trial page:">Page d'essai gratuite :</span>
-          <button class="chip active" data-tpl="baobab" data-i18n-en="Baobab animals">Baobab 🌳</button>
-          <button class="chip" data-tpl="crown" data-i18n-en="Star princess">Princesse Étoile 👑</button>
-          <button class="chip" data-tpl="car" data-i18n-en="Adventure vehicles">Véhicules 🚗</button>
-        </div>
+  <!-- ACCUEIL -->
+  <section id="accueil" class="section active">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 data-fr="Bienvenue chez OCEANE GUIDES" data-en="Welcome to OCEANE GUIDES">Bienvenue chez OCEANE GUIDES</h1>
+        <p data-fr="Livres, coloriages, livres audio et contenus éducatifs bilingues FR/EN — créés avec passion par Oceane Deza Laguette."
+           data-en="Books, coloring pages, audiobooks and bilingual FR/EN educational content — created with passion by Oceane Deza Laguette.">
+          Livres, coloriages, livres audio et contenus éducatifs bilingues FR/EN — créés avec passion par Oceane Deza Laguette.
+        </p>
+        <button class="btn btn-primary" onclick="showSection('vip')" data-fr="Découvrir les VIP" data-en="Discover VIP">Découvrir les VIP</button>
       </div>
-      <aside class="atelier-side">
-        <div class="card-luxe">
-          <h3 data-i18n-en="🎓 Artist Diploma">🎓 Diplôme d'Artiste</h3>
-          <input id="artistName" class="input" placeholder="Prénom de l'enfant" data-i18n-en-ph="Child's first name">
-          <button id="diplomaBtn" class="btn-coral" data-i18n-en="Print the diploma">Imprimer le diplôme</button>
-        </div>
-        <div class="card-luxe">
-          <h3 data-i18n-en="🌟 Honor Gallery of Little Artists">🌟 Galerie d'Honneur des Petits Artistes</h3>
-          <div id="gallery" class="gallery"></div>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TARIFS & ABONNEMENTS ============ -->
-<section id="page-pricing" class="page">
-  <h2 class="page-title" data-i18n-en="💎 Pricing &amp; Subscriptions">💎 Tarifs &amp; Abonnements</h2>
-  <div class="cycle-toggle">
-    <button id="cycM" class="chip active">Mensuel</button>
-    <button id="cycY" class="chip">Annuel <span class="save-pill" data-i18n-en="-20% offered">-20% offerts</span></button>
-  </div>
-  <div class="plans-grid">
-    <div class="plan card-luxe">
-      <h3>Découverte</h3>
-      <p class="plan-price" data-monthly="0" data-yearly="0"><span class="amt">0</span></p>
-      <ul>
-        <li data-i18n-en="Free excerpts">Extraits gratuits</li>
-        <li data-i18n-en="1 trial coloring page">1 coloriage d'essai</li>
-        <li data-i18n-en="Oracle of the Day">Oracle du Jour</li>
-        <li data-i18n-en="À la carte purchases">Achats à l'unité</li>
-        <li data-i18n-en="Readers' Club">Club des Lecteurs</li>
-      </ul>
-      <button class="btn-ghost plan-btn" data-plan="decouverte" data-i18n-en="Start free">Commencer gratuitement</button>
-    </div>
-    <div class="plan card-luxe">
-      <h3>Pass Lecteur Or</h3>
-      <p class="plan-price" data-monthly="7.9" data-yearly="75"><span class="amt">7,90</span></p>
-      <ul>
-        <li data-i18n-en="Unlimited Gentle Audiobook">Livre Audio Doux illimité</li>
-        <li data-i18n-en="Secure Offline Mode">Mode Hors-Ligne sécurisé</li>
-        <li data-i18n-en="Time Capsule">Capsule Temporelle</li>
-        <li data-i18n-en="Hands-Free Cooking Mode">Mode Cuisine Mains Libres</li>
-        <li data-i18n-en="-20% on à la carte purchases">-20% sur les achats à l'unité</li>
-        <li data-i18n-en="+ 1 exclusive ebook offered every month">+ 1 e-book exclusif offert chaque mois</li>
-      </ul>
-      <button class="btn-coral plan-btn" data-plan="or" data-i18n-en="Choose Gold">Choisir Or</button>
-    </div>
-    <div class="plan featured card-luxe">
-      <span class="ribbon" data-i18n-en="👑 Everything unlimited">👑 Tout Illimité</span>
-      <h3>Pass Famille Royale</h3>
-      <p class="plan-price" data-monthly="14.9" data-yearly="142"><span class="amt">14,90</span></p>
-      <ul>
-        <li data-i18n-en="Whole catalog: reading &amp; audio 100% unlimited">Tout le catalogue en lecture &amp; audio 100% illimités</li>
-        <li data-i18n-en="All Magic Coloring Books unlimited">Tous les Cahiers de Coloriage Magique illimités</li>
-        <li data-i18n-en="Story Co-Creator">Co-Créateur d'Histoires</li>
-        <li data-i18n-en="Night Ritual &amp; Starry Night-Light">Rituel du Soir &amp; Veilleuse Ciel Étoilé</li>
-        <li data-i18n-en="Two-Person Synchronized Reading">Lecture Synchronisée à Deux</li>
-        <li data-i18n-en="4 family profiles with parental lock">4 profils famille avec verrou parental</li>
-      </ul>
-      <button class="btn-gold plan-btn" data-plan="royale" data-i18n-en="Choose Royale">Choisir Royale</button>
-    </div>
-  </div>
-  <div class="payments card-luxe">
-    <h3 data-i18n-en="🌍 Secure International Payments">🌍 Paiements Internationaux Sécurisés</h3>
-    <p data-i18n-en="Africa · Europe · USA &amp; Americas · Emirates &amp; Middle East · Asia">Afrique · Europe · USA &amp; Amériques · Émirats &amp; Moyen-Orient · Asie</p>
-    <div class="pay-badges">
-      <span>🌊 Wave</span><span>🟠 Orange Money</span><span>💳 Visa / Mastercard (PayTech Business)</span><span>⚡ Xoom / TapTap Send</span>
-    </div>
-  </div>
-  <div class="renewal-note card-luxe" data-i18n-en="🔄 Automated cycle: alert at D-7, reminder at D-1 &amp; D-day, 3-day grace period, automatic suspension at D+3 midnight, instant reactivation upon payment.">🔄 Cycle automatisé : alerte J-7, rappel J-1 &amp; Jour J, période de grâce de 3 jours, suspension automatique à J+3 minuit, réactivation instantanée dès le règlement.</div>
-
-  <h3 class="faq-title" data-i18n-en="✨ Luxury FAQ">✨ FAQ Luxe</h3>
-  <div id="faq" class="faq"></div>
-</section>
-
-<!-- ============ LA FONDATRICE ============ -->
-<section id="page-founder" class="page">
-  <div class="founder-wrap">
-    <div class="founder-photo card-luxe">
-      <img src="photo-oceane.png" alt="Portrait d'Oceane Deza Laguette, fondatrice d'Oceane Guides">
-      <div class="founder-contacts">
-        <a href="https://instagram.com/oceane_apps" target="_blank" rel="noopener">📷 @oceane_apps</a>
-        <a href="mailto:Oceaneguides@gmail.com">✉️ Oceaneguides@gmail.com</a>
-        <a href="mailto:dezalaguette@gmail.com">✉️ dezalaguette@gmail.com</a>
+      <div class="hero-media">
+        <video src="video-oceane.mp4" autoplay muted loop playsinline poster="photo-oceane.png"
+               onerror="this.outerHTML='<img src=&quot;photo-oceane.png&quot; alt=&quot;Oceane Deza Laguette&quot; onerror=&quot;this.style.background=\'linear-gradient(135deg,#6D1A36,#C5A059)\';this.alt=\'Oceane\'&quot; />'"></video>
       </div>
     </div>
-    <div class="founder-text card-luxe">
-      <h2 class="page-title" data-i18n-en="The Founder">La Fondatrice</h2>
-      <p id="founderBio">Je suis Oceane Deza Laguette, <strong>créatrice digitale, autrice et fondatrice de la maison d'édition indépendante Oceane Guides</strong>. Passionnée par la transmission du savoir, l'entrepreneuriat numérique et la créativité sous toutes ses formes, j'ai imaginé Oceane Guides avec une conviction simple : <strong>le savoir et l'inspiration doivent être accessibles, lumineux et utiles à toute la famille, des plus petits aux plus grands</strong>. À travers cette plateforme internationale, je conçois des guides pratiques, des contes illustrés, des carnets de recettes et des ressources digitales pensées pour accompagner les enfants dans leur éveil et aider les adultes à développer leurs projets, leur cuisine et leur quotidien. J'offre également aux auteurs indépendants du monde entier <strong>un espace d'édition libre, équitable et sécurisé</strong>.</p>
-    </div>
-  </div>
-</section>
 
-<!-- ============ COMMUNAUTÉ ============ -->
-<section id="page-community" class="page">
-  <h2 class="page-title" data-i18n-en="🤝 Community, Quizzes &amp; The Grand Monthly Challenge">🤝 Communauté, Quiz &amp; Grand Défi Mensuel</h2>
-  <div class="commu-grid">
-    <div class="card-luxe">
-      <h3 data-i18n-en="📖 The Readers' Club (100% anonymized)">📖 Le Club des Lecteurs (100% Anonymisé)</h3>
-      <p class="tiny" data-i18n-en="First name + avatar only — zero phone / name / email visible.">Prénom + avatar uniquement — zéro numéro / nom / email visible.</p>
-      <div id="clubWall" class="club-wall"></div>
-      <h4 data-i18n-en="💌 Wish Box &amp; Votes">💌 Boîte à Souhaits &amp; Votes</h4>
-      <div class="row"><input id="wishInput" class="input" placeholder="Je rêve d'un livre sur…" data-i18n-en-ph="I dream of a book about…"><button id="wishAdd" class="btn-coral">💌</button></div>
-      <div id="wishList"></div>
-      <h4 data-i18n-en="🎁 Patronage — &quot;Suspended Book&quot;">🎁 Mécénat — « Livre suspendu »</h4>
-      <div class="row"><button id="giftBook" class="btn-gold" data-i18n-en="Offer a book to a child in need">Offrir un livre à un enfant</button><span id="giftCount" class="pill">0</span></div>
-    </div>
-    <div class="card-luxe">
-      <h3 data-i18n-en="🖋️ Private Circle of Authors">🖋️ Le Cercle Privé des Auteurs</h3>
-      <p class="tiny" data-i18n-en="Reserved for registered authors and the founder.">Salon réservé aux auteurs inscrits et à la fondatrice.</p>
-      <div id="authorCircleMsgs" class="club-wall"></div>
-      <div class="row"><input id="circleInput" class="input" placeholder="Message au cercle…"><button id="circleSend" class="btn-coral">➤</button></div>
-      <h3 data-i18n-en="❓ Weekly Quiz">❓ Quiz de la Semaine</h3>
-      <p id="wqQ"></p>
-      <div id="wqAnswers" class="quiz-answers"></div>
-      <p id="wqResult" hidden class="quiz-result"></p>
-    </div>
-    <div class="card-luxe challenge-card">
-      <h3 data-i18n-en="🏆 The Grand Monthly Challenge">🏆 Le Grand Défi Mensuel</h3>
-      <p data-i18n-en="2 winners × 5 € (3 300 FCFA / 5,50 $) in vouchers, credited automatically to the reader wallet.">2 gagnants × 5 € (3 300 FCFA / 5,50 $) en bons d'achat, crédités automatiquement dans le portefeuille lecteur.</p>
-      <div class="row"><input id="challengeName" class="input" placeholder="Votre prénom" data-i18n-en-ph="Your first name"><button id="challengeJoin" class="btn-gold" data-i18n-en="Join the challenge">Participer</button></div>
-      <h4 data-i18n-en="🥇 Golden Honor Board">🥇 Tableau d'Honneur Doré</h4>
-      <div id="honorBoard" class="honor-board"></div>
-    </div>
-  </div>
-</section>
+    <h2 class="section-title" data-fr="Les 5 Collections" data-en="The 5 Collections">Les 5 Collections</h2>
+    <p class="section-subtitle" data-fr="Explorez nos univers littéraires soigneusement sélectionnés" data-en="Explore our carefully curated literary universes">
+      Explorez nos univers littéraires soigneusement sélectionnés
+    </p>
 
-<!-- ============ ESPACE CLIENT ============ -->
-<section id="page-client" class="page">
-  <div id="clientGate" class="card-luxe gate">
-    <h2 data-i18n-en="🔐 Client Space — Sign in">🔐 Espace Client — Connexion</h2>
-    <input id="loginName" class="input" placeholder="Prénom" data-i18n-en-ph="First name">
-    <select id="loginProfile" class="input"></select>
-    <button id="loginBtn" class="btn-gold" data-i18n-en="Enter my space">Entrer dans mon espace</button>
-    <p class="tiny" data-i18n-en="4 family profiles available with Royale Pass.">4 profils famille disponibles avec le Pass Royale.</p>
-  </div>
-  <div id="clientDash" hidden>
-    <div class="client-head card-luxe">
-      <h2 id="clientHello"></h2>
-      <div class="wallet-pill" id="walletPill">💰 0,00 €</div>
-      <button id="logoutBtn" class="btn-ghost" data-i18n-en="Log out">Se déconnecter</button>
-    </div>
-    <div class="tabs" id="clientTabs">
-      <button class="tab active" data-t="lib" data-i18n-en="My Library &amp; Reader">Ma Bibliothèque &amp; Liseuse</button>
-      <button class="tab" data-t="defi" data-i18n-en="30-Day Challenge &amp; Surprise Vault">Défi 30 Jours &amp; Coffre-Fort</button>
-      <button class="tab" data-t="abn" data-i18n-en="My Subscription &amp; Due Dates">Mon Abonnement &amp; Échéances</button>
-      <button class="tab" data-t="marks" data-i18n-en="Bookmarks &amp; Quote Cards">Marque-Pages &amp; Cartes</button>
-      <button class="tab" data-t="fid" data-i18n-en="Loyalty Circle &amp; Ambassador">Cercle Fidélité &amp; Ambassadeur</button>
-      <button class="tab" data-t="caps" data-i18n-en="Time Capsule">Capsule Temporelle</button>
-    </div>
-    <div id="clientPanel" class="card-luxe"></div>
-  </div>
-</section>
-
-<!-- ============ ESPACE AUTEURS ============ -->
-<section id="page-authors" class="page">
-  <h2 class="page-title" data-i18n-en="🖋️ Authors Space — 20% / 80%">🖋️ Espace Auteurs — 20% / 80%</h2>
-  <p class="page-sub" data-i18n-en="Immediate &amp; unlimited publishing · public biography page · income visibility toggle · Author Wallet · Voice Capsules · Social Media Promo Kit · automated transfer day (80% net after 20% commission).">Publication immédiate et illimitée · page biographie publique · choix d'afficher ou masquer ses revenus · Portefeuille Auteur · Capsules vocales · Kit Promo Réseaux Sociaux · jour de virement automatisé (80% nets après 20% de commission).</p>
-  <div class="authors-grid">
-    <div class="card-luxe">
-      <h3 data-i18n-en="📤 Publish a work">📤 Publier un ouvrage</h3>
-      <input id="pubTitle" class="input" placeholder="Titre" data-i18n-en-ph="Title">
-      <select id="pubCat" class="input">
-        <option value="jeunesse">Enfants &amp; Jeunesse</option>
-        <option value="adulte">Adultes &amp; Business</option>
-        <option value="cuisine">Recettes</option>
-        <option value="animaux">Animaux &amp; Art de Vivre</option>
-        <option value="coloriage">Coloriage Magique</option>
-      </select>
-      <textarea id="pubDesc" class="input" placeholder="Description…" rows="3"></textarea>
-      <input id="pubPrice" class="input" type="number" min="0" placeholder="Prix €" data-i18n-en-ph="Price €">
-      <button id="pubGo" class="btn-gold" data-i18n-en="Publish immediately">Publier immédiatement</button>
-    </div>
-    <div class="card-luxe">
-      <h3 data-i18n-en="👛 Author Wallet">👛 Portefeuille Auteur</h3>
-      <p id="authorEarnings" class="big-num">0,00 €</p>
-      <label class="switch-line"><input type="checkbox" id="incomeToggle" checked> <span data-i18n-en="Show my income on my public page">Afficher mes revenus sur ma page publique</span></label>
-      <p class="tiny" data-i18n-en="💸 Transfer day: the 5th of every month, automatically.">💸 Jour de virement : le 5 de chaque mois, automatiquement.</p>
-      <button id="promoKit" class="btn-coral" data-i18n-en="📣 Generate my Social Media Promo Kit">📣 Générer mon Kit Promo Réseaux Sociaux</button>
-      <pre id="promoOut" class="promo-out" hidden></pre>
-      <h3 data-i18n-en="🎙️ Voice Capsules">🎙️ Capsules vocales</h3>
-      <button id="recapBtn" class="btn-ghost" data-i18n-en="🔊 Play my author greeting">🔊 Lire ma salutation d'auteur</button>
-    </div>
-    <div class="card-luxe">
-      <h3 data-i18n-en="📚 My published works">📚 Mes ouvrages publiés</h3>
-      <div id="authorWorks" class="author-works"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LISreuse ============ -->
-<section id="page-reader" class="page">
-  <div class="reader-bar card-luxe">
-    <button id="readerBack" class="btn-ghost" data-i18n-en="← Back">← Retour</button>
-    <span id="readerTitle" class="reader-title"></span>
-    <div class="reader-tools">
-      <button class="theme-btn" data-theme="creme" title="Papier Crème">📄</button>
-      <button class="theme-btn" data-theme="sepia" title="Sépia">🟫</button>
-      <button class="theme-btn" data-theme="nuit" title="Nuit">🌙</button>
-      <select id="ttsVoice" class="mini-select" aria-label="Voix audio"></select>
-      <button id="ttsPlay" class="btn-coral" data-i18n-en="🔊 Audiobook">🔊 Audio</button>
-      <button id="ttsStop" class="btn-ghost">⏹</button>
-      <button id="syncRead" class="btn-ghost" data-i18n-en="👥 Two-Person Sync">👥 Synchronisé</button>
-      <button id="offlineBtn" class="btn-ghost" data-i18n-en="📥 Offline">📥 Hors-Ligne</button>
-      <button id="nightRitual" class="btn-gold" data-i18n-en="🌙 Night Ritual &amp; Starry Night-Light">🌙 Rituel du Soir</button>
-    </div>
-  </div>
-  <div id="readerMeta" class="reader-meta"></div>
-  <article id="readerContent" class="reader-content theme-creme" oncontextmenu="return false" oncopy="return false" onselectstart="return false"></article>
-  <div class="reader-nav">
-    <button id="chapPrev" class="btn-ghost">←</button>
-    <span id="chapLabel"></span>
-    <button id="chapNext" class="btn-gold">→</button>
-  </div>
-  <div class="dedicate card-luxe">
-    <label data-i18n-en="✍️ Personalized dedication:">✍️ Dédicace personnalisée :</label>
-    <input id="dedicateInput" class="input" placeholder="Pour…" data-i18n-en-ph="To…">
-    <button id="dedicateSave" class="btn-coral" data-i18n-en="Save">Enregistrer</button>
-  </div>
-</section>
-
-<!-- ============ PANIER / CHECKOUT ============ -->
-<section id="page-checkout" class="page">
-  <h2 class="page-title" data-i18n-en="🛒 My Cart">🛒 Mon Panier</h2>
-  <div id="cartItems" class="card-luxe"></div>
-  <div class="card-luxe checkout-form">
-    <h3 data-i18n-en="💳 Secure Payment">💳 Paiement Sécurisé</h3>
-    <div class="pay-methods" id="payMethods">
-      <label><input type="radio" name="pm" value="wave" checked> 🌊 Wave</label>
-      <label><input type="radio" name="pm" value="orange"> 🟠 Orange Money</label>
-      <label><input type="radio" name="pm" value="card"> 💳 Visa / Mastercard (PayTech)</label>
-      <label><input type="radio" name="pm" value="xoom"> ⚡ Xoom / TapTap Send</label>
-    </div>
-    <p class="tiny" data-i18n-en="No phone number is ever displayed publicly.">Aucun numéro n'est affiché publiquement.</p>
-    <button id="payGo" class="btn-gold" data-i18n-en="Pay now">Payer maintenant</button>
-  </div>
-</section>
-
-<!-- ============ ADMIN ============ -->
-<section id="page-admin" class="page">
-  <div id="adminGate" class="card-luxe gate">
-    <h2>🔐 Tableau de Bord Propriétaire</h2>
-    <input id="pinInput" class="input" type="password" inputmode="numeric" maxlength="4" placeholder="Code PIN">
-    <button id="pinGo" class="btn-gold" data-i18n-en="Unlock">Déverrouiller</button>
-  </div>
-  <div id="adminShell" class="admin-shell" hidden>
-    <aside class="admin-side">
-      <h3>OCEANE <span>ADMIN</span></h3>
-      <button data-sec="dash" class="a-tab active" data-i18n-en="Dashboard">📊 Tableau de bord</button>
-      <button data-sec="subs" class="a-tab" data-i18n-en="Subscribers">👥 Abonnés</button>
-      <button data-sec="studio" class="a-tab" data-i18n-en="Quick Publishing Studio">🚀 Studio de Publication</button>
-      <button data-sec="ai" class="a-tab" data-i18n-en="AI Editorial Agent &amp; Autopilot">🤖 Agent IA &amp; Autopilot</button>
-      <button data-sec="challenge" class="a-tab" data-i18n-en="Challenge Winners">🏆 Gagnants du Défi</button>
-      <button data-sec="settings" class="a-tab" data-i18n-en="Settings &amp; Data">⚙️ Réglages &amp; Données</button>
-      <div class="admin-actions">
-        <button id="adminViewShop" class="btn-coral" data-i18n-en="🛍️ View the shop (stay logged in)">🛍️ Voir la boutique</button>
-        <button id="adminLogout" class="btn-ghost" data-i18n-en="🚪 Admin Log out">🚪 Déconnexion Admin</button>
+    <div class="collections-grid">
+      <div class="collection-card" onclick="showSection('liseuse')">
+        <div class="collection-cover">📚</div>
+        <div class="collection-info">
+          <h3 class="collection-title" data-fr="Jeunesse & Éveil" data-en="Youth & Awakening">Jeunesse & Éveil</h3>
+          <p class="collection-desc" data-fr="Histoires douces pour les petits rêveurs" data-en="Gentle stories for little dreamers">Histoires douces pour les petits rêveurs</p>
+        </div>
       </div>
-    </aside>
-    <div class="admin-main">
-      <section id="admin-dash" class="a-sec">
-        <div class="stat-grid">
-          <div class="stat"><span id="stVisits">0</span><p data-i18n-en="Total visits">Visites totales</p></div>
-          <div class="stat"><span id="stConv">0%</span><p data-i18n-en="Conversion rate">Taux de conversion</p></div>
-          <div class="stat"><span id="stWallet">0,00 €</span><p data-i18n-en="Owner wallet">Portefeuille Propriétaire</p></div>
-          <div class="stat"><span id="stVip">0</span><p data-i18n-en="Detected VIP clients">Clients VIP détectés</p></div>
+      <div class="collection-card" onclick="showSection('liseuse')">
+        <div class="collection-cover">🌍</div>
+        <div class="collection-info">
+          <h3 class="collection-title" data-fr="Cultures d'Afrique" data-en="African Cultures">Cultures d'Afrique</h3>
+          <p class="collection-desc" data-fr="Contes, traditions et sagesses du continent" data-en="Tales, traditions and wisdom from the continent">Contes, traditions et sagesses du continent</p>
         </div>
-        <div class="card-luxe"><h3 data-i18n-en="🌍 Visitors by country">🌍 Pays d'origine des visiteurs</h3><div id="stCountries" class="country-list"></div></div>
-        <div class="card-luxe"><h3 data-i18n-en="🧠 AI review analysis">🧠 Analyse IA des avis</h3><div id="stReviews"></div></div>
-      </section>
-      <section id="admin-subs" class="a-sec" hidden>
-        <h3 data-i18n-en="Subscriber tracking (Active / 3-day Grace / Suspended)">Suivi Abonnés (Actifs / Grâce 3j / Suspendus)</h3>
-        <div id="subTable" class="table-wrap"></div>
-      </section>
-      <section id="admin-studio" class="a-sec" hidden>
-        <h3 data-i18n-en="🚀 Quick Publishing Studio">🚀 Studio de Publication Rapide</h3>
-        <div class="studio-grid">
-          <label class="drop" data-i18n-en="🖼️ Import cover">🖼️ Import couverture<input type="file" id="inCover" accept="image/*" hidden></label>
-          <label class="drop" data-i18n-en="📄 Import protected PDF (anti-download)">📄 Import PDF protégé (anti-téléchargement)<input type="file" id="inPdf" accept="application/pdf" hidden></label>
-          <label class="drop" data-i18n-en="🖍️ Magic coloring book">🖍️ Cahier de coloriage<input type="file" id="inColor" accept="image/*,application/pdf" hidden></label>
+      </div>
+      <div class="collection-card" onclick="showSection('liseuse')">
+        <div class="collection-cover">💼</div>
+        <div class="collection-info">
+          <h3 class="collection-title" data-fr="Développement Personnel" data-en="Personal Development">Développement Personnel</h3>
+          <p class="collection-desc" data-fr="Guides pratiques pour s'épanouir" data-en="Practical guides to thrive">Guides pratiques pour s'épanouir</p>
         </div>
-        <div class="promo-line">
-          <input id="promoTitle" class="input" placeholder="Titre de l'ouvrage en promo" data-i18n-en-ph="Book on promo">
-          <input id="promoPct" class="input" type="number" value="30" min="1" max="90">%
-          <input id="promoHours" class="input" type="number" value="48" min="1" data-i18n-en-ph="hours">
-          <button id="promoGo" class="btn-gold" data-i18n-en="Launch countdown">Lancer le compte à rebours</button>
-          <span id="promoClock" class="pill"></span>
+      </div>
+      <div class="collection-card" onclick="showSection('liseuse')">
+        <div class="collection-cover">🎓</div>
+        <div class="collection-info">
+          <h3 class="collection-title" data-fr="Éducation Bilingue" data-en="Bilingual Education">Éducation Bilingue</h3>
+          <p class="collection-desc" data-fr="Apprendre le français et l'anglais ensemble" data-en="Learn French and English together">Apprendre le français et l'anglais ensemble</p>
         </div>
-      </section>
-      <section id="admin-ai" class="a-sec" hidden>
-        <h3 data-i18n-en="🤖 AI Editorial Agent &amp; Autopilot">🤖 Agent IA Éditorial &amp; Autopilot</h3>
-        <button id="genBook" class="btn-gold" data-i18n-en="✨ Generate a book in 1 click">✨ Générer un livre en 1 clic</button>
-        <button id="aiKit" class="btn-coral" data-i18n-en="📣 Social media kit">📣 Kit Réseaux Sociaux</button>
-        <pre id="aiOut" class="promo-out"></pre>
-        <h4 data-i18n-en="Webhook / External API">Webhook / API externe</h4>
-        <input id="webhookUrl" class="input" placeholder="https://api.exemple.com/webhook">
-        <button id="webhookTest" class="btn-ghost" data-i18n-en="Test webhook">Tester le webhook</button>
-      </section>
-      <section id="admin-challenge" class="a-sec" hidden>
-        <h3 data-i18n-en="🏆 Validate the 2 winners of the monthly challenge (5 €)">🏆 Validation des 2 Gagnants du Défi Mensuel (5 €)</h3>
-        <div id="challengePool"></div>
-        <button id="drawWinners" class="btn-gold" data-i18n-en="🎲 Draw the 2 winners automatically">🎲 Tirer les 2 gagnants automatiquement</button>
-      </section>
-      <section id="admin-settings" class="a-sec" hidden>
-        <h3 data-i18n-en="⚙️ Settings &amp; Data">⚙️ Réglages &amp; Données</h3>
-        <label class="switch-line"><input type="checkbox" id="swPreview"> <span data-i18n-en="Preview / Maintenance mode">Interrupteur Mode Avant-Première / Maintenance</span></label>
-        <h4 data-i18n-en="Payment configuration">Configuration Paiements</h4>
-        <input id="cfgPaytech" class="input" placeholder="PayTech Business — clé API">
-        <input id="cfgWave" class="input" placeholder="Wave Business — identifiant marchand">
-        <input id="cfgXoom" class="input" placeholder="Xoom / TapTap Send — compte">
-        <button id="cfgSave" class="btn-gold" data-i18n-en="Save configuration">Enregistrer la configuration</button>
-        <h4 data-i18n-en="Backup / Restore / Export">Sauvegarde / Restauration / Export</h4>
-        <div class="row">
-          <button id="bkpJson" class="btn-ghost" data-i18n-en="💾 Backup JSON">💾 Sauvegarde JSON</button>
-          <button id="rstJson" class="btn-ghost" data-i18n-en="📂 Restore JSON">📂 Restauration JSON</button>
-          <input type="file" id="rstFile" accept="application/json" hidden>
-          <button id="expCsv" class="btn-ghost" data-i18n-en="🧾 Export CSV">🧾 Export CSV</button>
+      </div>
+      <div class="collection-card" onclick="showSection('liseuse')">
+        <div class="collection-cover">✨</div>
+        <div class="collection-info">
+          <h3 class="collection-title" data-fr="Créativité & Arts" data-en="Creativity & Arts">Créativité & Arts</h3>
+          <p class="collection-desc" data-fr="Livres d'art, coloriages et inspirations" data-en="Art books, coloring and inspiration">Livres d'art, coloriages et inspirations</p>
         </div>
-        <p class="tiny" data-i18n-en="Default PIN: 2026">Code PIN par défaut : 2026</p>
-      </section>
+      </div>
     </div>
-  </div>
-</section>
+
+    <h2 class="section-title" style="margin-top:3rem" data-fr="Nos Livres Populaires" data-en="Our Popular Books">Nos Livres Populaires</h2>
+    <div class="books-grid" id="books-grid"></div>
+  </section>
+
+  <!-- COLORIAGE -->
+  <section id="coloriage" class="section">
+    <h2 class="section-title" data-fr="Atelier Coloriage Magique" data-en="Magic Coloring Workshop">Atelier Coloriage Magique</h2>
+    <p class="section-subtitle" data-fr="Imprimez, coloriez, partagez — des heures de créativité !" data-en="Print, color, share — hours of creativity!">
+      Imprimez, coloriez, partagez — des heures de créativité !
+    </p>
+    <div class="coloring-gallery" id="coloring-gallery"></div>
+  </section>
+
+  <!-- LISEUSE -->
+  <section id="liseuse" class="section">
+    <h2 class="section-title" data-fr="Liseuse Protégée" data-en="Protected Reader">Liseuse Protégée</h2>
+    <p class="section-subtitle" data-fr="Lecture sécurisée avec DRM — sélectionnez un livre ci-dessous" data-en="Secure DRM reading — select a book below">
+      Lecture sécurisée avec DRM — sélectionnez un livre ci-dessous
+    </p>
+    <div class="reader-container">
+      <div class="reader-controls">
+        <button class="btn btn-secondary reader-prev" data-fr="◀ Précédent" data-en="◀ Previous">◀ Précédent</button>
+        <span class="page-info" data-fr="Page 1 / 10" data-en="Page 1 / 10">Page 1 / 10</span>
+        <button class="btn btn-secondary reader-next" data-fr="Suivant ▶" data-en="Next ▶">Suivant ▶</button>
+      </div>
+      <div class="reader-content" id="reader-content">
+        <h2 style="color:var(--rouge-bordeaux)">Sélectionnez un livre</h2>
+        <p style="color:var(--gris-doux)">Cliquez sur un livre dans la section Accueil pour commencer la lecture protégée.</p>
+      </div>
+      <div class="reader-protected">
+        🔒 <strong data-fr="Contenu protégé" data-en="Protected content">Contenu protégé</strong> —
+        <span data-fr="La copie et l'impression sont désactivées pour respecter les droits d'auteur."
+              data-en="Copying and printing are disabled to respect copyright.">
+          La copie et l'impression sont désactivées pour respecter les droits d'auteur.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section id="audio" class="section">
+    <h2 class="section-title" data-fr="Livre Audio Doux" data-en="Gentle Audiobook">Livre Audio Doux</h2>
+    <p class="section-subtitle" data-fr="Écoutez nos histoires d'une voix apaisante" data-en="Listen to our stories in a soothing voice">
+      Écoutez nos histoires d'une voix apaisante
+    </p>
+    <div class="audio-player">
+      <div class="audio-cover">🎧</div>
+      <h3 style="color:var(--rouge-bordeaux);margin-bottom:0.5rem" data-fr="Contes du Soir — Volume 1" data-en="Evening Tales — Volume 1">Contes du Soir — Volume 1</h3>
+      <p style="color:var(--gris-doux)" data-fr="Durée : 45 minutes" data-en="Duration: 45 minutes">Durée : 45 minutes</p>
+      <div class="audio-progress"><div class="audio-progress-bar" id="audio-progress-bar"></div></div>
+      <div class="audio-controls">
+        <button class="btn btn-secondary audio-play" data-fr="▶ Lecture" data-en="▶ Play">▶ Lecture</button>
+        <button class="btn btn-secondary audio-pause" data-fr="⏸ Pause" data-en="⏸ Pause">⏸ Pause</button>
+        <button class="btn btn-secondary audio-stop" data-fr="⏹ Stop" data-en="⏹ Stop">⏹ Stop</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSIBILITÉ -->
+  <section id="accessibilite" class="section">
+    <h2 class="section-title" data-fr="Accessibilité" data-en="Accessibility">Accessibilité</h2>
+    <p class="section-subtitle" data-fr="Adaptez l'interface à vos besoins" data-en="Adapt the interface to your needs">
+      Adaptez l'interface à vos besoins
+    </p>
+    <div class="accessibility-panel">
+      <div class="accessibility-options">
+        <div class="accessibility-option" data-access="high-contrast">
+          <div class="accessibility-icon">🌓</div>
+          <h4 data-fr="Contraste élevé" data-en="High contrast">Contraste élevé</h4>
+        </div>
+        <div class="accessibility-option" data-access="large-text">
+          <div class="accessibility-icon">🔤</div>
+          <h4 data-fr="Grand texte" data-en="Large text">Grand texte</h4>
+        </div>
+        <div class="accessibility-option" data-access="extra-large-text">
+          <div class="accessibility-icon">🔠</div>
+          <h4 data-fr="Très grand texte" data-en="Extra large text">Très grand texte</h4>
+        </div>
+        <div class="accessibility-option" data-access="dyslexic">
+          <div class="accessibility-icon">📖</div>
+          <h4 data-fr="Mode dyslexie" data-en="Dyslexia mode">Mode dyslexie</h4>
+        </div>
+        <div class="accessibility-option" data-access="reset">
+          <div class="accessibility-icon">🔄</div>
+          <h4 data-fr="Réinitialiser" data-en="Reset">Réinitialiser</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP -->
+  <section id="vip" class="section">
+    <h2 class="section-title" data-fr="Abonnements VIP" data-en="VIP Subscriptions">Abonnements VIP</h2>
+    <p class="section-subtitle" data-fr="Choisissez la formule qui vous correspond" data-en="Choose the plan that suits you">
+      Choisissez la formule qui vous correspond
+    </p>
+    <div class="vip-plans">
+      <div class="vip-card">
+        <h3 class="vip-title" data-fr="Découverte" data-en="Discovery">Découverte</h3>
+        <div class="vip-price">5€<small data-fr="/mois" data-en="/month">/mois</small></div>
+        <ul class="vip-features">
+          <li data-fr="3 livres par mois" data-en="3 books per month">3 livres par mois</li>
+          <li data-fr="Accès liseuse" data-en="Reader access">Accès liseuse</li>
+          <li data-fr="1 coloriage offert" data-en="1 free coloring">1 coloriage offert</li>
+        </ul>
+        <button class="btn btn-primary" onclick="subscribeVIP('decouverte')" data-fr="Choisir" data-en="Choose">Choisir</button>
+      </div>
+      <div class="vip-card featured">
+        <h3 class="vip-title" data-fr="Premium ⭐" data-en="Premium ⭐">Premium ⭐</h3>
+        <div class="vip-price">15€<small data-fr="/mois" data-en="/month">/month</small></div>
+        <ul class="vip-features">
+          <li data-fr="10 livres par mois" data-en="10 books per month">10 livres par mois</li>
+          <li data-fr="Liseuse + Audio" data-en="Reader + Audio">Liseuse + Audio</li>
+          <li data-fr="Coloriages illimités" data-en="Unlimited coloring">Coloriages illimités</li>
+          <li data-fr="Quiz exclusifs" data-en="Exclusive quizzes">Quiz exclusifs</li>
+        </ul>
+        <button class="btn btn-primary" onclick="subscribeVIP('premium')" data-fr="Choisir" data-en="Choose">Choisir</button>
+      </div>
+      <div class="vip-card">
+        <h3 class="vip-title" data-fr="Prestige" data-en="Prestige">Prestige</h3>
+        <div class="vip-price">30€<small data-fr="/mois" data-en="/month">/month</small></div>
+        <ul class="vip-features">
+          <li data-fr="Livres illimités" data-en="Unlimited books">Livres illimités</li>
+          <li data-fr="Tout le catalogue" data-en="Full catalog">Tout le catalogue</li>
+          <li data-fr="Rencontres auteurs" data-en="Author meetings">Rencontres auteurs</li>
+          <li data-fr="Support prioritaire" data-en="Priority support">Support prioritaire</li>
+        </ul>
+        <button class="btn btn-primary" onclick="subscribeVIP('prestige')" data-fr="Choisir" data-en="Choose">Choisir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="section">
+    <h2 class="section-title" data-fr="Quiz Interactifs" data-en="Interactive Quizzes">Quiz Interactifs</h2>
+    <p class="section-subtitle" data-fr="Testez vos connaissances et gagnez des récompenses" data-en="Test your knowledge and win rewards">
+      Testez vos connaissances et gagnez des récompenses
+    </p>
+    <div class="quiz-container" id="quiz-container">
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <button class="btn btn-primary" id="quiz-next" style="margin-top:1rem;display:none" data-fr="Question suivante" data-en="Next question">Question suivante</button>
+    </div>
+  </section>
+
+  <!-- DÉFI MENSUEL -->
+  <section id="defi" class="section">
+    <h2 class="section-title" data-fr="Défi Mensuel" data-en="Monthly Challenge">Défi Mensuel</h2>
+    <p class="section-subtitle" data-fr="Relevez le défi du mois pour seulement 5 €" data-en="Take the monthly challenge for only €5">
+      Relevez le défi du mois pour seulement 5 €
+    </p>
+    <div class="defi-card">
+      <h3 style="font-size:1.8rem" data-fr="🏆 Défi de Décembre 2026" data-en="🏆 December 2026 Challenge">🏆 Défi de Décembre 2026</h3>
+      <div class="defi-price">5 €</div>
+      <p data-fr="Participez au défi mensuel et tentez de gagner des cadeaux exclusifs !" data-en="Join the monthly challenge and try to win exclusive prizes!">
+        Participez au défi mensuel et tentez de gagner des cadeaux exclusifs !
+      </p>
+      <div class="defi-features">
+        <div class="defi-feature" data-fr="📚 5 livres à lire" data-en="📚 5 books to read">📚 5 livres à lire</div>
+        <div class="defi-feature" data-fr="🎨 3 coloriages à compléter" data-en="🎨 3 colorings to complete">🎨 3 coloriages à compléter</div>
+        <div class="defi-feature" data-fr="🧠 10 quiz à réussir" data-en="🧠 10 quizzes to pass">🧠 10 quiz à réussir</div>
+        <div class="defi-feature" data-fr="🎁 Cadeaux exclusifs" data-en="🎁 Exclusive gifts">🎁 Cadeaux exclusifs</div>
+      </div>
+      <button class="btn" style="background:white;color:var(--rouge-bordeaux);font-size:1.1rem;padding:0.9rem 2rem" onclick="joinDefi()" data-fr="Relever le défi — 5 €" data-en="Take the challenge — €5">
+        Relever le défi — 5 €
+      </button>
+    </div>
+  </section>
+
+  <!-- ESPACE AUTEURS -->
+  <section id="auteurs" class="section">
+    <h2 class="section-title" data-fr="Espace Auteurs — Partage 20/80" data-en="Authors Area — 20/80 Split">Espace Auteurs — Partage 20/80</h2>
+    <p class="section-subtitle" data-fr="Publiez avec nous et gardez 80 % des revenus" data-en="Publish with us and keep 80% of revenue">
+      Publiez avec nous et gardez 80 % des revenus
+    </p>
+    <div class="authors-panel">
+      <div class="split-info">
+        <div>
+          <h3 style="color:var(--rouge-bordeaux);margin-bottom:1rem" data-fr="Un modèle équitable" data-en="A fair model">Un modèle équitable</h3>
+          <p data-fr="Chez OCEANE GUIDES, nous croyons en la juste rémunération des auteurs. Vous gardez 80 % des ventes, nous prenons 20 % pour la distribution, la promotion et la plateforme."
+             data-en="At OCEANE GUIDES, we believe in fair author compensation. You keep 80% of sales, we take 20% for distribution, promotion and the platform.">
+            Chez OCEANE GUIDES, nous croyons en la juste rémunération des auteurs. Vous gardez 80 % des ventes, nous prenons 20 % pour la distribution, la promotion et la plateforme.
+          </p>
+        </div>
+        <div class="split-visual">
+          <div class="split-bar split-author">80%<br><small data-fr="Auteur" data-en="Author">Auteur</small></div>
+          <div class="split-bar split-platform">20%<br><small data-fr="Plateforme" data-en="Platform">Plateforme</small></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem">
+        <button class="btn btn-primary" onclick="openModal('author-modal')" data-fr="Devenir auteur partenaire" data-en="Become a partner author">
+          Devenir auteur partenaire
+        </button>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<!-- ============ MODULE FLOTTANT PASSEPORT ============ -->
-<div id="passport" class="passport card-luxe">
-  <button id="passportClose" aria-label="Fermer">✕</button>
-  <h3 data-i18n-en="🌍 Where are you from?">🌍 D'où venez-vous ?</h3>
-  <p class="tiny" data-i18n-en="Your Traveler Passport adapts currencies &amp; greetings.">Votre Passeport Voyageur adapte devises &amp; salutations.</p>
-  <div class="region-bubbles">
-    <button class="bubble" data-region="afrique" data-cur="XOF">🌍 Afrique</button>
-    <button class="bubble" data-region="europe" data-cur="EUR">🏰 Europe</button>
-    <button class="bubble" data-region="ameriques" data-cur="USD">🗽 USA &amp; Amériques</button>
-    <button class="bubble" data-region="emirats" data-cur="USD">🕌 Émirats &amp; Moyen-Orient</button>
-    <button class="bubble" data-region="asie" data-cur="USD">🏯 Asie</button>
+<!-- ============ MODALE INSTALLATION PWA ============ -->
+<div class="modal" id="install-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Installer l'App OCEANE GUIDES" data-en="Install OCEANE GUIDES App">Installer l'App OCEANE GUIDES</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <p data-fr="Installez notre application pour un accès rapide et hors-ligne !" data-en="Install our app for quick and offline access!">
+        Installez notre application pour un accès rapide et hors-ligne !
+      </p>
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="step-number">1</div>
+          <div class="step-text" data-fr="Cliquez sur le bouton ci-dessous" data-en="Click the button below">Cliquez sur le bouton ci-dessous</div>
+        </div>
+        <div class="install-step">
+          <div class="step-number">2</div>
+          <div class="step-text" data-fr="Confirmez l'installation dans la fenêtre du navigateur" data-en="Confirm installation in the browser window">Confirmez l'installation dans la fenêtre du navigateur</div>
+        </div>
+        <div class="install-step">
+          <div class="step-number">3</div>
+          <div class="step-text" data-fr="L'icône OCEANE GUIDES apparaît sur votre écran d'accueil" data-en="The OCEANE GUIDES icon appears on your home screen">L'icône OCEANE GUIDES apparaît sur votre écran d'accueil</div>
+        </div>
+      </div>
+      <button class="install-button" data-fr="⚡ Installer en 1 clic" data-en="⚡ Install in 1 click">⚡ Installer en 1 clic</button>
+      <div class="confirmation-message" id="install-confirmation"></div>
+    </div>
   </div>
 </div>
 
-<!-- ============ MODALES ============ -->
-<div id="modalQuick" class="modal" hidden><div class="modal-box card-luxe">
-  <button class="modal-x" data-close>✕</button>
-  <h3 id="mqTitle"></h3>
-  <p id="mqCount" class="pill">⏳ 15s</p>
-  <p id="mqText"></p>
-  <button id="mqAudio" class="btn-coral" data-i18n-en="🔊 Listen">🔊 Écouter</button>
-</div></div>
-<div id="modalOracle" class="modal" hidden><div class="modal-box oracle-box card-luxe">
-  <button class="modal-x" data-close>✕</button>
-  <h3 data-i18n-en="✨ Oracle Littéraire">✨ Oracle Littéraire</h3>
-  <p id="oracleText"></p>
-  <button id="oracleAgain" class="btn-gold" data-i18n-en="Draw another">Tirer une autre pensée</button>
-</div></div>
-<div id="modalNight" class="modal" hidden><div class="modal-box night-box card-luxe">
-  <button class="modal-x" data-close>✕</button>
-  <canvas id="starCanvas" width="480" height="300"></canvas>
-  <p id="nightText" class="night-text"></p>
-  <button id="nightRead" class="btn-gold" data-i18n-en="🔊 Read me the story">🔊 Lis-moi l'histoire</button>
-</div></div>
-<div id="modalA11y" class="modal" hidden><div class="modal-box card-luxe">
-  <button class="modal-x" data-close>✕</button>
-  <h3 data-i18n-en="♿ Universal Accessibility Mode">♿ Accessibilité Universelle</h3>
-  <label class="switch-line"><input type="checkbox" id="a11yBig"> <span data-i18n-en="Low-vision mode (125% / 140% fonts)">Mode Malvoyants (police 125% / 140%)</span></label>
-  <label class="switch-line"><input type="checkbox" id="a11yContrast"> <span data-i18n-en="High contrast Black &amp; Gold">Contraste Élevé Noir &amp; Or</span></label>
-  <label class="switch-line"><input type="checkbox" id="a11yVoice"> <span data-i18n-en="Voice reading of menus &amp; cards">Lecture Vocale des Menus &amp; Cartes</span></label>
-  <label class="switch-line"><input type="checkbox" id="a11ySubs"> <span data-i18n-en="Hard-of-hearing mode (large subtitles, visual notifications, full transcript)">Mode Malentendants (sous-titres grand format, notifications visuelles, transcription)</span></label>
-  <div id="videoTranscript" hidden class="promo-out"></div>
-</div></div>
-<div id="modalInstall" class="modal" hidden><div class="modal-box card-luxe">
-  <button class="modal-x" data-close>✕</button>
-  <h3 data-i18n-en="📲 Install the OCEANE GUIDES App">📲 Installer l'App OCEANE GUIDES</h3>
-  <div class="install-guide">
-    <p><strong>iPhone :</strong> <span data-i18n-en="Safari → Share → Add to Home Screen.">Safari → Partager → Sur l'écran d'accueil.</span></p>
-    <p><strong>Android :</strong> <span data-i18n-en="Chrome → ⋮ → Install the app.">Chrome → ⋮ → Installer l'application.</span></p>
-    <p><strong>PC :</strong> <span data-i18n-en="Edge/Chrome → ⊕ icon in the address bar.">Edge/Chrome → icône ⊕ dans la barre d'adresse.</span></p>
-  </div>
-  <button id="installGo" class="btn-gold" data-i18n-en="📲 Install in 1 click">📲 Installer en 1 clic</button>
-</div></div>
-
-<div id="toasts" aria-live="polite"></div>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="foot-grid">
-    <img src="logo-oceane-guides.png" alt="Oceane Guides" class="foot-logo">
-    <p data-i18n-en="Ebooks for little ones &amp; grown-ups — a luxury digital publishing house, 100% inclusive.">Ebooks pour petits et grands — une maison d'édition digitale de luxe, 100% inclusive.</p>
-    <nav class="foot-nav">
-      <a href="#bibliotheque" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
-      <a href="#atelier" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
-      <a href="#tarifs" data-page="page-pricing" data-i18n-en="Pricing">Tarifs</a>
-      <a href="#fondatrice" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
-      <a href="#communaute" data-page="page-community" data-i18n-en="Community">Communauté</a>
-    </nav>
-    <div class="foot-contact">
-      <a href="https://instagram.com/oceane_apps" target="_blank" rel="noopener">📷 @oceane_apps</a>
-      <a href="mailto:Oceaneguides@gmail.com">✉️ Oceaneguides@gmail.com</a>
+<!-- ============ MODALE PANIER ============ -->
+<div class="modal" id="cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Mon Panier" data-en="My Cart">Mon Panier</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('cart-modal')" data-fr="Continuer les achats" data-en="Continue shopping">Continuer les achats</button>
+      <button class="btn btn-primary" onclick="checkout()" data-fr="Commander" data-en="Checkout">Commander</button>
     </div>
   </div>
-  <p class="copyright">© 2026 OCEANE GUIDES — <span data-i18n-en="All rights reserved.">Tous droits réservés.</span></p>
+</div>
+
+<!-- ============ MODALE LOGIN CLIENT ============ -->
+<div class="modal" id="login-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Espace Client" data-en="Client Area">Espace Client</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label data-fr="Email" data-en="Email">Email</label>
+        <input type="email" id="login-email" placeholder="vous@exemple.com" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="clientLogin()" data-fr="Se connecter" data-en="Log in">Se connecter</button>
+      <p style="text-align:center;margin-top:1rem;color:var(--gris-doux)">
+        <span data-fr="Pas encore de compte ?" data-en="No account yet?">Pas encore de compte ?</span>
+        <a href="#" onclick="openModal('register-modal');closeModal('login-modal');return false" data-fr="S'inscrire" data-en="Sign up">S'inscrire</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALE INSCRIPTION ============ -->
+<div class="modal" id="register-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Créer un compte" data-en="Create account">Créer un compte</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label data-fr="Nom complet" data-en="Full name">Nom complet</label>
+        <input type="text" id="register-name" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Email" data-en="Email">Email</label>
+        <input type="email" id="register-email" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
+        <input type="password" id="register-password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="clientRegister()" data-fr="Créer mon compte" data-en="Create my account">Créer mon compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALE ADMIN ============ -->
+<div class="modal" id="admin-modal">
+  <div class="modal-content" style="max-width:900px">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Tableau de Bord Admin" data-en="Admin Dashboard">Tableau de Bord Admin</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <div data-fr="Utilisateurs" data-en="Users">Utilisateurs</div>
+          <div class="admin-stat-value">1 247</div>
+        </div>
+        <div class="admin-stat">
+          <div data-fr="Ventes (mois)" data-en="Sales (month)">Ventes (mois)</div>
+          <div class="admin-stat-value">8 930 €</div>
+        </div>
+        <div class="admin-stat">
+          <div data-fr="Livres" data-en="Books">Livres</div>
+          <div class="admin-stat-value">142</div>
+        </div>
+        <div class="admin-stat">
+          <div data-fr="Auteurs" data-en="Authors">Auteurs</div>
+          <div class="admin-stat-value">28</div>
+        </div>
+      </div>
+      <h3 style="color:var(--rouge-bordeaux);margin:1.5rem 0 0.8rem" data-fr="Dernières commandes" data-en="Recent orders">Dernières commandes</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th data-fr="Client" data-en="Client">Client</th>
+            <th data-fr="Article" data-en="Item">Article</th>
+            <th data-fr="Montant" data-en="Amount">Montant</th>
+            <th data-fr="Statut" data-en="Status">Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Amina D.</td><td>VIP Premium</td><td>15 €</td><td>✅ Payé</td></tr>
+          <tr><td>Kofi M.</td><td>Livre Audio</td><td>9 €</td><td>✅ Payé</td></tr>
+          <tr><td>Sarah L.</td><td>Défi Mensuel</td><td>5 €</td><td>✅ Payé</td></tr>
+          <tr><td>Ibrahim T.</td><td>VIP Prestige</td><td>30 €</td><td>⏳ En cours</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALE AUTEUR ============ -->
+<div class="modal" id="author-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" data-fr="Devenir auteur partenaire" data-en="Become a partner author">Devenir auteur partenaire</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label data-fr="Nom de plume" data-en="Pen name">Nom de plume</label>
+        <input type="text" id="author-name" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Email" data-en="Email">Email</label>
+        <input type="email" id="author-email" />
+      </div>
+      <div class="form-group">
+        <label data-fr="Genre littéraire" data-en="Literary genre">Genre littéraire</label>
+        <select id="author-genre">
+          <option data-fr="Jeunesse" data-en="Youth">Jeunesse</option>
+          <option data-fr="Cultures d'Afrique" data-en="African Cultures">Cultures d'Afrique</option>
+          <option data-fr="Développement personnel" data-en="Personal Development">Développement personnel</option>
+          <option data-fr="Éducation" data-en="Education">Éducation</option>
+          <option data-fr="Arts & Créativité" data-en="Arts & Creativity">Arts & Créativité</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-fr="Présentez votre projet" data-en="Present your project">Présentez votre projet</label>
+        <textarea id="author-project" rows="4"></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="submitAuthor()" data-fr="Envoyer ma candidature" data-en="Submit my application">Envoyer ma candidature</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALE LIVRE ============ -->
+<div class="modal" id="book-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="book-modal-title">Livre</h3>
+      <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body" id="book-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('book-modal')" data-fr="Fermer" data-en="Close">Fermer</button>
+      <button class="btn btn-primary" id="book-modal-add" data-fr="Ajouter au panier" data-en="Add to cart">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>OCEANE GUIDES</h4>
+      <p data-fr="Studio Digital par Oceane Deza Laguette — Solutions digitales (PWA, e-commerce) au Sénégal et à l'international."
+         data-en="Digital Studio by Oceane Deza Laguette — Digital solutions (PWA, e-commerce) in Senegal and internationally.">
+        Studio Digital par Oceane Deza Laguette — Solutions digitales (PWA, e-commerce) au Sénégal et à l'international.
+      </p>
+    </div>
+    <div class="footer-section">
+      <h4 data-fr="Contact" data-en="Contact">Contact</h4>
+      <p>📱 <a href="https://wa.me/221777689603">+221 77 768 96 03</a></p>
+      <p>📸 <a href="https://instagram.com/oceane_apps" target="_blank">@oceane_apps</a></p>
+    </div>
+    <div class="footer-section">
+      <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
+      <p><a href="#" onclick="showSection('accueil');return false" data-fr="Accueil" data-en="Home">Accueil</a></p>
+      <p><a href="#" onclick="showSection('vip');return false" data-fr="Abonnements VIP" data-en="VIP Subscriptions">Abonnements VIP</a></p>
+      <p><a href="#" onclick="showSection('auteurs');return false" data-fr="Espace Auteurs" data-en="Authors Area">Espace Auteurs</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 OCEANE GUIDES — Studio Digital Oceane Deza Laguette. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span>
+  </div>
 </footer>
 
-<script src="app.js"></script>
+<script>
+/* ================================================================
+   OCEANE GUIDES — app.js intégré
+   Studio Digital Oceane Deza Laguette
+   ================================================================ */
+
+/* ============ ÉTAT GLOBAL ============ */
+const AppState = {
+  currentSection: 'accueil',
+  cart: [],
+  deferredPrompt: null,
+  activeModal: null,
+  lang: 'fr',
+  currentPage: 1,
+  totalPages: 10,
+  currentBook: null,
+  audioPlayer: null,
+  quizIndex: 0,
+  quizScore: 0
+};
+
+/* ============ DONNÉES ============ */
+const BOOKS = [
+  { id: 'b1', title: { fr: 'Les Contes du Baobab', en: 'Tales of the Baobab' }, author: 'Amina Diallo', price: 9, collection: 'Cultures d\'Afrique', icon: '🌳' },
+  { id: 'b2', title: { fr: 'Petit Guide du Jeune Entrepreneur', en: 'Young Entrepreneur Guide' }, author: 'Kofi Mensah', price: 12, collection: 'Développement Personnel', icon: '💼' },
+  { id: 'b3', title: { fr: 'Mon Premier Alphabet Bilingue', en: 'My First Bilingual Alphabet' }, author: 'Oceane Deza Laguette', price: 7, collection: 'Éducation Bilingue', icon: '🔤' },
+  { id: 'b4', title: { fr: 'Étoiles de Dakar', en: 'Stars of Dakar' }, author: 'Sarah Ndiaye', price: 10, collection: 'Jeunesse & Éveil', icon: '⭐' },
+  { id: 'b5', title: { fr: 'Couleurs du Sahel', en: 'Colors of the Sahel' }, author: 'Ibrahim Touré', price: 15, collection: 'Créativité & Arts', icon: '🎨' },
+  { id: 'b6', title: { fr: 'Sagesse Ancienne', en: 'Ancient Wisdom' }, author: 'Fatou Sow', price: 11, collection: 'Cultures d\'Afrique', icon: '📜' },
+  { id: 'b7', title: { fr: 'Apprendre le Français en s\'amusant', en: 'Learn French While Having Fun' }, author: 'Marie Ba', price: 8, collection: 'Éducation Bilingue', icon: '🇫🇷' },
+  { id: 'b8', title: { fr: 'Rêves d\'Enfants', en: 'Children Dreams' }, author: 'Léa Diouf', price: 9, collection: 'Jeunesse & Éveil', icon: '🌙' }
+];
+
+const COLORINGS = [
+  { id: 'c1', title: { fr: 'Lion Majestueux', en: 'Majestic Lion' }, icon: '🦁' },
+  { id: 'c2', title: { fr: 'Fleurs d\'Hibiscus', en: 'Hibiscus Flowers' }, icon: '🌺' },
+  { id: 'c3', title: { fr: 'Masque Traditionnel', en: 'Traditional Mask' }, icon: '🎭' },
+  { id: 'c4', title: { fr: 'Baobab Magique', en: 'Magic Baobab' }, icon: '🌳' },
+  { id: 'c5', title: { fr: 'Éléphant Sage', en: 'Wise Elephant' }, icon: '🐘' },
+  { id: 'c6', title: { fr: 'Village Au Bord du Fleuve', en: 'Village by the River' }, icon: '🏘️' },
+  { id: 'c7', title: { fr: 'Girafe Élégante', en: 'Elegant Giraffe' }, icon: '🦒' },
+  { id: 'c8', title: { fr: 'Soleil Couchant', en: 'Setting Sun' }, icon: '🌅' }
+];
+
+const QUIZZES = [
+  { q: { fr: 'Quelle est la capitale du Sénégal ?', en: 'What is the capital of Senegal?' }, options: ['Dakar', 'Bamako', 'Abidjan', 'Accra'], correct: 0 },
+  { q: { fr: 'Qui a écrit "Les Contes du Baobab" ?', en: 'Who wrote "Tales of the Baobab"?' }, options: ['Kofi Mensah', 'Amina Diallo', 'Sarah Ndiaye', 'Ibrahim Touré'], correct: 1 },
+  { q: { fr: 'Combien de collections propose OCEANE GUIDES ?', en: 'How many collections does OCEANE GUIDES offer?' }, options: ['3', '4', '5', '6'], correct: 2 },
+  { q: { fr: 'Quel est le prix du Défi Mensuel ?', en: 'What is the price of the Monthly Challenge?' }, options: ['3 €', '5 €', '10 €', '15 €'], correct: 1 },
+  { q: { fr: 'Quel pourcentage garde l\'auteur partenaire ?', en: 'What percentage does the partner author keep?' }, options: ['50%', '60%', '70%', '80%'], correct: 3 }
+];
+
+/* ============ INITIALISATION ============ */
+document.addEventListener('DOMContentLoaded', () => {
+  initializeApp();
+  setupEventListeners();
+  setupModals();
+  setupPWAInstall();
+  renderBooks();
+  renderColorings();
+  loadQuiz();
+  loadLang();
+});
+
+function initializeApp() {
+  console.log('OCEANE GUIDES — Application initialisée');
+  const savedCart = localStorage.getItem('oceane_cart');
+  if (savedCart) {
+    try { AppState.cart = JSON.parse(savedCart); } catch(e) { AppState.cart = []; }
+    updateCartBadge();
+  }
+  const savedLang = localStorage.getItem('oceane_lang');
+  if (savedLang) { AppState.lang = savedLang; }
+  showSection('accueil');
+}
+
+/* ============ ÉCOUTEURS D'ÉVÉNEMENTS ============ */
+function setupEventListeners() {
+  // Onglets
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const section = e.target.dataset.section;
+      if (section) showSection(section);
+    });
+  });
+
+  // Panier
+  const cartIcon = document.querySelector('.cart-icon');
+  if (cartIcon) cartIcon.addEventListener('click', () => { updateCartDisplay(); openModal('cart-modal'); });
+
+  // Espace client
+  const clientLoginBtn = document.querySelector('.client-login');
+  if (clientLoginBtn) clientLoginBtn.addEventListener('click', () => openModal('login-modal'));
+
+  // Admin
+  const adminBtn = document.querySelector('.admin-access');
+  if (adminBtn) adminBtn.addEventListener('click', () => openModal('admin-modal'));
+
+  // Installation PWA
+  const installBtn = document.querySelector('.open-install');
+  if (installBtn) installBtn.addEventListener('click', () => openModal('install-modal'));
+
+  // Liseuse
+  const readerPrevBtn = document.querySelector('.reader-prev');
+  const readerNextBtn = document.querySelector('.reader-next');
+  if (readerPrevBtn) readerPrevBtn.addEventListener('click', prevPage);
+  if (readerNextBtn) readerNextBtn.addEventListener('click', nextPage);
+
+  // Audio
+  const audioPlayBtn = document.querySelector('.audio-play');
+  const audioPauseBtn = document.querySelector('.audio-pause');
+  const audioStopBtn = document.querySelector('.audio-stop');
+  if (audioPlayBtn) audioPlayBtn.addEventListener('click', playAudio);
+  if (audioPauseBtn) audioPauseBtn.addEventListener('click', pauseAudio);
+  if (audioStopBtn) audioStopBtn.addEventListener('click', stopAudio);
+
+  // Accessibilité
+  document.querySelectorAll('.accessibility-option').forEach(opt => {
+    opt.addEventListener('click', () => applyAccessibility(opt.dataset.access));
+  });
+
+  // Langue
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  // Quiz suivant
+  const quizNext = document.getElementById('quiz-next');
+  if (quizNext) quizNext.addEventListener('click', nextQuizQuestion);
+}
+
+/* ============ MODALES — CORRECTION MAJEURE ============ */
+function setupModals() {
+  // Fermer toutes les modales au démarrage
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  });
+
+  // Boutons de fermeture (croix ×)
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const modal = e.target.closest('.modal');
+      if (modal) closeModal(modal.id);
+    });
+  });
+
+  // Clic sur le fond sombre
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal(modal.id);
+    });
+  });
+
+  // Touche Échap
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && AppState.activeModal) {
+      closeModal(AppState.activeModal);
+    }
+  });
+}
+
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  if (AppState.activeModal && AppState.activeModal !== modalId) {
+    closeModal(AppState.activeModal);
+  }
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+  document.body.classList.add('modal-open');
+  AppState.activeModal = modalId;
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.remove('active');
+  modal.style.display = 'none';
+  if (AppState.activeModal === modalId) AppState.activeModal = null;
+  // Réactiver le défilement seulement si aucune autre modale n'est ouverte
+  if (!document.querySelector('.modal.active')) {
+    document.body.classList.remove('modal-open');
+  }
+}
+
+/* ============ PWA INSTALL — CORRECTION MAJEURE ============ */
+function setupPWAInstall() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    AppState.deferredPrompt = e;
+    console.log('beforeinstallprompt capturé');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    console.log('PWA installée');
+    AppState.deferredPrompt = null;
+    showConfirmation('Application installée avec succès !');
+  });
+
+  // Bouton "Installer en 1 clic"
+  const installBtn = document.querySelector('.install-button');
+  if (installBtn) installBtn.addEventListener('click', handlePWAInstall);
+}
+
+function handlePWAInstall() {
+  if (AppState.deferredPrompt) {
+    AppState.deferredPrompt.prompt();
+    AppState.deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') {
+        showConfirmation('Installation en cours...');
+        setTimeout(() => closeModal('install-modal'), 1500);
+      }
+      AppState.deferredPrompt = null;
+    });
+  } else {
+    showConfirmation('Raccourci prêt — suivez les 3 étapes ci-dessus sur votre navigateur');
+    setTimeout(() => closeModal('install-modal'), 3500);
+  }
+}
+
+function showConfirmation(message) {
+  const el = document.getElementById('install-confirmation');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+/* ============ NAVIGATION ============ */
+function showSection(sectionName) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(sectionName);
+  if (target) target.classList.add('active');
+  const tab = document.querySelector(`[data-section="${sectionName}"]`);
+  if (tab) tab.classList.add('active');
+  AppState.currentSection = sectionName;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============ LIVRES ============ */
+function renderBooks() {
+  const grid = document.getElementById('books-grid');
+  if (!grid) return;
+  grid.innerHTML = BOOKS.map(book => `
+    <div class="book-card" data-book-id="${book.id}" onclick="openBook('${book.id}')">
+      <div class="book-cover">
+        ${book.icon}
+        <span class="book-badge">${book.price} €</span>
+      </div>
+      <div class="book-info">
+        <h3 class="book-title">${book.title[AppState.lang]}</h3>
+        <p class="book-author">${book.author}</p>
+        <div class="book-actions">
+          <button class="btn btn-secondary" onclick="event.stopPropagation();openBook('${book.id}')">${AppState.lang === 'fr' ? 'Voir' : 'View'}</button>
+          <button class="btn btn-primary add-to-cart" onclick="event.stopPropagation();addToCart('${book.id}')">🛒</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openBook(bookId) {
+  const book = BOOKS.find(b => b.id === bookId);
+  if (!book) return;
+  AppState.currentBook = book;
+  document.getElementById('book-modal-title').textContent = book.title[AppState.lang];
+  document.getElementById('book-modal-body').innerHTML = `
+    <div style="text-align:center;font-size:5rem;margin-bottom:1rem">${book.icon}</div>
+    <h3 style="color:var(--rouge-bordeaux);text-align:center">${book.title[AppState.lang]}</h3>
+    <p style="text-align:center;color:var(--gris-doux);margin:0.5rem 0">${book.author}</p>
+    <p style="text-align:center;color:var(--gris-doux);margin-bottom:1rem">${book.collection}</p>
+    <p style="text-align:center;font-size:1.5rem;color:var(--dore-champagne);font-weight:bold;margin-bottom:1rem">${book.price} €</p>
+    <p style="text-align:center">${AppState.lang === 'fr' ? 'Un ouvrage passionnant qui vous emmène à la découverte de nouveaux horizons.' : 'A fascinating work that takes you to discover new horizons.'}</p>
+  `;
+  const addBtn = document.getElementById('book-modal-add');
+  addBtn.onclick = () => { addToCart(bookId); closeModal('book-modal'); };
+  openModal('book-modal');
+}
+
+/* ============ COLORIAGES ============ */
+function renderColorings() {
+  const gallery = document.getElementById('coloring-gallery');
+  if (!gallery) return;
+  gallery.innerHTML = COLORINGS.map(c => `
+    <div class="coloring-card">
+      <div class="coloring-preview">${c.icon}</div>
+      <h4 style="color:var(--rouge-bordeaux);margin-bottom:0.5rem">${c.title[AppState.lang]}</h4>
+      <button class="btn btn-primary" style="width:100%;font-size:0.85rem" onclick="downloadColoring('${c.id}')">${AppState.lang === 'fr' ? 'Télécharger' : 'Download'}</button>
+    </div>
+  `).join('');
+}
+
+function downloadColoring(id) {
+  showNotification(AppState.lang === 'fr' ? 'Coloriage prêt à imprimer !' : 'Coloring ready to print!');
+}
+
+/* ============ LISEUSE ============ */
+function openReader(bookId) {
+  const book = BOOKS.find(b => b.id === bookId);
+  if (!book) return;
+  AppState.currentBook = book;
+  AppState.currentPage = 1;
+  updateReaderContent();
+  showSection('liseuse');
+}
+
+function updateReaderContent() {
+  const content = document.getElementById('reader-content');
+  const pageInfo = document.querySelector('.page-info');
+  if (!content) return;
+  const book = AppState.currentBook;
+  const title = book ? book.title[AppState.lang] : (AppState.lang === 'fr' ? 'Livre' : 'Book');
+  content.innerHTML = `
+    <h2 style="color:var(--rouge-bordeaux)">${title}</h2>
+    <p style="color:var(--gris-doux);margin-bottom:1rem">${AppState.lang === 'fr' ? 'Chapitre' : 'Chapter'} ${AppState.currentPage}</p>
+    <p>${AppState.lang === 'fr' ? 'Il était une fois, dans un village au cœur de l\'Afrique, une histoire qui se transmettait de génération en génération. Les anciens racontaient que chaque mot portait en lui la sagesse des ancêtres...' : 'Once upon a time, in a village in the heart of Africa, there was a story passed down from generation to generation. The elders said that every word carried the wisdom of the ancestors...'}</p>
+    <p style="margin-top:1rem">${AppState.lang === 'fr' ? 'Les enfants écoutaient, les yeux brillants, tandis que le soleil couchant peignait le ciel de mille couleurs. C\'était là le véritable trésor du village : ces moments partagés où la parole devenait magie.' : 'The children listened, eyes shining, while the setting sun painted the sky with a thousand colors. That was the village\'s true treasure: these shared moments where words became magic.'}</p>
+  `;
+  if (pageInfo) pageInfo.textContent = `${AppState.lang === 'fr' ? 'Page' : 'Page'} ${AppState.currentPage} / ${AppState.totalPages}`;
+}
+
+function nextPage() {
+  if (AppState.currentPage < AppState.totalPages) {
+    AppState.currentPage++;
+    updateReaderContent();
+  }
+}
+
+function prevPage() {
+  if (AppState.currentPage > 1) {
+    AppState.currentPage--;
+    updateReaderContent();
+  }
+}
+
+/* ============ AUDIO ============ */
+function playAudio() {
+  if (!AppState.audioPlayer) {
+    AppState.audioPlayer = new Audio();
+    AppState.audioPlayer.src = 'video-oceane.mp4'; // fallback
+  }
+  AppState.audioPlayer.play().catch(() => {});
+  simulateAudioProgress();
+  showNotification(AppState.lang === 'fr' ? 'Lecture démarrée' : 'Playback started');
+}
+
+function pauseAudio() {
+  if (AppState.audioPlayer) AppState.audioPlayer.pause();
+  showNotification(AppState.lang === 'fr' ? 'Lecture en pause' : 'Playback paused');
+}
+
+function stopAudio() {
+  if (AppState.audioPlayer) {
+    AppState.audioPlayer.pause();
+    AppState.audioPlayer.currentTime = 0;
+  }
+  const bar = document.getElementById('audio-progress-bar');
+  if (bar) bar.style.width = '0%';
+}
+
+function simulateAudioProgress() {
+  const bar = document.getElementById('audio-progress-bar');
+  if (!bar) return;
+  let progress = 0;
+  const interval = setInterval(() => {
+    if (!AppState.audioPlayer || AppState.audioPlayer.paused) {
+      clearInterval(interval);
+      return;
+    }
+    progress += 1;
+    if (progress > 100) { clearInterval(interval); progress = 100; }
+    bar.style.width = progress + '%';
+  }, 500);
+}
+
+/* ============ ACCESSIBILITÉ ============ */
+function applyAccessibility(mode) {
+  document.body.classList.remove('high-contrast', 'large-text', 'extra-large-text', 'dyslexic-font');
+  document.querySelectorAll('.accessibility-option').forEach(o => o.classList.remove('active'));
+  if (mode === 'reset') {
+    showNotification(AppState.lang === 'fr' ? 'Affichage réinitialisé' : 'Display reset');
+    return;
+  }
+  document.body.classList.add(mode);
+  const opt = document.querySelector(`[data-access="${mode}"]`);
+  if (opt) opt.classList.add('active');
+  showNotification(AppState.lang === 'fr' ? 'Option appliquée' : 'Option applied');
+}
+
+/* ============ QUIZ ============ */
+function loadQuiz() {
+  AppState.quizIndex = 0;
+  AppState.quizScore = 0;
+  displayQuizQuestion();
+}
+
+function displayQuizQuestion() {
+  const q = QUIZZES[AppState.quizIndex];
+  if (!q) return;
+  document.getElementById('quiz-question').textContent = q.q[AppState.lang];
+  const options = document.getElementById('quiz-options');
+  options.innerHTML = q.options.map((opt, i) => `
+    <div class="quiz-option" onclick="answerQuiz(${i})">${opt}</div>
+  `).join('');
+  document.getElementById('quiz-progress').textContent =
+    `${AppState.lang === 'fr' ? 'Question' : 'Question'} ${AppState.quizIndex + 1} / ${QUIZZES.length} — ${AppState.lang === 'fr' ? 'Score' : 'Score'}: ${AppState.quizScore}`;
+  document.getElementById('quiz-next').style.display = 'none';
+}
+
+function answerQuiz(index) {
+  const q = QUIZZES[AppState.quizIndex];
+  const options = document.querySelectorAll('.quiz-option');
+  options.forEach(o => o.style.pointerEvents = 'none');
+  if (index === q.correct) {
+    options[index].classList.add('correct');
+    AppState.quizScore++;
+  } else {
+    options[index].classList.add('wrong');
+    options[q.correct].classList.add('correct');
+  }
+  document.getElementById('quiz-next').style.display = 'inline-block';
+  document.getElementById('quiz-next').textContent = AppState.lang === 'fr' ? 'Question suivante' : 'Next question';
+}
+
+function nextQuizQuestion() {
+  AppState.quizIndex++;
+  if (AppState.quizIndex >= QUIZZES.length) {
+    document.getElementById('quiz-question').textContent =
+      AppState.lang === 'fr' ? `Quiz terminé ! Score : ${AppState.quizScore} / ${QUIZZES.length}` : `Quiz finished! Score: ${AppState.quizScore} / ${QUIZZES.length}`;
+    document.getElementById('quiz-options').innerHTML = '';
+    document.getElementById('quiz-next').style.display = 'inline-block';
+    document.getElementById('quiz-next').textContent = AppState.lang === 'fr' ? 'Recommencer' : 'Restart';
+    document.getElementById('quiz-next').onclick = () => {
+      document.getElementById('quiz-next').onclick = nextQuizQuestion;
+      loadQuiz();
+    };
+    return;
+  }
+  displayQuizQuestion();
+}
+
+/* ============ VIP / DÉFI ============ */
+function subscribeVIP(plan) {
+  showNotification((AppState.lang === 'fr' ? 'Abonnement ' : 'Subscription ') + plan + (AppState.lang === 'fr' ? ' sélectionné' : ' selected'));
+  openModal('login-modal');
+}
+
+function joinDefi() {
+  showNotification(AppState.lang === 'fr' ? 'Défi relevé ! Merci pour votre participation.' : 'Challenge accepted! Thank you for participating.');
+  openModal('login-modal');
+}
+
+/* ============ CLIENT / AUTEUR / ADMIN ============ */
+function clientLogin() {
+  const email = document.getElementById('login-email').value;
+  if (!email) {
+    showNotification(AppState.lang === 'fr' ? 'Veuillez saisir votre email' : 'Please enter your email');
+    return;
+  }
+  showNotification(AppState.lang === 'fr' ? 'Connexion réussie !' : 'Login successful!');
+  closeModal('login-modal');
+}
+
+function clientRegister() {
+  const name = document.getElementById('register-name').value;
+  if (!name) {
+    showNotification(AppState.lang === 'fr' ? 'Veuillez saisir votre nom' : 'Please enter your name');
+    return;
+  }
+  showNotification(AppState.lang === 'fr' ? 'Compte créé avec succès !' : 'Account created successfully!');
+  closeModal('register-modal');
+}
+
+function submitAuthor() {
+  const name = document.getElementById('author-name').value;
+  if (!name) {
+    showNotification(AppState.lang === 'fr' ? 'Veuillez saisir votre nom' : 'Please enter your name');
+    return;
+  }
+  showNotification(AppState.lang === 'fr' ? 'Candidature envoyée ! Nous vous répondrons sous 48h.' : 'Application sent! We will reply within 48h.');
+  closeModal('author-modal');
+}
+
+function checkout() {
+  if (AppState.cart.length === 0) {
+    showNotification(AppState.lang === 'fr' ? 'Votre panier est vide' : 'Your cart is empty');
+    return;
+  }
+  showNotification(AppState.lang === 'fr' ? 'Commande en cours de traitement...' : 'Order being processed...');
+  setTimeout(() => {
+    AppState.cart = [];
+    saveCart();
+    updateCartBadge();
+    updateCartDisplay();
+    closeModal('cart-modal');
+    showNotification(AppState.lang === 'fr' ? 'Commande confirmée ! Merci.' : 'Order confirmed! Thank you.');
+  }, 1500);
+}
+
+/* ============ PANIER ============ */
+function addToCart(bookId) {
+  const existing = AppState.cart.find(i => i.id === bookId);
+  if (existing) existing.quantity += 1;
+  else AppState.cart.push({ id: bookId, quantity: 1 });
+  saveCart();
+  updateCartBadge();
+  showNotification(AppState.lang === 'fr' ? 'Livre ajouté au panier' : 'Book added to cart');
+}
+
+function removeFromCart(bookId) {
+  AppState.cart = AppState.cart.filter(i => i.id !== bookId);
+  saveCart();
+  updateCartBadge();
+  updateCartDisplay();
+}
+
+function saveCart() {
+  localStorage.setItem('oceane_cart', JSON.stringify(AppState.cart));
+}
+
+function updateCartBadge() {
+  const badge = document.querySelector('.cart-badge');
+  if (!badge) return;
+  const total = AppState.cart.reduce((s, i) => s + i.quantity, 0);
+  badge.textContent = total;
+  badge.classList.toggle('show', total > 0);
+}
+
+function updateCartDisplay() {
+  const container = document.getElementById('cart-items');
+  if (!container) return;
+  if (AppState.cart.length === 0) {
+    container.innerHTML = `<p style="text-align:center;color:var(--gris-doux);padding:2rem">${AppState.lang === 'fr' ? 'Votre panier est vide' : 'Your cart is empty'}</p>`;
+    return;
+  }
+  container.innerHTML = AppState.cart.map(item => {
+    const book = BOOKS.find(b => b.id === item.id);
+    if (!book) return '';
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem;background:var(--blanc-ivoire);border-radius:8px;margin-bottom:0.8rem">
+        <div>
+          <strong style="color:var(--rouge-bordeaux)">${book.title[AppState.lang]}</strong>
+          <div style="color:var(--gris-doux);font-size:0.9rem">${book.price} € × ${item.quantity}</div>
+        </div>
+        <button class="btn btn-secondary" onclick="removeFromCart('${book.id}')">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============ LANGUE ============ */
+function setLang(lang) {
+  AppState.lang = lang;
+  localStorage.setItem('oceane_lang', lang);
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const text = el.dataset[lang];
+    if (text) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = text;
+      else el.textContent = text;
+    }
+  });
+  document.documentElement.lang = lang;
+  renderBooks();
+  renderColorings();
+  if (AppState.currentBook) updateReaderContent();
+  displayQuizQuestion();
+}
+
+function loadLang() {
+  if (AppState.lang !== 'fr') setLang(AppState.lang);
+}
+
+/* ============ NOTIFICATIONS ============ */
+function showNotification(message) {
+  const existing = document.querySelector('.notification');
+  if (existing) existing.remove();
+  const n = document.createElement('div');
+  n.className = 'notification';
+  n.textContent = message;
+  document.body.appendChild(n);
+  setTimeout(() => {
+    n.style.animation = 'slideOutRight 0.3s ease';
+    setTimeout(() => n.remove(), 300);
+  }, 3000);
+}
+
+/* ============ EXPORT GLOBAL ============ */
+window.showSection = showSection;
+window.addToCart = addToCart;
+window.removeFromCart = removeFromCart;
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.nextPage = nextPage;
+window.prevPage = prevPage;
+window.playAudio = playAudio;
+window.pauseAudio = pauseAudio;
+window.stopAudio = stopAudio;
+window.openBook = openBook;
+window.downloadColoring = downloadColoring;
+window.answerQuiz = answerQuiz;
+window.nextQuizQuestion = nextQuizQuestion;
+window.subscribeVIP = subscribeVIP;
+window.joinDefi = joinDefi;
+window.clientLogin = clientLogin;
+window.clientRegister = clientRegister;
+window.submitAuthor = submitAuthor;
+window.checkout = checkout;
+
+console.log('OCEANE GUIDES — Tous les modules chargés ✓');
+</script>
+
 </body>
 </html>
