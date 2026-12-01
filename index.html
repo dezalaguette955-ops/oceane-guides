@@ -1,474 +1,592 @@
 <!DOCTYPE html>
-<html lang="fr" data-lang="fr" data-currency="fcfa">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FAF5EF">
-<meta name="description" content="OCEANE GUIDES — Maison d'Édition Digitale, Atelier Créatif & Marketplace Internationale Inclusive. Ebooks pour petits et grands.">
+<meta name="description" content="OCEANE GUIDES — Maison d'édition digitale, atelier créatif & marketplace internationale inclusive. Ebooks pour petits et grands.">
+<meta name="theme-color" content="#FDF4F2">
 <title>OCEANE GUIDES — Maison d'Édition Digitale</title>
-<link rel="icon" type="image/png" href="logo-oceane-guides.png">
-<link rel="apple-touch-icon" href="logo-oceane-guides.png">
-<link rel="manifest" id="pwaManifest" href="">
+<link rel="icon" href="logo-oceane-guides.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a href="#accueil" class="skip-link" data-i18n="skip">Aller au contenu</a>
-
-<!-- ═══════════════ HEADER ═══════════════ -->
-<header id="siteHeader" role="banner">
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
   <div class="header-inner">
-    <a class="brand" href="#accueil" aria-label="Oceane Guides — Accueil">
-      <img id="headerLogo" src="logo-oceane-guides.png" alt="Logo Oceane Guides — couronne dorée et livre ouvert">
+    <a class="logo-wrap" href="#accueil" aria-label="OCEANE GUIDES — Accueil">
+      <img id="logoImg" src="logo-oceane-guides.png" alt="Logo Oceane Guides — couronne au-dessus d'un livre ouvert">
     </a>
-
     <nav id="mainNav" aria-label="Navigation principale">
-      <a href="#accueil" data-i18n="nav_home">Accueil</a>
-      <a href="#bibliotheque" data-i18n="nav_library">Bibliothèque</a>
-      <a href="#atelier" data-i18n="nav_workshop">Atelier Coloriage</a>
-      <a href="#tarifs" data-i18n="nav_pricing">Tarifs &amp; Abonnements</a>
-      <a href="#fondatrice" data-i18n="nav_founder">La Fondatrice</a>
-      <a href="#communaute" data-i18n="nav_community">Communauté</a>
-      <a href="#espace-client" data-i18n="nav_client">Espace Client</a>
-      <a href="#espace-auteurs" data-i18n="nav_authors">Espace Auteurs</a>
+      <a href="#accueil" class="nav-link active" data-page="page-home" data-i18n-en="Home">Accueil</a>
+      <a href="#bibliotheque" class="nav-link" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
+      <a href="#atelier" class="nav-link" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
+      <a href="#tarifs" class="nav-link" data-page="page-pricing" data-i18n-en="Pricing &amp; Plans">Tarifs &amp; Abonnements</a>
+      <a href="#fondatrice" class="nav-link" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
+      <a href="#communaute" class="nav-link" data-page="page-community" data-i18n-en="Community">Communauté</a>
     </nav>
-
     <div class="header-tools">
-      <div class="lang-switch" role="group" aria-label="Langue">
-        <button id="btnFR" class="lang-btn active" aria-pressed="true">🇫🇷 FR</button>
-        <button id="btnEN" class="lang-btn" aria-pressed="false">🇬🇧 EN</button>
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button id="btnFr" class="lang-btn active" aria-pressed="true">🇫🇷 FR</button>
+        <button id="btnEn" class="lang-btn" aria-pressed="false">🇬🇧 EN</button>
       </div>
-      <select id="currencySelect" class="mini-select" aria-label="Devise">
-        <option value="fcfa">FCFA</option>
-        <option value="eur">EUR €</option>
-        <option value="usd">USD $</option>
+      <select id="currencySel" class="mini-select" aria-label="Devise / Currency">
+        <option value="XOF">FCFA</option>
+        <option value="EUR">EUR €</option>
+        <option value="USD">USD $</option>
       </select>
-      <button id="btnCart" class="icon-btn" aria-label="Panier">🛒<span id="cartCount" class="cart-badge">0</span></button>
-      <button id="btnA11y" class="icon-btn" aria-label="Accessibilité" aria-haspopup="true">♿</button>
-      <button id="btnApp" class="pill-btn" aria-label="Installer l'application">📲 <span data-i18n="app_btn">App</span></button>
-      <button id="btnAdmin" class="admin-dot" title="Accès Admin" aria-label="Accès administrateur">🔐</button>
-      <button id="btnBurger" class="icon-btn burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <button id="btnCart" class="tool-btn" aria-label="Panier / Cart">🛒 <span id="cartCount" class="badge">0</span></button>
+      <button id="btnA11y" class="tool-btn" aria-label="Accessibilité / Accessibility" data-i18n-en="Accessibility">♿</button>
+      <button id="btnInstall" class="tool-btn install-btn" data-i18n-en="📲 App">📲 App</button>
+      <a href="#client" class="tool-btn solid" data-page="page-client" data-i18n-en="Client Space">Espace Client</a>
+      <a href="#auteurs" class="tool-btn" data-page="page-authors" data-i18n-en="Authors Space">Espace Auteurs</a>
+      <a href="#admin" class="admin-discreet" aria-label="Administration" data-i18n-en="Admin">🔒</a>
     </div>
+    <button id="burger" aria-label="Menu">☰</button>
   </div>
-  <div id="maintenanceBanner" class="maintenance-banner" hidden>🛠️ <span data-i18n="maintenance">Mode Avant-Première / Maintenance en cours</span></div>
+  <div id="mobileMenu" hidden>
+    <a href="#accueil" data-page="page-home" data-i18n-en="Home">Accueil</a>
+    <a href="#bibliotheque" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
+    <a href="#atelier" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
+    <a href="#tarifs" data-page="page-pricing" data-i18n-en="Pricing &amp; Plans">Tarifs &amp; Abonnements</a>
+    <a href="#fondatrice" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
+    <a href="#communaute" data-page="page-community" data-i18n-en="Community">Communauté</a>
+    <a href="#client" data-page="page-client" data-i18n-en="Client Space">Espace Client</a>
+    <a href="#auteurs" data-page="page-authors" data-i18n-en="Authors Space">Espace Auteurs</a>
+  </div>
 </header>
 
-<!-- ═══════════════ HERO ═══════════════ -->
-<main id="accueil">
-<section class="hero" aria-labelledby="heroTitle">
-  <div class="ornament ornament-top" aria-hidden="true"></div>
-  <h1 id="heroTitle">OCEANE <span class="gold-text">GUIDES</span></h1>
-  <p class="hero-sub" data-i18n="hero_sub">Maison d'Édition Digitale · Atelier Créatif · Marketplace Internationale Inclusive</p>
-  <p class="hero-tag" data-i18n="hero_tag">Ebooks pour petits et grands — le savoir doit être lumineux.</p>
+<main id="app">
 
-  <div class="hero-video-wrap">
-    <video id="heroVideo" src="video-oceane.mp4" autoplay muted loop playsinline controls aria-label="Vidéo de présentation Oceane Guides"></video>
-    <div class="video-glow" aria-hidden="true"></div>
-  </div>
-
-  <div class="hero-actions">
-    <button id="btnOracle" class="btn-gold" data-i18n="oracle_btn">✨ Tirer ma Pensée du Jour</button>
-    <button id="btnQuiz" class="btn-coral" data-i18n="quiz_btn">📖 Quel Livre est fait pour moi ?</button>
-  </div>
-
-  <div class="mood-barometer" role="group" aria-label="Baromètre d'humeur">
-    <span class="mood-label" data-i18n="mood_label">Baromètre d'humeur :</span>
-    <button class="mood-chip" data-mood="inspiration">💡 <span data-i18n="mood_insp">Besoin d'inspiration</span></button>
-    <button class="mood-chip" data-mood="calm">🕊️ <span data-i18n="mood_calm">Envie d'apaisement</span></button>
-    <button class="mood-chip" data-mood="business">🚀 <span data-i18n="mood_biz">Prêt à entreprendre</span></button>
-    <button class="mood-chip" data-mood="family">👨‍👩‍👧 <span data-i18n="mood_family">Moment créatif en famille</span></button>
-    <button class="mood-chip" data-mood="cooking">🍲 <span data-i18n="mood_cook">Envie de cuisiner</span></button>
-  </div>
-
-  <!-- Passeport Voyageur flottant -->
-  <aside id="passportFloat" class="passport-float" aria-label="Passeport Voyageur">
-    <button id="passportToggle" class="passport-head">🌍 <span data-i18n="passport_q">D'où venez-vous ?</span></button>
-    <div class="passport-body" id="passportBody" hidden>
-      <p data-i18n="passport_help">Choisissez votre région — devise &amp; suggestions s'adaptent.</p>
-      <div class="passport-regions">
-        <button class="region-bubble" data-region="afrique">🌍 <span data-i18n="reg_af">Afrique</span></button>
-        <button class="region-bubble" data-region="europe">🏰 <span data-i18n="reg_eu">Europe</span></button>
-        <button class="region-bubble" data-region="ameriques">🗽 <span data-i18n="reg_am">USA &amp; Amériques</span></button>
-        <button class="region-bubble" data-region="moyenorient">🕌 <span data-i18n="reg_me">Émirats &amp; Moyen-Orient</span></button>
-        <button class="region-bubble" data-region="asie">🏮 <span data-i18n="reg_as">Asie</span></button>
-      </div>
-      <p id="passportCurrency" class="passport-currency"></p>
+<!-- ============ ACCUEIL ============ -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <p class="hero-kicker" data-i18n-en="Digital Publishing House · Creative Workshop · Inclusive International Marketplace">Maison d'Édition Digitale · Atelier Créatif · Marketplace Internationale Inclusive</p>
+    <h1 class="hero-title" data-i18n-en="Ebooks for little ones &amp; grown-ups">Ebooks pour petits et grands</h1>
+    <div class="video-stage">
+      <video id="heroVideo" src="video-oceane.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Vidéo de présentation Oceane Guides"></video>
     </div>
-  </aside>
-</section>
-
-<!-- ═══════════════ COLLECTIONS ═══════════════ -->
-<section id="collections" class="section" aria-labelledby="collTitle">
-  <div class="section-head">
-    <h2 id="collTitle" data-i18n="coll_title">Nos Collections Littéraires</h2>
-    <p class="section-sub" data-i18n="coll_sub">Cinq univers, une même exigence : le luxe éditorial accessible à toute la famille.</p>
+    <div class="hero-actions">
+      <button id="btnOracle" class="btn-gold" data-i18n-en="✨ Draw my Thought of the Day">✨ Tirer ma Pensée du Jour</button>
+      <a href="#bibliotheque" class="btn-coral" data-page="page-library" data-i18n-en="Explore the Library">Explorer la Bibliothèque</a>
+    </div>
   </div>
+
+  <!-- Baromètre d'humeur -->
+  <div class="mood-bar">
+    <h3 data-i18n-en="🧭 Today's Mood Barometer">🧭 Baromètre d'Humeur du Jour</h3>
+    <div class="mood-chips">
+      <button class="mood-chip" data-mood="inspiration" data-i18n-en="Need inspiration">💡 Besoin d'inspiration</button>
+      <button class="mood-chip" data-mood="calm" data-i18n-en="Craving calm">🕊️ Envie d'apaisement</button>
+      <button class="mood-chip" data-mood="entrepreneur" data-i18n-en="Ready to build">🚀 Prêt à entreprendre</button>
+      <button class="mood-chip" data-mood="family" data-i18n-en="Family creative time">🎨 Moment créatif en famille</button>
+      <button class="mood-chip" data-mood="cooking" data-i18n-en="Craving to cook">🍲 Envie de cuisiner</button>
+    </div>
+    <p id="moodResult" class="mood-result" hidden></p>
+  </div>
+
+  <!-- Quiz express -->
+  <div class="quiz-express card-luxe">
+    <h3 data-i18n-en="⚡ Express Quiz — Which book is made for me?">⚡ Quiz Express — Quel Livre est fait pour moi ?</h3>
+    <div id="quizBox">
+      <p id="quizQuestion" class="quiz-q"></p>
+      <div id="quizAnswers" class="quiz-answers"></div>
+    </div>
+    <p id="quizResult" class="quiz-result" hidden></p>
+    <button id="quizRestart" class="btn-ghost" hidden data-i18n-en="↻ Retake the quiz">↻ Recommencer le quiz</button>
+  </div>
+
+  <!-- Livre du mois -->
+  <div class="book-of-month card-luxe" id="bookOfMonth">
+    <span class="ribbon" data-i18n-en="👑 Book of the Month">👑 Livre du Mois</span>
+    <div class="bom-body" id="bomBody"></div>
+  </div>
+
+  <!-- Collections -->
+  <h2 class="section-title" data-i18n-en="Our Literary Collections">Nos Collections Littéraires</h2>
   <div class="collections-grid">
-    <article class="collection-card c1"><span class="coll-emoji">🧒📚</span><h3 data-i18n="c1_t">Enfants &amp; Jeunesse</h3><p data-i18n="c1_d">Contes illustrés, histoires du soir, contes interactifs « Dont Vous êtes le Héros » et Co-Créateur d'Histoires Magiques.</p></article>
-    <article class="collection-card c2 workshop-sep"><span class="coll-emoji">🎨👑</span><h3 data-i18n="c2_t">Atelier de Coloriage Magique</h3><p data-i18n="c2_d">Rubrique dédiée — jamais mélangée aux livres. Crayons magiques, diplôme d'artiste et galerie des petits artistes.</p><a href="#atelier" class="coll-link" data-i18n="c2_l">Entrer dans l'Atelier →</a></article>
-    <article class="collection-card c3"><span class="coll-emoji">🌟🧠</span><h3 data-i18n="c3_t">Adultes, Développement &amp; Business</h3><p data-i18n="c3_d">Croissance intérieure, mindset, spiritualité, entrepreneuriat digital. Surligneur Magique &amp; Capsule Temporelle.</p></article>
-    <article class="collection-card c4"><span class="coll-emoji">🍳🌶️</span><h3 data-i18n="c4_t">Recettes de Cuisine</h3><p data-i18n="c4_d">Cuisine globale &amp; spéciale enfants, avec Mode Cuisine Mains Libres : portions auto-ajustées et minuteur intégré.</p></article>
-    <article class="collection-card c5"><span class="coll-emoji">🐾🏡</span><h3 data-i18n="c5_t">Animaux &amp; Art de Vivre</h3><p data-i18n="c5_d">Guides complets de soin animal et bien-être maison, écrits avec douceur et rigueur.</p></article>
+    <a href="#bibliotheque" class="collection-card" data-cat="jeunesse" data-page="page-library">
+      <span class="cc-emoji">🧚</span><h3 data-i18n-en="Children &amp; Young Adult">Enfants &amp; Jeunesse</h3>
+      <p data-i18n-en="Illustrated tales, bedtime stories, interactive &quot;You are the Hero&quot; &amp; Magic Co-Creator.">Contes illustrés, histoires du soir, Contes Interactifs « Dont Vous êtes le Héros » &amp; Co-Créateur d'Histoires Magiques.</p>
+    </a>
+    <a href="#atelier" class="collection-card" data-page="page-atelier">
+      <span class="cc-emoji">🖍️</span><h3 data-i18n-en="Magic Coloring Workshop">Atelier de Coloriage Magique</h3>
+      <p data-i18n-en="A dedicated creative space — never mixed with books. Free trial page included!">Un espace créatif dédié — jamais mélangé aux livres. 1 coloriage gratuit d'essai inclus !</p>
+    </a>
+    <a href="#bibliotheque" class="collection-card" data-cat="adulte" data-page="page-library">
+      <span class="cc-emoji">🦁</span><h3 data-i18n-en="Adults, Personal Development, Spirituality &amp; Business">Adultes, Développement Personnel, Spiritualité &amp; Business</h3>
+      <p data-i18n-en="Inner growth, mindset, digital entrepreneurship, Magic Highlighter &amp; Time Capsule.">Croissance intérieure, mindset, entrepreneuriat digital, Surligneur Magique &amp; Capsule Temporelle.</p>
+    </a>
+    <a href="#bibliotheque" class="collection-card" data-cat="cuisine" data-page="page-library">
+      <span class="cc-emoji">🍲</span><h3 data-i18n-en="Cooking Recipes (Global &amp; Kids)">Recettes de Cuisine (Global &amp; Spécial Enfants)</h3>
+      <p data-i18n-en="With Hands-Free Cooking Mode, auto portion scaling &amp; built-in timer.">Avec Mode Cuisine Mains Libres, ajustement automatique des portions &amp; minuteur intégré.</p>
+    </a>
+    <a href="#bibliotheque" class="collection-card" data-cat="animaux" data-page="page-library">
+      <span class="cc-emoji">🐾</span><h3 data-i18n-en="Animals &amp; Art of Living">Animaux &amp; Art de Vivre</h3>
+      <p data-i18n-en="Complete care &amp; home well-being guides.">Guides complets de soin et bien-être maison.</p>
+    </a>
+    <a href="#tarifs" class="collection-card gold" data-page="page-pricing">
+      <span class="cc-emoji">👑</span><h3 data-i18n-en="Royale Family Pass">Pass Famille Royale</h3>
+      <p data-i18n-en="Everything unlimited — reading, audio, coloring &amp; 4 family profiles.">Tout illimité — lecture, audio, coloriage &amp; 4 profils famille.</p>
+    </a>
   </div>
 </section>
 
-<!-- ═══════════════ BIBLIOTHÈQUE / CATALOGUE ═══════════════ -->
-<section id="bibliotheque" class="section section-alt" aria-labelledby="libTitle">
-  <div class="section-head">
-    <h2 id="libTitle" data-i18n="lib_title">La Bibliothèque</h2>
-    <p class="section-sub" data-i18n="lib_sub">18 ouvrages prêts à lire, écouter et offrir.</p>
+<!-- ============ BIBLIOTHÈQUE ============ -->
+<section id="page-library" class="page">
+  <h2 class="page-title" data-i18n-en="The Library">La Bibliothèque</h2>
+  <div class="lib-toolbar card-luxe">
+    <input id="libSearch" type="search" class="input" placeholder="Rechercher un livre…" data-i18n-en-ph="Search a book…">
+    <div class="lib-filters" id="libFilters">
+      <button class="chip active" data-f="all" data-i18n-en="All">Tous</button>
+      <button class="chip" data-f="jeunesse" data-i18n-en="Children">Enfants</button>
+      <button class="chip" data-f="adulte" data-i18n-en="Adults">Adultes</button>
+      <button class="chip" data-f="cuisine" data-i18n-en="Recipes">Recettes</button>
+      <button class="chip" data-f="animaux" data-i18n-en="Animals">Animaux</button>
+      <button class="chip" data-f="coloriage" data-i18n-en="Coloring">Coloriage</button>
+    </div>
   </div>
-  <div class="filter-row" role="group" aria-label="Filtres">
-    <button class="filter-chip active" data-filter="all" data-i18n="f_all">Tout</button>
-    <button class="filter-chip" data-filter="jeunesse" data-i18n="f_kids">Enfance</button>
-    <button class="filter-chip" data-filter="interactif" data-i18n="f_inter">Contes Interactifs</button>
-    <button class="filter-chip" data-filter="coloriage" data-i18n="f_color">Coloriage</button>
-    <button class="filter-chip" data-filter="adulte" data-i18n="f_adult">Adultes &amp; Business</button>
-    <button class="filter-chip" data-filter="cuisine" data-i18n="f_cook">Cuisine</button>
-    <button class="filter-chip" data-filter="animaux" data-i18n="f_animal">Animaux &amp; Art de vivre</button>
-  </div>
-  <div id="catalogGrid" class="catalog-grid" aria-live="polite"></div>
+  <div id="libGrid" class="lib-grid"></div>
 </section>
 
-<!-- ═══════════════ ATELIER COLORIAGE ═══════════════ -->
-<section id="atelier" class="section" aria-labelledby="atTitle">
-  <div class="section-head">
-    <h2 id="atTitle" data-i18n="at_title">🎨 L'Atelier de Coloriage Magique</h2>
-    <p class="section-sub" data-i18n="at_sub">Un espace créatif séparé des livres — 1 coloriage gratuit d'essai, sans compte.</p>
+<!-- ============ ATELIER COLORIAGE ============ -->
+<section id="page-atelier" class="page">
+  <h2 class="page-title" data-i18n-en="🖍️ The Magic Coloring Workshop">🖍️ L'Atelier de Coloriage Magique</h2>
+  <p class="page-sub" data-i18n-en="Dedicated creative space — never mixed with books.">Espace créatif dédié — jamais mélangé aux livres.</p>
+  <div id="parentGate" class="card-luxe gate">
+    <h3 data-i18n-en="🔒 Parental Lock">🔒 Verrou Parental</h3>
+    <p id="parentQ" class="quiz-q"></p>
+    <input id="parentA" class="input" type="number" inputmode="numeric" placeholder="Réponse">
+    <button id="parentGo" class="btn-gold" data-i18n-en="Unlock the workshop">Déverrouiller l'atelier</button>
   </div>
-  <div class="atelier-layout">
-    <div class="canvas-zone">
-      <div class="canvas-toolbar" role="toolbar" aria-label="Outils de coloriage">
-        <div class="tool-group">
-          <button class="tool-btn active" data-tool="crayon" title="Crayon vif">✏️</button>
-          <button class="tool-btn" data-tool="glitter" title="Crayon pailleté doré">✨</button>
-          <button class="tool-btn" data-tool="felt" title="Feutre doux">🖊️</button>
-          <button class="tool-btn" data-tool="eraser" title="Gomme">🧽</button>
+  <div id="atelierZone" hidden>
+    <div class="atelier-layout">
+      <div class="coloring-stage card-luxe">
+        <div class="canvas-wrap">
+          <canvas id="tplCanvas" width="640" height="480"></canvas>
+          <canvas id="drawCanvas" width="640" height="480"></canvas>
         </div>
-        <div class="swatches" id="swatches" aria-label="Couleurs"></div>
-        <label class="thickness">
-          <span data-i18n="at_thick">Épaisseur</span>
-          <input type="range" id="brushSize" min="3" max="42" value="14">
-        </label>
-        <div class="tool-group">
-          <button id="btnClearCanvas" class="tool-btn danger" title="Effacer">🗑️</button>
-          <button id="btnParentalLock" class="tool-btn" title="Verrou Parental">🔒</button>
+        <div class="tools">
+          <div class="swatches" id="swatches"></div>
+          <button class="tool active" data-tool="crayon" title="Crayon vif" data-i18n-en="Vivid pencil">✏️</button>
+          <button class="tool" data-tool="glitter" title="Crayon pailleté doré" data-i18n-en="Golden glitter">✨</button>
+          <button class="tool" data-tool="felt" title="Feutre doux" data-i18n-en="Soft felt">🖊️</button>
+          <button class="tool" data-tool="eraser" title="Gomme" data-i18n-en="Eraser">🧽</button>
+          <label class="thick" data-i18n-en="Thickness">Épaisseur <input id="brushSize" type="range" min="2" max="28" value="8"></label>
+          <button id="clearBtn" class="btn-ghost" data-i18n-en="Clear">Vider</button>
+          <button id="saveArtBtn" class="btn-gold" data-i18n-en="🖼️ Add to Honor Gallery">🖼️ Galerie d'Honneur</button>
+        </div>
+        <div class="page-pick">
+          <span data-i18n-en="Free trial page:">Page d'essai gratuite :</span>
+          <button class="chip active" data-tpl="baobab" data-i18n-en="Baobab animals">Baobab 🌳</button>
+          <button class="chip" data-tpl="crown" data-i18n-en="Star princess">Princesse Étoile 👑</button>
+          <button class="chip" data-tpl="car" data-i18n-en="Adventure vehicles">Véhicules 🚗</button>
         </div>
       </div>
-      <canvas id="colorCanvas" width="900" height="620" aria-label="Zone de coloriage"></canvas>
-      <div class="canvas-actions">
-        <select id="pageSelect" class="mini-select" aria-label="Choisir une page">
-          <option value="mandala" data-i18n="pg_mandala">Page : Mandala Royal (essai gratuit)</option>
-          <option value="princesse" data-i18n="pg_princess">Page : Princesse &amp; Couronne</option>
-          <option value="ocean" data-i18n="pg_ocean">Page : Océan des Merveilles</option>
-        </select>
-        <button id="btnCert" class="btn-gold" data-i18n="at_cert">🎓 Obtenir mon Diplôme d'Artiste</button>
-      </div>
+      <aside class="atelier-side">
+        <div class="card-luxe">
+          <h3 data-i18n-en="🎓 Artist Diploma">🎓 Diplôme d'Artiste</h3>
+          <input id="artistName" class="input" placeholder="Prénom de l'enfant" data-i18n-en-ph="Child's first name">
+          <button id="diplomaBtn" class="btn-coral" data-i18n-en="Print the diploma">Imprimer le diplôme</button>
+        </div>
+        <div class="card-luxe">
+          <h3 data-i18n-en="🌟 Honor Gallery of Little Artists">🌟 Galerie d'Honneur des Petits Artistes</h3>
+          <div id="gallery" class="gallery"></div>
+        </div>
+      </aside>
     </div>
-    <aside class="atelier-side">
-      <h3 data-i18n="gal_title">🏆 Galerie d'Honneur des Petits Artistes</h3>
-      <div id="artistGallery" class="artist-gallery"></div>
-      <div class="at-note">
-        <h4 data-i18n="at_lock_t">🔒 Verrou Parental</h4>
-        <p data-i18n="at_lock_d">Activez le verrou : une question mathématique protège la sortie de l'Atelier.</p>
-      </div>
-    </aside>
   </div>
 </section>
 
-<!-- ═══════════════ TARIFS & ABONNEMENTS ═══════════════ -->
-<section id="tarifs" class="section section-alt" aria-labelledby="tarTitle">
-  <div class="section-head">
-    <h2 id="tarTitle" data-i18n="tar_title">Tarifs &amp; Abonnements</h2>
-    <div class="billing-toggle" role="group">
-      <button id="billMonthly" class="bill-btn active" data-i18n="tar_m">Mensuel</button>
-      <button id="billAnnual" class="bill-btn" data-i18n="tar_y">Annuel <em data-i18n="tar_save">−20 %</em></button>
+<!-- ============ TARIFS & ABONNEMENTS ============ -->
+<section id="page-pricing" class="page">
+  <h2 class="page-title" data-i18n-en="💎 Pricing &amp; Subscriptions">💎 Tarifs &amp; Abonnements</h2>
+  <div class="cycle-toggle">
+    <button id="cycM" class="chip active">Mensuel</button>
+    <button id="cycY" class="chip">Annuel <span class="save-pill" data-i18n-en="-20% offered">-20% offerts</span></button>
+  </div>
+  <div class="plans-grid">
+    <div class="plan card-luxe">
+      <h3>Découverte</h3>
+      <p class="plan-price" data-monthly="0" data-yearly="0"><span class="amt">0</span></p>
+      <ul>
+        <li data-i18n-en="Free excerpts">Extraits gratuits</li>
+        <li data-i18n-en="1 trial coloring page">1 coloriage d'essai</li>
+        <li data-i18n-en="Oracle of the Day">Oracle du Jour</li>
+        <li data-i18n-en="À la carte purchases">Achats à l'unité</li>
+        <li data-i18n-en="Readers' Club">Club des Lecteurs</li>
+      </ul>
+      <button class="btn-ghost plan-btn" data-plan="decouverte" data-i18n-en="Start free">Commencer gratuitement</button>
+    </div>
+    <div class="plan card-luxe">
+      <h3>Pass Lecteur Or</h3>
+      <p class="plan-price" data-monthly="7.9" data-yearly="75"><span class="amt">7,90</span></p>
+      <ul>
+        <li data-i18n-en="Unlimited Gentle Audiobook">Livre Audio Doux illimité</li>
+        <li data-i18n-en="Secure Offline Mode">Mode Hors-Ligne sécurisé</li>
+        <li data-i18n-en="Time Capsule">Capsule Temporelle</li>
+        <li data-i18n-en="Hands-Free Cooking Mode">Mode Cuisine Mains Libres</li>
+        <li data-i18n-en="-20% on à la carte purchases">-20% sur les achats à l'unité</li>
+        <li data-i18n-en="+ 1 exclusive ebook offered every month">+ 1 e-book exclusif offert chaque mois</li>
+      </ul>
+      <button class="btn-coral plan-btn" data-plan="or" data-i18n-en="Choose Gold">Choisir Or</button>
+    </div>
+    <div class="plan featured card-luxe">
+      <span class="ribbon" data-i18n-en="👑 Everything unlimited">👑 Tout Illimité</span>
+      <h3>Pass Famille Royale</h3>
+      <p class="plan-price" data-monthly="14.9" data-yearly="142"><span class="amt">14,90</span></p>
+      <ul>
+        <li data-i18n-en="Whole catalog: reading &amp; audio 100% unlimited">Tout le catalogue en lecture &amp; audio 100% illimités</li>
+        <li data-i18n-en="All Magic Coloring Books unlimited">Tous les Cahiers de Coloriage Magique illimités</li>
+        <li data-i18n-en="Story Co-Creator">Co-Créateur d'Histoires</li>
+        <li data-i18n-en="Night Ritual &amp; Starry Night-Light">Rituel du Soir &amp; Veilleuse Ciel Étoilé</li>
+        <li data-i18n-en="Two-Person Synchronized Reading">Lecture Synchronisée à Deux</li>
+        <li data-i18n-en="4 family profiles with parental lock">4 profils famille avec verrou parental</li>
+      </ul>
+      <button class="btn-gold plan-btn" data-plan="royale" data-i18n-en="Choose Royale">Choisir Royale</button>
     </div>
   </div>
-  <div class="pricing-grid">
-    <article class="price-card">
-      <h3 data-i18n="p1_t">🌱 Découverte</h3>
-      <p class="price-line"><span class="price" data-fcfa="0" data-eur="0" data-usd="0">0 FCFA</span></p>
-      <ul>
-        <li data-i18n="p1_1">Extraits gratuits de tous les livres</li>
-        <li data-i18n="p1_2">1 coloriage d'essai gratuit</li>
-        <li data-i18n="p1_3">Oracle Littéraire du Jour</li>
-        <li data-i18n="p1_4">Achats à l'unité</li>
-        <li data-i18n="p1_5">Club des Lecteurs</li>
-      </ul>
-      <button class="btn-outline subscribe" data-plan="decouverte" data-i18n="p1_btn">Commencer gratuitement</button>
-    </article>
-    <article class="price-card featured">
-      <span class="ribbon" data-i18n="p2_rib">Le plus choisi</span>
-      <h3 data-i18n="p2_t">🥇 Pass Lecteur Or</h3>
-      <p class="price-line"><span class="price" data-fcfa="4900" data-ec="47000" data-eur="7.90" data-euc="75" data-usd="8.90" data-usdc="85">4 900 FCFA</span><small class="per" data-i18n="per_month">/ mois</small></p>
-      <ul>
-        <li data-i18n="p2_1">Livre Audio Doux illimité</li>
-        <li data-i18n="p2_2">Mode Hors-Ligne sécurisé</li>
-        <li data-i18n="p2_3">Capsule Temporelle</li>
-        <li data-i18n="p2_4">Mode Cuisine Mains Libres</li>
-        <li data-i18n="p2_5">−20 % sur les achats à l'unité</li>
-        <li data-i18n="p2_6">1 e-book exclusif offert chaque mois</li>
-      </ul>
-      <button class="btn-gold subscribe" data-plan="or" data-i18n="p2_btn">Choisir le Pass Or</button>
-    </article>
-    <article class="price-card royal">
-      <span class="ribbon gold" data-i18n="p3_rib">👑 Tout Illimité</span>
-      <h3 data-i18n="p3_t">👑 Pass Famille Royale</h3>
-      <p class="price-line"><span class="price" data-fcfa="8900" data-ec="85000" data-eur="14.90" data-euc="142" data-usd="15.90" data-usdc="152">8 900 FCFA</span><small class="per" data-i18n="per_month">/ mois</small></p>
-      <ul>
-        <li data-i18n="p3_1">Catalogue lecture &amp; audio 100 % illimité</li>
-        <li data-i18n="p3_2">Tous les Cahiers de Coloriage illimités</li>
-        <li data-i18n="p3_3">Co-Créateur d'Histoires</li>
-        <li data-i18n="p3_4">Rituel du Soir &amp; Veilleuse Ciel Étoilé</li>
-        <li data-i18n="p3_5">Lecture Synchronisée à Deux</li>
-        <li data-i18n="p3_6">4 profils famille avec verrou parental</li>
-      </ul>
-      <button class="btn-coral subscribe" data-plan="royale" data-i18n="p3_btn">Passer en Famille Royale</button>
-    </article>
-  </div>
-
-  <div class="renewal-cycle">
-    <h3 data-i18n="rc_title">🔁 Cycle automatisé des échéances</h3>
-    <div class="cycle-steps">
-      <span class="step">J−7 <em data-i18n="rc_1">Alerte douce</em></span><span class="arrow">→</span>
-      <span class="step">J−1 <em data-i18n="rc_2">Rappel</em></span><span class="arrow">→</span>
-      <span class="step hot">Jour J <em data-i18n="rc_3">Échéance</em></span><span class="arrow">→</span>
-      <span class="step grace">J+1 → J+3 <em data-i18n="rc_4">Grâce 3 j</em></span><span class="arrow">→</span>
-      <span class="step stop">J+3 <em data-i18n="rc_5">Suspension auto</em></span><span class="arrow">→</span>
-      <span class="step back">✓ <em data-i18n="rc_6">Réactivation instantanée</em></span>
+  <div class="payments card-luxe">
+    <h3 data-i18n-en="🌍 Secure International Payments">🌍 Paiements Internationaux Sécurisés</h3>
+    <p data-i18n-en="Africa · Europe · USA &amp; Americas · Emirates &amp; Middle East · Asia">Afrique · Europe · USA &amp; Amériques · Émirats &amp; Moyen-Orient · Asie</p>
+    <div class="pay-badges">
+      <span>🌊 Wave</span><span>🟠 Orange Money</span><span>💳 Visa / Mastercard (PayTech Business)</span><span>⚡ Xoom / TapTap Send</span>
     </div>
   </div>
+  <div class="renewal-note card-luxe" data-i18n-en="🔄 Automated cycle: alert at D-7, reminder at D-1 &amp; D-day, 3-day grace period, automatic suspension at D+3 midnight, instant reactivation upon payment.">🔄 Cycle automatisé : alerte J-7, rappel J-1 &amp; Jour J, période de grâce de 3 jours, suspension automatique à J+3 minuit, réactivation instantanée dès le règlement.</div>
 
-  <div class="payments-zone">
-    <h3 data-i18n="pay_title">💳 Paiements internationaux sécurisés</h3>
-    <div class="pay-methods">
-      <span class="pay-chip">🌊 Wave</span>
-      <span class="pay-chip">🟠 Orange Money</span>
-      <span class="pay-chip">💳 Visa / Mastercard · PayTech Business</span>
-      <span class="pay-chip">⚡ Transfert Express · Xoom / TapTap Send</span>
-    </div>
-    <p class="pay-note" data-i18n="pay_note">Afrique · Europe · USA &amp; Amériques · Émirats &amp; Moyen-Orient · Asie. Aucun contact téléphonique public : tout se règle dans le panier sécurisé.</p>
-  </div>
-
-  <details class="faq-luxe">
-    <summary data-i18n="faq_title">✨ FAQ Luxe — 8 questions</summary>
-    <div id="faqList" class="faq-list"></div>
-  </details>
+  <h3 class="faq-title" data-i18n-en="✨ Luxury FAQ">✨ FAQ Luxe</h3>
+  <div id="faq" class="faq"></div>
 </section>
 
-<!-- ═══════════════ ACCESSIBILITÉ ═══════════════ -->
-<section id="accessibilite" class="section" aria-labelledby="a11yTitle">
-  <div class="section-head">
-    <h2 id="a11yTitle" data-i18n="a11y_title">♿ Accessibilité Universelle</h2>
-    <p class="section-sub" data-i18n="a11y_sub">Le luxe éditorial doit être perceptible par tous : malvoyants, malentendants, et chacun.</p>
-  </div>
-  <div class="a11y-grid">
-    <article class="a11y-card"><h3>👁️ <span data-i18n="a11y_v">Mode Malvoyants</span></h3><p data-i18n="a11y_vd">Police agrandie 125 % / 140 %, Contraste Élevé Noir &amp; Or, balises ARIA complètes, Lecture Vocale des Menus &amp; Cartes.</p><div class="a11y-controls"><button class="a11y-btn" data-scale="125">A+ 125 %</button><button class="a11y-btn" data-scale="140">A++ 140 %</button><button class="a11y-btn" id="btnContrast" data-i18n="a11y_contrast">Contraste Noir &amp; Or</button><button class="a11y-btn" id="btnReadMenus" data-i18n="a11y_read">🔊 Lire les menus</button></div></article>
-    <article class="a11y-card"><h3>👂 <span data-i18n="a11y_h">Mode Malentendants</span></h3><p data-i18n="a11y_hd">Sous-titres synchronisés grand format, notifications 100 % visuelles, transcription intégrale des audios.</p><div class="a11y-controls"><button class="a11y-btn" id="btnSubtitles" data-i18n="a11y_subs">Sous-titres vidéo</button><button class="a11y-btn" id="btnVisualNotif" data-i18n="a11y_vis">Notifications visuelles</button></div></article>
-    <article class="a11y-card"><h3>🤍 <span data-i18n="a11y_u">Confort universel</span></h3><p data-i18n="a11y_ud">Navigation clavier complète, focus visibles dorés, zones tactiles élargies, réduction des animations à la demande.</p><div class="a11y-controls"><button class="a11y-btn" id="btnReduceMotion" data-i18n="a11y_motion">Réduire les animations</button></div></article>
-  </div>
-</section>
-
-<!-- ═══════════════ LA FONDATRICE ═══════════════ -->
-<section id="fondatrice" class="section section-alt founder-section" aria-labelledby="foundTitle">
-  <div class="section-head"><h2 id="foundTitle" data-i18n="found_title">La Fondatrice</h2></div>
-  <div class="founder-layout">
-    <figure class="founder-photo-frame">
+<!-- ============ LA FONDATRICE ============ -->
+<section id="page-founder" class="page">
+  <div class="founder-wrap">
+    <div class="founder-photo card-luxe">
       <img src="photo-oceane.png" alt="Portrait d'Oceane Deza Laguette, fondatrice d'Oceane Guides">
-      <figcaption>Oceane Deza Laguette</figcaption>
-    </figure>
-    <div class="founder-text">
-      <p id="founderBio">Je suis Oceane Deza Laguette, créatrice digitale, autrice et fondatrice de la maison d'édition indépendante Oceane Guides. <strong>Passionnée par la transmission du savoir, l'entrepreneuriat numérique et la créativité sous toutes ses formes</strong>, j'ai imaginé Oceane Guides avec une conviction simple : <strong>le savoir et l'inspiration doivent être accessibles, lumineux et utiles à toute la famille</strong>, des plus petits aux plus grands. À travers cette plateforme internationale, je conçois des guides pratiques, des contes illustrés, des carnets de recettes et des ressources digitales pensées pour <strong>accompagner les enfants dans leur éveil</strong> et aider les adultes à développer leurs projets, leur cuisine et leur quotidien. J'offre également aux <strong>auteurs indépendants du monde entier</strong> un espace d'édition libre, équitable et sécurisé.</p>
       <div class="founder-contacts">
-        <a href="https://instagram.com/oceane_apps" target="_blank" rel="noopener">📸 @oceane_apps</a>
+        <a href="https://instagram.com/oceane_apps" target="_blank" rel="noopener">📷 @oceane_apps</a>
         <a href="mailto:Oceaneguides@gmail.com">✉️ Oceaneguides@gmail.com</a>
         <a href="mailto:dezalaguette@gmail.com">✉️ dezalaguette@gmail.com</a>
       </div>
     </div>
+    <div class="founder-text card-luxe">
+      <h2 class="page-title" data-i18n-en="The Founder">La Fondatrice</h2>
+      <p id="founderBio">Je suis Oceane Deza Laguette, <strong>créatrice digitale, autrice et fondatrice de la maison d'édition indépendante Oceane Guides</strong>. Passionnée par la transmission du savoir, l'entrepreneuriat numérique et la créativité sous toutes ses formes, j'ai imaginé Oceane Guides avec une conviction simple : <strong>le savoir et l'inspiration doivent être accessibles, lumineux et utiles à toute la famille, des plus petits aux plus grands</strong>. À travers cette plateforme internationale, je conçois des guides pratiques, des contes illustrés, des carnets de recettes et des ressources digitales pensées pour accompagner les enfants dans leur éveil et aider les adultes à développer leurs projets, leur cuisine et leur quotidien. J'offre également aux auteurs indépendants du monde entier <strong>un espace d'édition libre, équitable et sécurisé</strong>.</p>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════ COMMUNAUTÉ ═══════════════ -->
-<section id="communaute" class="section" aria-labelledby="comTitle">
-  <div class="section-head">
-    <h2 id="comTitle" data-i18n="com_title">Communauté, Quiz &amp; Grand Défi</h2>
-    <p class="section-sub" data-i18n="com_sub">Anonymat total : prénoms et avatars uniquement. Zéro numéro, zéro email visible.</p>
-  </div>
-  <div class="community-grid">
-    <article class="com-card">
-      <h3>📖 <span data-i18n="club_t">Le Club des Lecteurs</span></h3>
+<!-- ============ COMMUNAUTÉ ============ -->
+<section id="page-community" class="page">
+  <h2 class="page-title" data-i18n-en="🤝 Community, Quizzes &amp; The Grand Monthly Challenge">🤝 Communauté, Quiz &amp; Grand Défi Mensuel</h2>
+  <div class="commu-grid">
+    <div class="card-luxe">
+      <h3 data-i18n-en="📖 The Readers' Club (100% anonymized)">📖 Le Club des Lecteurs (100% Anonymisé)</h3>
+      <p class="tiny" data-i18n-en="First name + avatar only — zero phone / name / email visible.">Prénom + avatar uniquement — zéro numéro / nom / email visible.</p>
       <div id="clubWall" class="club-wall"></div>
-      <div class="wish-box">
-        <input id="wishInput" type="text" maxlength="80" data-i18n-ph="wish_ph" placeholder="Votre souhait de lecture…">
-        <button id="btnAddWish" class="btn-coral small" data-i18n="wish_btn">Proposer</button>
-        <div id="wishList" class="wish-list"></div>
-      </div>
-    </article>
-    <article class="com-card">
-      <h3>🕯️ <span data-i18n="mec_t">Mécénat — Livre Suspendu</span></h3>
-      <p data-i18n="mec_d">Offrez un livre à un enfant qui n'oserait pas le demander. Chaque livre suspendu est attribué aux associations partenaires.</p>
-      <button id="btnSuspended" class="btn-gold small" data-i18n="mec_btn">🎁 Suspendre un livre (à partir de 1 000 FCFA)</button>
-      <p class="susp-count"><span id="suspCount">37</span> <span data-i18n="mec_count">livres suspendus ce mois</span></p>
-    </article>
-    <article class="com-card">
-      <h3>✒️ <span data-i18n="circle_t">Le Cercle Privé des Auteurs</span></h3>
-      <p data-i18n="circle_d">Salon réservé aux auteurs inscrits et à la Fondatrice : retours éditoriaux, stratégie de lancement, entraide.</p>
-      <button class="btn-outline small" onclick="document.getElementById('espace-auteurs').scrollIntoView({behavior:'smooth'})" data-i18n="circle_btn">Rejoindre via l'Espace Auteurs</button>
-    </article>
-    <article class="com-card challenge-card">
-      <h3>🏆 <span data-i18n="challenge_t">Le Grand Défi Mensuel</span></h3>
-      <p data-i18n="challenge_d">Quiz de la Semaine + Mini-Quiz de fin de livre : les 2 meilleurs scores remportent automatiquement <strong>5 € (3 300 FCFA / 5,50 $)</strong> en bon d'achat dans leur portefeuille lecteur.</p>
-      <div class="honor-board" id="honorBoard">
-        <div class="honor-title">🥇 <span data-i18n="honor_t">Tableau d'Honneur Doré</span></div>
-      </div>
-    </article>
+      <h4 data-i18n-en="💌 Wish Box &amp; Votes">💌 Boîte à Souhaits &amp; Votes</h4>
+      <div class="row"><input id="wishInput" class="input" placeholder="Je rêve d'un livre sur…" data-i18n-en-ph="I dream of a book about…"><button id="wishAdd" class="btn-coral">💌</button></div>
+      <div id="wishList"></div>
+      <h4 data-i18n-en="🎁 Patronage — &quot;Suspended Book&quot;">🎁 Mécénat — « Livre suspendu »</h4>
+      <div class="row"><button id="giftBook" class="btn-gold" data-i18n-en="Offer a book to a child in need">Offrir un livre à un enfant</button><span id="giftCount" class="pill">0</span></div>
+    </div>
+    <div class="card-luxe">
+      <h3 data-i18n-en="🖋️ Private Circle of Authors">🖋️ Le Cercle Privé des Auteurs</h3>
+      <p class="tiny" data-i18n-en="Reserved for registered authors and the founder.">Salon réservé aux auteurs inscrits et à la fondatrice.</p>
+      <div id="authorCircleMsgs" class="club-wall"></div>
+      <div class="row"><input id="circleInput" class="input" placeholder="Message au cercle…"><button id="circleSend" class="btn-coral">➤</button></div>
+      <h3 data-i18n-en="❓ Weekly Quiz">❓ Quiz de la Semaine</h3>
+      <p id="wqQ"></p>
+      <div id="wqAnswers" class="quiz-answers"></div>
+      <p id="wqResult" hidden class="quiz-result"></p>
+    </div>
+    <div class="card-luxe challenge-card">
+      <h3 data-i18n-en="🏆 The Grand Monthly Challenge">🏆 Le Grand Défi Mensuel</h3>
+      <p data-i18n-en="2 winners × 5 € (3 300 FCFA / 5,50 $) in vouchers, credited automatically to the reader wallet.">2 gagnants × 5 € (3 300 FCFA / 5,50 $) en bons d'achat, crédités automatiquement dans le portefeuille lecteur.</p>
+      <div class="row"><input id="challengeName" class="input" placeholder="Votre prénom" data-i18n-en-ph="Your first name"><button id="challengeJoin" class="btn-gold" data-i18n-en="Join the challenge">Participer</button></div>
+      <h4 data-i18n-en="🥇 Golden Honor Board">🥇 Tableau d'Honneur Doré</h4>
+      <div id="honorBoard" class="honor-board"></div>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════ ESPACE CLIENT ═══════════════ -->
-<section id="espace-client" class="section section-alt" aria-labelledby="cliTitle">
-  <div class="section-head">
-    <h2 id="cliTitle" data-i18n="cli_title">Espace Client</h2>
-    <p class="section-sub" data-i18n="cli_sub">Six rubriques pour votre confort de lecture.</p>
-  </div>
-  <div id="clientGate" class="client-gate">
-    <button id="btnClientLogin" class="btn-gold" data-i18n="cli_login">🔑 Connexion / Créer mon compte</button>
+<!-- ============ ESPACE CLIENT ============ -->
+<section id="page-client" class="page">
+  <div id="clientGate" class="card-luxe gate">
+    <h2 data-i18n-en="🔐 Client Space — Sign in">🔐 Espace Client — Connexion</h2>
+    <input id="loginName" class="input" placeholder="Prénom" data-i18n-en-ph="First name">
+    <select id="loginProfile" class="input"></select>
+    <button id="loginBtn" class="btn-gold" data-i18n-en="Enter my space">Entrer dans mon espace</button>
+    <p class="tiny" data-i18n-en="4 family profiles available with Royale Pass.">4 profils famille disponibles avec le Pass Royale.</p>
   </div>
   <div id="clientDash" hidden>
-    <div class="client-tabs" role="tablist">
-      <button class="ctab active" data-tab="lib" role="tab">📚 <span data-i18n="ct1">Ma Bibliothèque &amp; Liseuse</span></button>
-      <button class="ctab" data-tab="defi" role="tab">🎯 <span data-i18n="ct2">Défi 30 Jours &amp; Coffre-Fort</span></button>
-      <button class="ctab" data-tab="abo" role="tab">💳 <span data-i18n="ct3">Mon Abonnement</span></button>
-      <button class="ctab" data-tab="marque" role="tab">🔖 <span data-i18n="ct4">Marque-Pages &amp; Citations</span></button>
-      <button class="ctab" data-tab="fidel" role="tab">👑 <span data-i18n="ct5">Cercle Fidélité &amp; Ambassadeur</span></button>
-      <button class="ctab" data-tab="profils" role="tab">👨‍👩‍👧 <span data-i18n="ct6">Profils Famille</span></button>
+    <div class="client-head card-luxe">
+      <h2 id="clientHello"></h2>
+      <div class="wallet-pill" id="walletPill">💰 0,00 €</div>
+      <button id="logoutBtn" class="btn-ghost" data-i18n-en="Log out">Se déconnecter</button>
     </div>
-    <div class="client-panels">
-      <div class="cpanel active" id="panel-lib">
-        <div id="myBooks" class="my-books"></div>
-        <p class="reader-note" data-i18n="reader_note">Liseuse protégée : zéro téléchargement PDF externe, copie &amp; clic droit bloqués, numéro de série collector #OG-2026-XXXX, thèmes Papier Crème / Sépia / Nuit, Livre Audio Doux (voix féminine ou masculine), Rituel du Soir &amp; Veilleuse Ciel Étoilé, Lecture Synchronisée à Deux.</p>
-      </div>
-      <div class="cpanel" id="panel-defi">
-        <h3 data-i18n="d30_t">Défi 30 Jours de Lecture</h3>
-        <div class="day-grid" id="dayGrid"></div>
-        <h3 data-i18n="safe_t">🗝️ Coffre-Fort Surprise</h3>
-        <p data-i18n="safe_d">Un nouveau cadeau mystère chaque semaine dans votre coffre.</p>
-        <button class="btn-gold small" id="btnOpenSafe" data-i18n="safe_btn">Ouvrir le coffre</button>
-        <div id="safeResult" class="safe-result"></div>
-      </div>
-      <div class="cpanel" id="panel-abo">
-        <div id="subStatus" class="sub-status"></div>
-      </div>
-      <div class="cpanel" id="panel-marque">
-        <h3 data-i18n="mk_t">🔖 Mes Marque-Pages</h3>
-        <ul id="bookmarkList" class="simple-list"></ul>
-        <h3 data-i18n="cc_t">🃏 Cartes Citations &amp; Surligneur Magique</h3>
-        <p data-i18n="cc_d">Surlignez une phrase dans la liseuse → elle devient une carte dorée partageable.</p>
-        <div id="citationCards" class="citation-cards"></div>
-        <h3 data-i18n="tc_t">⏳ Capsule Temporelle</h3>
-        <p data-i18n="tc_d">Écrivez à votre Moi du Futur ; la lettre se révèle à la date choisie.</p>
-        <button class="btn-coral small" id="btnCapsule" data-i18n="tc_btn">Rédiger ma lettre</button>
-      </div>
-      <div class="cpanel" id="panel-fidel">
-        <div class="fidel-grid">
-          <div class="fidel-card"><h4 data-i18n="fid1_t">🥈 Cercle Argent</h4><p>−10 %</p></div>
-          <div class="fidel-card gold"><h4 data-i18n="fid2_t">🥇 Cercle Or</h4><p>−15 %</p></div>
-          <div class="fidel-card"><h4 data-i18n="fid3_t">🤝 Ambassadeur</h4><p>10 % <span data-i18n="fid3_d">par filleul</span></p></div>
-        </div>
-        <input id="ambCode" class="text-input" data-i18n-ph="fid_code_ph" placeholder="Votre code ambassadeur" readonly>
-        <button class="btn-outline small" id="btnCopyCode" data-i18n="fid_copy">Copier mon code</button>
-        <h3 data-i18n="cert_t">📜 Mes Certificats</h3>
-        <ul id="certList" class="simple-list"><li>Certificat « Première Étoile » — Le Royaume des Étoiles</li></ul>
-      </div>
-      <div class="cpanel" id="panel-profils">
-        <div id="familyProfiles" class="profile-grid"></div>
-        <button class="btn-outline small" id="btnAddProfile" data-i18n="prof_add">+ Ajouter un profil</button>
-        <button class="btn-coral small" id="btnClientLogout" data-i18n="prof_out">Se déconnecter</button>
-      </div>
+    <div class="tabs" id="clientTabs">
+      <button class="tab active" data-t="lib" data-i18n-en="My Library &amp; Reader">Ma Bibliothèque &amp; Liseuse</button>
+      <button class="tab" data-t="defi" data-i18n-en="30-Day Challenge &amp; Surprise Vault">Défi 30 Jours &amp; Coffre-Fort</button>
+      <button class="tab" data-t="abn" data-i18n-en="My Subscription &amp; Due Dates">Mon Abonnement &amp; Échéances</button>
+      <button class="tab" data-t="marks" data-i18n-en="Bookmarks &amp; Quote Cards">Marque-Pages &amp; Cartes</button>
+      <button class="tab" data-t="fid" data-i18n-en="Loyalty Circle &amp; Ambassador">Cercle Fidélité &amp; Ambassadeur</button>
+      <button class="tab" data-t="caps" data-i18n-en="Time Capsule">Capsule Temporelle</button>
+    </div>
+    <div id="clientPanel" class="card-luxe"></div>
+  </div>
+</section>
+
+<!-- ============ ESPACE AUTEURS ============ -->
+<section id="page-authors" class="page">
+  <h2 class="page-title" data-i18n-en="🖋️ Authors Space — 20% / 80%">🖋️ Espace Auteurs — 20% / 80%</h2>
+  <p class="page-sub" data-i18n-en="Immediate &amp; unlimited publishing · public biography page · income visibility toggle · Author Wallet · Voice Capsules · Social Media Promo Kit · automated transfer day (80% net after 20% commission).">Publication immédiate et illimitée · page biographie publique · choix d'afficher ou masquer ses revenus · Portefeuille Auteur · Capsules vocales · Kit Promo Réseaux Sociaux · jour de virement automatisé (80% nets après 20% de commission).</p>
+  <div class="authors-grid">
+    <div class="card-luxe">
+      <h3 data-i18n-en="📤 Publish a work">📤 Publier un ouvrage</h3>
+      <input id="pubTitle" class="input" placeholder="Titre" data-i18n-en-ph="Title">
+      <select id="pubCat" class="input">
+        <option value="jeunesse">Enfants &amp; Jeunesse</option>
+        <option value="adulte">Adultes &amp; Business</option>
+        <option value="cuisine">Recettes</option>
+        <option value="animaux">Animaux &amp; Art de Vivre</option>
+        <option value="coloriage">Coloriage Magique</option>
+      </select>
+      <textarea id="pubDesc" class="input" placeholder="Description…" rows="3"></textarea>
+      <input id="pubPrice" class="input" type="number" min="0" placeholder="Prix €" data-i18n-en-ph="Price €">
+      <button id="pubGo" class="btn-gold" data-i18n-en="Publish immediately">Publier immédiatement</button>
+    </div>
+    <div class="card-luxe">
+      <h3 data-i18n-en="👛 Author Wallet">👛 Portefeuille Auteur</h3>
+      <p id="authorEarnings" class="big-num">0,00 €</p>
+      <label class="switch-line"><input type="checkbox" id="incomeToggle" checked> <span data-i18n-en="Show my income on my public page">Afficher mes revenus sur ma page publique</span></label>
+      <p class="tiny" data-i18n-en="💸 Transfer day: the 5th of every month, automatically.">💸 Jour de virement : le 5 de chaque mois, automatiquement.</p>
+      <button id="promoKit" class="btn-coral" data-i18n-en="📣 Generate my Social Media Promo Kit">📣 Générer mon Kit Promo Réseaux Sociaux</button>
+      <pre id="promoOut" class="promo-out" hidden></pre>
+      <h3 data-i18n-en="🎙️ Voice Capsules">🎙️ Capsules vocales</h3>
+      <button id="recapBtn" class="btn-ghost" data-i18n-en="🔊 Play my author greeting">🔊 Lire ma salutation d'auteur</button>
+    </div>
+    <div class="card-luxe">
+      <h3 data-i18n-en="📚 My published works">📚 Mes ouvrages publiés</h3>
+      <div id="authorWorks" class="author-works"></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════ ESPACE AUTEURS ═══════════════ -->
-<section id="espace-auteurs" class="section" aria-labelledby="autTitle">
-  <div class="section-head">
-    <h2 id="autTitle" data-i18n="aut_title">Espace Auteurs — 80 % pour vous</h2>
-    <p class="section-sub" data-i18n="aut_sub">Publication immédiate et illimitée. Virement automatisé à J+30 : 80 % nets après 20 % de commission.</p>
+<!-- ============ LISreuse ============ -->
+<section id="page-reader" class="page">
+  <div class="reader-bar card-luxe">
+    <button id="readerBack" class="btn-ghost" data-i18n-en="← Back">← Retour</button>
+    <span id="readerTitle" class="reader-title"></span>
+    <div class="reader-tools">
+      <button class="theme-btn" data-theme="creme" title="Papier Crème">📄</button>
+      <button class="theme-btn" data-theme="sepia" title="Sépia">🟫</button>
+      <button class="theme-btn" data-theme="nuit" title="Nuit">🌙</button>
+      <select id="ttsVoice" class="mini-select" aria-label="Voix audio"></select>
+      <button id="ttsPlay" class="btn-coral" data-i18n-en="🔊 Audiobook">🔊 Audio</button>
+      <button id="ttsStop" class="btn-ghost">⏹</button>
+      <button id="syncRead" class="btn-ghost" data-i18n-en="👥 Two-Person Sync">👥 Synchronisé</button>
+      <button id="offlineBtn" class="btn-ghost" data-i18n-en="📥 Offline">📥 Hors-Ligne</button>
+      <button id="nightRitual" class="btn-gold" data-i18n-en="🌙 Night Ritual &amp; Starry Night-Light">🌙 Rituel du Soir</button>
+    </div>
   </div>
-  <div class="author-grid">
-    <article class="author-card"><h3>🚀 <span data-i18n="au1_t">Publication illimitée</span></h3><p data-i18n="au1_d">Mise en ligne immédiate, sans validation préalable, tous formats.</p></article>
-    <article class="author-card"><h3>🪪 <span data-i18n="au2_t">Page biographie publique</span></h3><p data-i18n="au2_d">Votre portrait, vos mots, votre univers — sur votre propre vitrine.</p></article>
-    <article class="author-card"><h3>👛 <span data-i18n="au3_t">Portefeuille Auteur</span></h3><p data-i18n="au3_d">Choisissez d'afficher ou masquer vos revenus. Virement automatisé le jour fixé.</p></article>
-    <article class="author-card"><h3>🎙️ <span data-i18n="au4_t">Capsules vocales</span></h3><p data-i18n="au4_d">Enregistrez une dédicace audio pour vos lecteurs.</p></article>
-    <article class="author-card"><h3>📣 <span data-i18n="au5_t">Kit Promo Réseaux Sociaux</span></h3><p data-i18n="au5_d">Visuels dorés générés automatiquement pour Instagram &amp; TikTok.</p></article>
-    <article class="author-card"><h3>⚖️ <span data-i18n="au6_t">Équité contractuelle</span></h3><p data-i18n="au6_d">Vous gardez 100 % de vos droits. 20 % de commission, 80 % pour vous, point.</p></article>
+  <div id="readerMeta" class="reader-meta"></div>
+  <article id="readerContent" class="reader-content theme-creme" oncontextmenu="return false" oncopy="return false" onselectstart="return false"></article>
+  <div class="reader-nav">
+    <button id="chapPrev" class="btn-ghost">←</button>
+    <span id="chapLabel"></span>
+    <button id="chapNext" class="btn-gold">→</button>
   </div>
-  <div class="author-cta">
-    <button id="btnAuthorJoin" class="btn-gold" data-i18n="aut_btn">Devenir Auteur Oceane Guides</button>
+  <div class="dedicate card-luxe">
+    <label data-i18n-en="✍️ Personalized dedication:">✍️ Dédicace personnalisée :</label>
+    <input id="dedicateInput" class="input" placeholder="Pour…" data-i18n-en-ph="To…">
+    <button id="dedicateSave" class="btn-coral" data-i18n-en="Save">Enregistrer</button>
   </div>
 </section>
+
+<!-- ============ PANIER / CHECKOUT ============ -->
+<section id="page-checkout" class="page">
+  <h2 class="page-title" data-i18n-en="🛒 My Cart">🛒 Mon Panier</h2>
+  <div id="cartItems" class="card-luxe"></div>
+  <div class="card-luxe checkout-form">
+    <h3 data-i18n-en="💳 Secure Payment">💳 Paiement Sécurisé</h3>
+    <div class="pay-methods" id="payMethods">
+      <label><input type="radio" name="pm" value="wave" checked> 🌊 Wave</label>
+      <label><input type="radio" name="pm" value="orange"> 🟠 Orange Money</label>
+      <label><input type="radio" name="pm" value="card"> 💳 Visa / Mastercard (PayTech)</label>
+      <label><input type="radio" name="pm" value="xoom"> ⚡ Xoom / TapTap Send</label>
+    </div>
+    <p class="tiny" data-i18n-en="No phone number is ever displayed publicly.">Aucun numéro n'est affiché publiquement.</p>
+    <button id="payGo" class="btn-gold" data-i18n-en="Pay now">Payer maintenant</button>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section id="page-admin" class="page">
+  <div id="adminGate" class="card-luxe gate">
+    <h2>🔐 Tableau de Bord Propriétaire</h2>
+    <input id="pinInput" class="input" type="password" inputmode="numeric" maxlength="4" placeholder="Code PIN">
+    <button id="pinGo" class="btn-gold" data-i18n-en="Unlock">Déverrouiller</button>
+  </div>
+  <div id="adminShell" class="admin-shell" hidden>
+    <aside class="admin-side">
+      <h3>OCEANE <span>ADMIN</span></h3>
+      <button data-sec="dash" class="a-tab active" data-i18n-en="Dashboard">📊 Tableau de bord</button>
+      <button data-sec="subs" class="a-tab" data-i18n-en="Subscribers">👥 Abonnés</button>
+      <button data-sec="studio" class="a-tab" data-i18n-en="Quick Publishing Studio">🚀 Studio de Publication</button>
+      <button data-sec="ai" class="a-tab" data-i18n-en="AI Editorial Agent &amp; Autopilot">🤖 Agent IA &amp; Autopilot</button>
+      <button data-sec="challenge" class="a-tab" data-i18n-en="Challenge Winners">🏆 Gagnants du Défi</button>
+      <button data-sec="settings" class="a-tab" data-i18n-en="Settings &amp; Data">⚙️ Réglages &amp; Données</button>
+      <div class="admin-actions">
+        <button id="adminViewShop" class="btn-coral" data-i18n-en="🛍️ View the shop (stay logged in)">🛍️ Voir la boutique</button>
+        <button id="adminLogout" class="btn-ghost" data-i18n-en="🚪 Admin Log out">🚪 Déconnexion Admin</button>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <section id="admin-dash" class="a-sec">
+        <div class="stat-grid">
+          <div class="stat"><span id="stVisits">0</span><p data-i18n-en="Total visits">Visites totales</p></div>
+          <div class="stat"><span id="stConv">0%</span><p data-i18n-en="Conversion rate">Taux de conversion</p></div>
+          <div class="stat"><span id="stWallet">0,00 €</span><p data-i18n-en="Owner wallet">Portefeuille Propriétaire</p></div>
+          <div class="stat"><span id="stVip">0</span><p data-i18n-en="Detected VIP clients">Clients VIP détectés</p></div>
+        </div>
+        <div class="card-luxe"><h3 data-i18n-en="🌍 Visitors by country">🌍 Pays d'origine des visiteurs</h3><div id="stCountries" class="country-list"></div></div>
+        <div class="card-luxe"><h3 data-i18n-en="🧠 AI review analysis">🧠 Analyse IA des avis</h3><div id="stReviews"></div></div>
+      </section>
+      <section id="admin-subs" class="a-sec" hidden>
+        <h3 data-i18n-en="Subscriber tracking (Active / 3-day Grace / Suspended)">Suivi Abonnés (Actifs / Grâce 3j / Suspendus)</h3>
+        <div id="subTable" class="table-wrap"></div>
+      </section>
+      <section id="admin-studio" class="a-sec" hidden>
+        <h3 data-i18n-en="🚀 Quick Publishing Studio">🚀 Studio de Publication Rapide</h3>
+        <div class="studio-grid">
+          <label class="drop" data-i18n-en="🖼️ Import cover">🖼️ Import couverture<input type="file" id="inCover" accept="image/*" hidden></label>
+          <label class="drop" data-i18n-en="📄 Import protected PDF (anti-download)">📄 Import PDF protégé (anti-téléchargement)<input type="file" id="inPdf" accept="application/pdf" hidden></label>
+          <label class="drop" data-i18n-en="🖍️ Magic coloring book">🖍️ Cahier de coloriage<input type="file" id="inColor" accept="image/*,application/pdf" hidden></label>
+        </div>
+        <div class="promo-line">
+          <input id="promoTitle" class="input" placeholder="Titre de l'ouvrage en promo" data-i18n-en-ph="Book on promo">
+          <input id="promoPct" class="input" type="number" value="30" min="1" max="90">%
+          <input id="promoHours" class="input" type="number" value="48" min="1" data-i18n-en-ph="hours">
+          <button id="promoGo" class="btn-gold" data-i18n-en="Launch countdown">Lancer le compte à rebours</button>
+          <span id="promoClock" class="pill"></span>
+        </div>
+      </section>
+      <section id="admin-ai" class="a-sec" hidden>
+        <h3 data-i18n-en="🤖 AI Editorial Agent &amp; Autopilot">🤖 Agent IA Éditorial &amp; Autopilot</h3>
+        <button id="genBook" class="btn-gold" data-i18n-en="✨ Generate a book in 1 click">✨ Générer un livre en 1 clic</button>
+        <button id="aiKit" class="btn-coral" data-i18n-en="📣 Social media kit">📣 Kit Réseaux Sociaux</button>
+        <pre id="aiOut" class="promo-out"></pre>
+        <h4 data-i18n-en="Webhook / External API">Webhook / API externe</h4>
+        <input id="webhookUrl" class="input" placeholder="https://api.exemple.com/webhook">
+        <button id="webhookTest" class="btn-ghost" data-i18n-en="Test webhook">Tester le webhook</button>
+      </section>
+      <section id="admin-challenge" class="a-sec" hidden>
+        <h3 data-i18n-en="🏆 Validate the 2 winners of the monthly challenge (5 €)">🏆 Validation des 2 Gagnants du Défi Mensuel (5 €)</h3>
+        <div id="challengePool"></div>
+        <button id="drawWinners" class="btn-gold" data-i18n-en="🎲 Draw the 2 winners automatically">🎲 Tirer les 2 gagnants automatiquement</button>
+      </section>
+      <section id="admin-settings" class="a-sec" hidden>
+        <h3 data-i18n-en="⚙️ Settings &amp; Data">⚙️ Réglages &amp; Données</h3>
+        <label class="switch-line"><input type="checkbox" id="swPreview"> <span data-i18n-en="Preview / Maintenance mode">Interrupteur Mode Avant-Première / Maintenance</span></label>
+        <h4 data-i18n-en="Payment configuration">Configuration Paiements</h4>
+        <input id="cfgPaytech" class="input" placeholder="PayTech Business — clé API">
+        <input id="cfgWave" class="input" placeholder="Wave Business — identifiant marchand">
+        <input id="cfgXoom" class="input" placeholder="Xoom / TapTap Send — compte">
+        <button id="cfgSave" class="btn-gold" data-i18n-en="Save configuration">Enregistrer la configuration</button>
+        <h4 data-i18n-en="Backup / Restore / Export">Sauvegarde / Restauration / Export</h4>
+        <div class="row">
+          <button id="bkpJson" class="btn-ghost" data-i18n-en="💾 Backup JSON">💾 Sauvegarde JSON</button>
+          <button id="rstJson" class="btn-ghost" data-i18n-en="📂 Restore JSON">📂 Restauration JSON</button>
+          <input type="file" id="rstFile" accept="application/json" hidden>
+          <button id="expCsv" class="btn-ghost" data-i18n-en="🧾 Export CSV">🧾 Export CSV</button>
+        </div>
+        <p class="tiny" data-i18n-en="Default PIN: 2026">Code PIN par défaut : 2026</p>
+      </section>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
-<footer role="contentinfo">
-  <div class="footer-inner">
-    <img src="logo-oceane-guides.png" alt="" class="footer-logo">
-    <p class="footer-brand">OCEANE GUIDES</p>
-    <p class="footer-tag" data-i18n="foot_tag">Maison d'Édition Digitale · Atelier Créatif · Marketplace Internationale Inclusive</p>
-    <nav class="footer-links">
-      <a href="#bibliotheque" data-i18n="nav_library">Bibliothèque</a>
-      <a href="#tarifs" data-i18n="nav_pricing">Tarifs</a>
-      <a href="#fondatrice" data-i18n="nav_founder">La Fondatrice</a>
-      <a href="#communaute" data-i18n="nav_community">Communauté</a>
-      <a href="#accessibilite" data-i18n="a11y_title">Accessibilité</a>
-    </nav>
-    <p class="footer-contacts">📸 @oceane_apps · ✉️ Oceaneguides@gmail.com · dezalaguette@gmail.com</p>
-    <p class="footer-legal">© 2026 Oceane Guides — Tous droits réservés. <span data-i18n="foot_legal">Plateforme 100 % propriétaire. Aucun numéro de téléphone n'est affiché volontairement : nos conseillers vous répondent par messagerie privée.</span></p>
+<!-- ============ MODULE FLOTTANT PASSEPORT ============ -->
+<div id="passport" class="passport card-luxe">
+  <button id="passportClose" aria-label="Fermer">✕</button>
+  <h3 data-i18n-en="🌍 Where are you from?">🌍 D'où venez-vous ?</h3>
+  <p class="tiny" data-i18n-en="Your Traveler Passport adapts currencies &amp; greetings.">Votre Passeport Voyageur adapte devises &amp; salutations.</p>
+  <div class="region-bubbles">
+    <button class="bubble" data-region="afrique" data-cur="XOF">🌍 Afrique</button>
+    <button class="bubble" data-region="europe" data-cur="EUR">🏰 Europe</button>
+    <button class="bubble" data-region="ameriques" data-cur="USD">🗽 USA &amp; Amériques</button>
+    <button class="bubble" data-region="emirats" data-cur="USD">🕌 Émirats &amp; Moyen-Orient</button>
+    <button class="bubble" data-region="asie" data-cur="USD">🏯 Asie</button>
   </div>
-</footer>
-
-<!-- ═══════════════ DRAWER PANIER ═══════════════ -->
-<div id="cartOverlay" class="overlay" hidden></div>
-<aside id="cartDrawer" class="cart-drawer" aria-label="Panier" aria-hidden="true">
-  <div class="cart-head"><h3>🛒 <span data-i18n="cart_title">Mon Panier</span></h3><button id="btnCloseCart" class="icon-btn">✕</button></div>
-  <div id="cartItems" class="cart-items"></div>
-  <div class="cart-foot">
-    <p class="cart-total"><span data-i18n="cart_total">Total</span> : <strong id="cartTotal">0 FCFA</strong></p>
-    <button id="btnCheckout" class="btn-gold full" data-i18n="cart_go">Passer au paiement sécurisé</button>
-  </div>
-</aside>
-
-<!-- ═══════════════ MODALES ═══════════════ -->
-<div id="modalRoot" class="modal-root" hidden>
-  <div class="modal-backdrop" id="modalBackdrop"></div>
-  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div>
 </div>
 
-<!-- ═══════════════ ADMIN PLEIN ÉCRAN ═══════════════ -->
-<div id="adminApp" class="admin-app" hidden>
-  <aside class="admin-side">
-    <div class="admin-brand"><img src="logo-oceane-guides.png" alt=""><span>OCEANE <b>ADMIN</b></span></div>
-    <nav class="admin-nav">
-      <button class="anav active" data-view="dash">📊 <span data-i18n="ad_dash">Tableau de bord</span></button>
-      <button class="anav" data-view="subs">🔁 <span data-i18n="ad_subs">Suivi Abonnés</span></button>
-      <button class="anav" data-view="winners">🏆 <span data-i18n="ad_win">Gagnants du Défi</span></button>
-      <button class="anav" data-view="ai">🤖 <span data-i18n="ad_ai">IA Éditorial &amp; Autopilot</span></button>
-      <button class="anav" data-view="studio">📕 <span data-i18n="ad_studio">Studio de Publication</span></button>
-      <button class="anav" data-view="data">💾 <span data-i18n="ad_data">Sauvegarde &amp; Export</span></button>
-      <button class="anav" data-view="pay">⚙️ <span data-i18n="ad_pay">Configuration Paiements</span></button>
+<!-- ============ MODALES ============ -->
+<div id="modalQuick" class="modal" hidden><div class="modal-box card-luxe">
+  <button class="modal-x" data-close>✕</button>
+  <h3 id="mqTitle"></h3>
+  <p id="mqCount" class="pill">⏳ 15s</p>
+  <p id="mqText"></p>
+  <button id="mqAudio" class="btn-coral" data-i18n-en="🔊 Listen">🔊 Écouter</button>
+</div></div>
+<div id="modalOracle" class="modal" hidden><div class="modal-box oracle-box card-luxe">
+  <button class="modal-x" data-close>✕</button>
+  <h3 data-i18n-en="✨ Oracle Littéraire">✨ Oracle Littéraire</h3>
+  <p id="oracleText"></p>
+  <button id="oracleAgain" class="btn-gold" data-i18n-en="Draw another">Tirer une autre pensée</button>
+</div></div>
+<div id="modalNight" class="modal" hidden><div class="modal-box night-box card-luxe">
+  <button class="modal-x" data-close>✕</button>
+  <canvas id="starCanvas" width="480" height="300"></canvas>
+  <p id="nightText" class="night-text"></p>
+  <button id="nightRead" class="btn-gold" data-i18n-en="🔊 Read me the story">🔊 Lis-moi l'histoire</button>
+</div></div>
+<div id="modalA11y" class="modal" hidden><div class="modal-box card-luxe">
+  <button class="modal-x" data-close>✕</button>
+  <h3 data-i18n-en="♿ Universal Accessibility Mode">♿ Accessibilité Universelle</h3>
+  <label class="switch-line"><input type="checkbox" id="a11yBig"> <span data-i18n-en="Low-vision mode (125% / 140% fonts)">Mode Malvoyants (police 125% / 140%)</span></label>
+  <label class="switch-line"><input type="checkbox" id="a11yContrast"> <span data-i18n-en="High contrast Black &amp; Gold">Contraste Élevé Noir &amp; Or</span></label>
+  <label class="switch-line"><input type="checkbox" id="a11yVoice"> <span data-i18n-en="Voice reading of menus &amp; cards">Lecture Vocale des Menus &amp; Cartes</span></label>
+  <label class="switch-line"><input type="checkbox" id="a11ySubs"> <span data-i18n-en="Hard-of-hearing mode (large subtitles, visual notifications, full transcript)">Mode Malentendants (sous-titres grand format, notifications visuelles, transcription)</span></label>
+  <div id="videoTranscript" hidden class="promo-out"></div>
+</div></div>
+<div id="modalInstall" class="modal" hidden><div class="modal-box card-luxe">
+  <button class="modal-x" data-close>✕</button>
+  <h3 data-i18n-en="📲 Install the OCEANE GUIDES App">📲 Installer l'App OCEANE GUIDES</h3>
+  <div class="install-guide">
+    <p><strong>iPhone :</strong> <span data-i18n-en="Safari → Share → Add to Home Screen.">Safari → Partager → Sur l'écran d'accueil.</span></p>
+    <p><strong>Android :</strong> <span data-i18n-en="Chrome → ⋮ → Install the app.">Chrome → ⋮ → Installer l'application.</span></p>
+    <p><strong>PC :</strong> <span data-i18n-en="Edge/Chrome → ⊕ icon in the address bar.">Edge/Chrome → icône ⊕ dans la barre d'adresse.</span></p>
+  </div>
+  <button id="installGo" class="btn-gold" data-i18n-en="📲 Install in 1 click">📲 Installer en 1 clic</button>
+</div></div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <img src="logo-oceane-guides.png" alt="Oceane Guides" class="foot-logo">
+    <p data-i18n-en="Ebooks for little ones &amp; grown-ups — a luxury digital publishing house, 100% inclusive.">Ebooks pour petits et grands — une maison d'édition digitale de luxe, 100% inclusive.</p>
+    <nav class="foot-nav">
+      <a href="#bibliotheque" data-page="page-library" data-i18n-en="Library">Bibliothèque</a>
+      <a href="#atelier" data-page="page-atelier" data-i18n-en="Coloring Workshop">Atelier Coloriage</a>
+      <a href="#tarifs" data-page="page-pricing" data-i18n-en="Pricing">Tarifs</a>
+      <a href="#fondatrice" data-page="page-founder" data-i18n-en="The Founder">La Fondatrice</a>
+      <a href="#communaute" data-page="page-community" data-i18n-en="Community">Communauté</a>
     </nav>
-    <div class="admin-actions">
-      <button id="btnAdminShop" class="btn-gold small">🛍️ <span data-i18n="ad_shop">Voir la boutique</span></button>
-      <button id="btnAdminLogout" class="btn-outline small">🚪 <span data-i18n="ad_logout">Déconnexion Admin</span></button>
+    <div class="foot-contact">
+      <a href="https://instagram.com/oceane_apps" target="_blank" rel="noopener">📷 @oceane_apps</a>
+      <a href="mailto:Oceaneguides@gmail.com">✉️ Oceaneguides@gmail.com</a>
     </div>
-  </aside>
-  <main class="admin-main" id="adminMain"></main>
-</div>
-
-<!-- Toasts & sous-titres -->
-<div id="toastZone" class="toast-zone" aria-live="assertive"></div>
-<div id="subtitleBar" class="subtitle-bar" hidden></div>
+  </div>
+  <p class="copyright">© 2026 OCEANE GUIDES — <span data-i18n-en="All rights reserved.">Tous droits réservés.</span></p>
+</footer>
 
 <script src="app.js"></script>
 </body>
