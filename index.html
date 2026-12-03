@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCEANE GUIDES — L'Excellence Éditoriale Digitale</title>
+<meta name="description" content="OCEANE GUIDES — Maison d'édition digitale internationale. E-books, berceuses, coloriage, coaching privé. Fondatrice : Oceane Deza Laguette.">
+<meta name="theme-color" content="#3B1820">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A227; --gold-light:#E8C96A; --gold-dark:#8B6F1A;
+  --bordeaux:#3B1820; --bordeaux-deep:#2A0F16;
+  --ivory:#FBF7EF; --ivory-soft:#F5EFE2;
+  --night:#0B132B; --velvet:#141E30; --amber:#1F1612;
+  --success:#2E7D5B; --danger:#B23A48;
+  --shadow-soft:0 8px 30px rgba(59,24,32,.10);
+  --shadow-gold:0 6px 24px rgba(201,162,39,.35);
+  --radius:18px;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--ivory);color:var(--bordeaux);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--font-serif);font-weight:700;color:var(--bordeaux-deep);letter-spacing:.2px;}
+a{color:var(--gold-dark);text-decoration:none;transition:color .2s;}
+a:hover{color:var(--gold);}
+button{font-family:var(--font-sans);cursor:pointer;border:none;background:none;font-size:1rem;color:inherit;}
+img{max-width:100%;display:block;}
+.hidden{display:none !important;}
+section[id]{scroll-margin-top:110px;}
+
+/* HEADER */
+header.royal{position:sticky;top:0;z-index:900;background:linear-gradient(180deg,#FFFDF8 0%,#FBF7EF 100%);border-bottom:2px solid var(--gold);box-shadow:var(--shadow-soft);}
+.header-inner{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;}
+.logo-wrap img{width:82px;height:auto;border-radius:12px;box-shadow:var(--shadow-gold);}
+.logo-medallion{width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--gold-light),var(--gold),var(--gold-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:2rem;font-weight:700;box-shadow:var(--shadow-gold);}
+.slogan{font-family:var(--font-serif);font-size:1.05rem;font-weight:600;color:var(--bordeaux);line-height:1.25;max-width:380px;}
+.slogan small{display:block;font-family:var(--font-sans);font-size:.72rem;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-dark);margin-top:2px;}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lang-btn,.cur-btn{padding:6px 12px;border-radius:20px;border:1.5px solid var(--gold);background:#fff;color:var(--bordeaux);font-size:.82rem;font-weight:600;transition:.2s;}
+.lang-btn.active,.cur-btn.active{background:var(--gold);color:var(--bordeaux-deep);}
+.lang-btn:hover,.cur-btn:hover{background:var(--gold-light);}
+.nav-toggle,.cart-btn{padding:10px 18px;border-radius:30px;background:var(--bordeaux);color:#fff;font-weight:600;letter-spacing:.4px;display:flex;align-items:center;gap:8px;}
+.cart-btn{background:#fff;color:var(--bordeaux);border:1.5px solid var(--gold);}
+.nav-toggle:hover{background:var(--bordeaux-deep);}
+
+/* DRAWER */
+.drawer{position:fixed;inset:0;z-index:1000;background:rgba(11,19,43,.55);opacity:0;pointer-events:none;transition:.3s;}
+.drawer.open{opacity:1;pointer-events:auto;}
+.drawer-panel{position:absolute;top:0;right:0;width:min(380px,90vw);height:100%;background:var(--ivory);box-shadow:-10px 0 40px rgba(0,0,0,.25);padding:26px;overflow-y:auto;transform:translateX(100%);transition:.35s;}
+.drawer.open .drawer-panel{transform:translateX(0);}
+.drawer-panel h3{font-size:1.5rem;margin-bottom:18px;color:var(--gold-dark);border-bottom:2px solid var(--gold);padding-bottom:8px;}
+.drawer-close{position:absolute;top:14px;right:14px;font-size:1.8rem;color:var(--bordeaux);}
+.drawer-links{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.drawer-links a{display:block;padding:11px 14px;border-radius:12px;color:var(--bordeaux);font-weight:500;border:1px solid transparent;transition:.2s;}
+.drawer-links a:hover{background:var(--gold-light);border-color:var(--gold);}
+
+/* PETALS */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+body.immersive #petals{display:none;}
+.petal{position:absolute;top:-24px;width:10px;height:14px;background:linear-gradient(135deg,var(--gold-light),var(--gold));border-radius:150% 0 150% 0;opacity:.55;animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(112vh) translateX(40px) rotate(420deg);opacity:0;}}
+
+/* BUBBLES & LAYOUT */
+.bubble{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-soft);padding:22px;border:1px solid rgba(201,162,39,.22);margin-bottom:20px;position:relative;z-index:2;}
+.bubble-gold{border:2px solid var(--gold);box-shadow:var(--shadow-gold);}
+.bubble h2{font-size:1.75rem;margin-bottom:12px;}
+.bubble h3{font-size:1.3rem;margin-bottom:8px;}
+.section{max-width:1280px;margin:0 auto;padding:44px 20px;position:relative;z-index:2;}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:8px;}
+.section-sub{text-align:center;color:var(--gold-dark);font-weight:500;margin-bottom:28px;letter-spacing:.3px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:30px;font-weight:600;font-size:.95rem;transition:.2s;text-align:center;border:2px solid transparent;}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--bordeaux);box-shadow:var(--shadow-gold);}
+.btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px);}
+.btn-outline{border-color:var(--gold);color:var(--bordeaux);background:#fff;}
+.btn-outline:hover{background:var(--gold-light);}
+.btn-bordeaux{background:var(--bordeaux);color:#fff;}
+.btn-bordeaux:hover{background:var(--bordeaux-deep);}
+.btn-sm{padding:8px 16px;font-size:.82rem;}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.center{text-align:center;}
+
+/* COUNTRY RIBBON */
+.country-ribbon{background:linear-gradient(90deg,var(--bordeaux),var(--bordeaux-deep));color:#fff;padding:14px 0;position:relative;z-index:2;overflow:hidden;}
+.country-ribbon h3{color:var(--gold-light);font-size:1.15rem;text-align:center;margin-bottom:10px;letter-spacing:1px;}
+.country-scroll{display:flex;gap:8px;overflow:hidden;white-space:nowrap;}
+.country-track{display:flex;gap:8px;flex:0 0 auto;animation:ribbon 420s linear infinite;}
+.country-scroll:hover .country-track{animation-play-state:paused;}
+@keyframes ribbon{to{transform:translateX(-100%);}}
+.country-pill{flex:0 0 auto;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-size:.82rem;white-space:nowrap;border:1px solid rgba(201,162,39,.4);display:flex;align-items:center;cursor:pointer;}
+.country-pill:hover,.country-pill.sel{background:var(--gold);color:var(--bordeaux);}
+
+/* FOUNDER */
+.founder-bubble{padding:40px 44px;overflow:hidden;}
+.founder-portrait{width:205px;height:235px;object-fit:cover;border-radius:18px;float:left;margin:0 22px 12px 0;box-shadow:var(--shadow-gold);border:3px solid var(--gold);}
+.founder-bubble p{margin-bottom:16px;font-size:1.02rem;line-height:1.75;text-align:justify;}
+.founder-bubble strong{color:var(--gold-dark);font-weight:700;}
+.founder-email{text-align:center;margin-top:22px;padding-top:16px;border-top:1px dashed var(--gold);clear:both;}
+.founder-email a{font-weight:600;font-size:1.05rem;color:var(--bordeaux);}
+
+/* LIBRARY */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;}
+.filter-btn{padding:8px 18px;border-radius:20px;border:1.5px solid var(--gold);background:#fff;color:var(--bordeaux);font-weight:600;font-size:.85rem;}
+.filter-btn.active{background:var(--gold);color:var(--bordeaux-deep);}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;position:relative;z-index:2;}
+.book-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden;border:1px solid rgba(201,162,39,.25);transition:.2s;display:flex;flex-direction:column;}
+.book-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-gold);}
+.book-cover{height:150px;background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-deep));display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-family:var(--font-serif);font-size:1.35rem;padding:12px;text-align:center;position:relative;}
+.like-btn{position:absolute;top:8px;right:8px;background:#fff;border-radius:16px;padding:3px 10px;font-size:.8rem;color:var(--bordeaux);font-weight:600;}
+.like-btn.on{color:var(--danger);}
+.book-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.book-body h4{font-size:1.1rem;}
+.price{color:var(--gold-dark);font-weight:700;}
+.preview-pages{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.pdf-page{background:#fffdf8;border:1px solid rgba(59,24,32,.2);border-radius:6px;padding:14px;font-family:var(--font-serif);font-size:1rem;line-height:1.5;min-height:220px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.pdf-page small{display:block;text-align:center;color:var(--gold-dark);margin-top:8px;font-family:var(--font-sans);}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;}
+.price-card{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-soft);border:2px solid rgba(201,162,39,.3);display:flex;flex-direction:column;position:relative;}
+.price-card.featured{border-color:var(--gold);box-shadow:var(--shadow-gold);}
+.price-card .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bordeaux-deep);padding:4px 16px;border-radius:14px;font-size:.75rem;font-weight:700;letter-spacing:1px;white-space:nowrap;}
+.price-card h3{font-size:1.5rem;text-align:center;margin-bottom:6px;}
+.price-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.price-opt{border:1.5px solid var(--gold);border-radius:14px;padding:10px 6px;text-align:center;background:var(--ivory-soft);}
+.price-opt b{display:block;font-size:1.05rem;color:var(--gold-dark);}
+.price-opt span{font-size:.75rem;font-weight:600;}
+.price-opt .btn{margin-top:8px;width:100%;padding:8px 6px;font-size:.8rem;}
+.price-features{list-style:none;margin:10px 0;flex:1;}
+.price-features li{padding:6px 0;font-size:.88rem;border-bottom:1px dashed rgba(201,162,39,.3);display:flex;gap:8px;}
+.price-features li::before{content:"✦";color:var(--gold);font-weight:700;}
+
+/* LULLABIES */
+.lullabies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.lullaby-card{background:#fff;border-radius:14px;padding:16px;border:1px solid rgba(201,162,39,.3);display:flex;flex-direction:column;gap:8px;position:relative;z-index:2;}
+.lullaby-card h4{font-size:1.05rem;}
+.lullaby-card.locked{background:#faf6ec;}
+.lullaby-card.playing{border-color:var(--gold);box-shadow:var(--shadow-gold);}
+.lullaby-tag{font-size:.7rem;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:10px;align-self:flex-start;}
+.tag-free{background:#DDF3E4;color:var(--success);}
+.tag-gold{background:#FBEFC7;color:var(--gold-dark);}
+.tag-diamond{background:#E4E0F5;color:#5A4B9C;}
+.nightlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px;}
+.nightlight{height:120px;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;padding:12px;color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;border:2px solid transparent;transition:.2s;}
+.nightlight:hover{border-color:var(--gold);}
+.nl-1{background:#0B132B;} .nl-2{background:#141E30;} .nl-3{background:#1F1612;}
+#nightOverlay{position:fixed;inset:0;z-index:1600;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#d9cfae;text-align:center;padding:20px;}
+#nightOverlay.on{display:flex;}
+#nightOverlay .moon{font-size:4.5rem;opacity:.75;}
+#nightOverlay .btn{background:rgba(255,255,255,.08);color:#d9cfae;border-color:rgba(217,207,174,.35);}
+#nightOverlay select{background:rgba(255,255,255,.08);color:#d9cfae;border:1px solid rgba(217,207,174,.35);border-radius:10px;padding:8px;}
+
+/* WORKSHOPS / COLORING */
+.workshops-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.workshop-card{background:#fff;border-radius:14px;padding:16px;border:1px solid rgba(201,162,39,.3);text-align:center;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2;}
+.workshop-card h4{font-size:1.05rem;}
+.workshop-card .btn{margin-top:auto;}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;}
+.tpl{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:14px 8px;text-align:center;font-weight:600;font-size:.88rem;}
+.tpl:hover{background:var(--gold-light);}
+.tpl span{display:block;font-size:2rem;}
+.studio{position:fixed;inset:0;z-index:1500;background:#fffdf8;display:none;flex-direction:column;}
+.studio.open{display:flex;}
+.studio-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:var(--bordeaux);color:#fff;}
+.studio-bar .btn{padding:7px 14px;font-size:.8rem;background:#fff;color:var(--bordeaux);}
+.studio-bar .btn.active{background:var(--gold);}
+.studio-body{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;}
+.palette{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(59,24,32,.35);}
+.swatch.sel{box-shadow:0 0 0 3px var(--gold-dark);}
+#colorCanvas{width:min(92vw,70vh);aspect-ratio:1/1;background:#fff;border:2px solid var(--bordeaux);border-radius:10px;touch-action:none;cursor:crosshair;}
+
+/* READER */
+.reader-page{max-width:640px;width:100%;background:#fffdf8;border:1px solid rgba(59,24,32,.2);border-radius:8px;padding:34px;font-family:var(--font-serif);line-height:1.7;min-height:50vh;box-shadow:0 4px 20px rgba(0,0,0,.1);}
+.reader-page h3{text-align:center;margin-bottom:14px;}
+
+/* COACHING */
+.coaching-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.coach-card{background:#fff;border-radius:var(--radius);padding:22px;border:2px solid rgba(201,162,39,.3);transition:.2s;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative;z-index:2;}
+.coach-card:hover,.coach-card.open{border-color:var(--gold);box-shadow:var(--shadow-gold);}
+.coach-card h3{font-size:1.25rem;}
+.coach-price{color:var(--gold-dark);font-weight:700;font-size:1.1rem;}
+.coach-short{font-size:.9rem;}
+.coach-detail{display:none;margin-top:6px;padding:10px 12px;background:var(--ivory-soft);border-radius:12px;font-size:.86rem;line-height:1.55;}
+.coach-card.open .coach-detail{display:block;}
+@media(hover:hover){.coach-card:hover .coach-detail{display:block;}}
+.coach-card .btn{margin-top:auto;}
+.steps{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.step-dot{padding:6px 14px;border-radius:16px;background:var(--ivory-soft);font-weight:600;font-size:.82rem;border:1.5px solid transparent;}
+.step-dot.on{background:var(--gold);border-color:var(--gold-dark);}
+.step-dot.done{background:#DDF3E4;color:var(--success);}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.cal-head strong{font-family:var(--font-serif);font-size:1.25rem;text-transform:capitalize;}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;}
+.cal-cell{padding:10px 2px;text-align:center;border-radius:8px;background:var(--ivory-soft);font-size:.84rem;border:1.5px solid transparent;min-height:40px;}
+.cal-cell.head{background:var(--bordeaux);color:#fff;font-weight:600;min-height:0;padding:6px 2px;}
+.cal-cell.available{cursor:pointer;border-color:var(--gold);background:#fff;font-weight:600;}
+.cal-cell.available:hover{background:var(--gold-light);}
+.cal-cell.selected{background:var(--gold);color:var(--bordeaux-deep);font-weight:700;}
+.cal-cell.disabled{opacity:.35;}
+.cal-cell.empty{background:transparent;}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.slot{padding:8px 14px;border-radius:18px;border:1.5px solid var(--gold);background:#fff;font-weight:600;font-size:.85rem;}
+.slot.sel{background:var(--gold);}
+.slot.booked{opacity:.4;text-decoration:line-through;cursor:not-allowed;}
+.slot.off{border-style:dashed;opacity:.55;}
+
+/* DASHBOARDS */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr;}}
+.dash-col{display:flex;flex-direction:column;gap:18px;min-width:0;}
+.dash-col .bubble{margin:0;}
+.stat-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(201,162,39,.3);font-size:.9rem;flex-wrap:wrap;align-items:center;}
+.stat-row strong{color:var(--gold-dark);}
+.wallet-balance{font-size:2rem;font-weight:700;color:var(--gold-dark);text-align:center;padding:14px;background:var(--ivory-soft);border-radius:12px;margin-bottom:12px;}
+.list{font-size:.88rem;max-height:260px;overflow-y:auto;}
+.chip{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--ivory-soft);border:1px solid var(--gold);font-size:.78rem;margin:2px;}
+.ai-sec{margin-bottom:8px;}
+.ai-sec b{color:var(--gold-dark);}
+.tag-status{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.st-paid{background:#DDF3E4;color:var(--success);}
+.st-pending{background:#FBEFC7;color:var(--gold-dark);}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:1100;background:rgba(11,19,43,.65);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.25s;}
+.modal.open{opacity:1;pointer-events:auto;}
+.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:4px solid var(--gold);}
+.modal-box.wide{max-width:760px;}
+.modal-box h3{font-size:1.5rem;margin-bottom:12px;}
+.modal-close{float:right;font-size:1.6rem;color:var(--bordeaux);line-height:1;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px;}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(59,24,32,.25);font-family:var(--font-sans);font-size:.95rem;background:var(--ivory-soft);color:var(--bordeaux);}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);}
+.field textarea{min-height:100px;resize:vertical;}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pay-methods label{display:flex;gap:8px;align-items:center;padding:10px;border:1.5px solid var(--gold);border-radius:12px;font-weight:600;font-size:.88rem;cursor:pointer;background:#fff;}
+.pay-methods input{width:auto;}
+
+/* FLOATING BUBBLES — nets, sans flou */
+.floating-bubbles{position:fixed;right:18px;bottom:18px;z-index:850;display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.fab{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:30px;background:#FFFDF8;color:#3B1820;font-weight:700;font-size:.9rem;box-shadow:0 4px 14px rgba(59,24,32,.28);border:2px solid var(--gold);transition:background .2s,transform .2s;filter:none;backdrop-filter:none;}
+.fab:hover{background:var(--gold-light);color:#3B1820;transform:translateY(-2px);filter:none;}
+#aiBubble{position:fixed;right:18px;bottom:190px;z-index:860;width:min(340px,92vw);max-height:60vh;display:flex;flex-direction:column;margin:0;background:#FFFDF8;color:#3B1820;}
+#aiLog{overflow-y:auto;flex:1;font-size:.88rem;display:flex;flex-direction:column;gap:6px;margin:8px 0;}
+.ai-msg{padding:8px 12px;border-radius:14px;max-width:90%;}
+.ai-bot{background:var(--ivory-soft);align-self:flex-start;}
+.ai-me{background:var(--gold-light);align-self:flex-end;}
+
+/* ACCESSIBILITY */
+.access-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.access-bar button{padding:8px 14px;border-radius:18px;border:1.5px solid var(--gold);background:#fff;color:var(--bordeaux);font-weight:600;font-size:.85rem;}
+.access-bar button.active{background:var(--gold);color:var(--bordeaux-deep);}
+body.high-contrast{background:#000;color:#FFD700;}
+body.high-contrast header.royal{background:#000;}
+body.high-contrast .bubble,body.high-contrast .book-card,body.high-contrast .price-card,body.high-contrast .coach-card,body.high-contrast .workshop-card,body.high-contrast .lullaby-card,body.high-contrast .modal-box,body.high-contrast .drawer-panel,body.high-contrast .fab,body.high-contrast #aiBubble,body.high-contrast .cal-cell.available,body.high-contrast .slot,body.high-contrast .price-opt,body.high-contrast .pdf-page,body.high-contrast .tpl{background:#111;color:#FFD700;border-color:#FFD700;}
+body.high-contrast h1,body.high-contrast h2,body.high-contrast h3,body.high-contrast h4,body.high-contrast a,body.high-contrast .slogan,body.high-contrast .section-sub,body.high-contrast .price,body.high-contrast .coach-price{color:#FFD700;}
+body.high-contrast .field input,body.high-contrast .field textarea,body.high-contrast .field select,body.high-contrast .coach-detail,body.high-contrast .wallet-balance{background:#000;color:#FFD700;border-color:#FFD700;}
+body.high-contrast .btn-gold{background:#FFD700;color:#000;}
+body.high-contrast .btn-outline,body.high-contrast .filter-btn,body.high-contrast .lang-btn,body.high-contrast .cur-btn,body.high-contrast .cart-btn,body.high-contrast .access-bar button{background:#000;color:#FFD700;border-color:#FFD700;}
+
+/* FOOTER */
+footer.royal{background:linear-gradient(180deg,var(--bordeaux-deep),var(--bordeaux));color:var(--ivory);padding:44px 20px 26px;margin-top:40px;position:relative;z-index:2;}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;}
+footer h4{color:var(--gold-light);font-size:1.2rem;margin-bottom:12px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+footer a{color:var(--ivory-soft);font-size:.9rem;}
+footer a:hover{color:var(--gold-light);}
+.footer-bottom{text-align:center;margin-top:30px;padding-top:16px;border-top:1px solid rgba(201,162,39,.3);font-size:.8rem;color:rgba(251,247,239,.75);}
+
+/* UTILS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr;}.founder-portrait{float:none;margin:0 auto 16px;display:block;}.founder-bubble{padding:26px 20px;}.slogan{font-size:.92rem;}.header-inner{padding:8px 12px;}.preview-pages{grid-template-columns:1fr;}.fab span.lbl{display:none;}.fab{padding:12px;}}
+.hint{font-size:.8rem;color:var(--gold-dark);font-style:italic;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px 0;}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bordeaux);color:#fff;padding:12px 24px;border-radius:30px;box-shadow:var(--shadow-gold);opacity:0;pointer-events:none;transition:.3s;z-index:2000;font-weight:600;font-size:.9rem;max-width:90vw;text-align:center;}
+@media print{header,footer,.floating-bubbles,#petals{display:none !important;}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- HEADER ROYAL -->
+<header class="royal" id="top">
+  <div class="header-inner">
+    <div class="logo-wrap" id="logoWrap" title="OCEANE GUIDES">
+      <img id="logoImg" src="OCEANE GUIDE/logo-oceane-guides.png" alt="Logo OCEANE GUIDES" width="82">
+      <div class="logo-medallion hidden" id="logoMedallion">OG</div>
+      <div class="slogan"><span data-i18n="slogan1">L'Excellence Éditoriale Digitale</span><small data-i18n="slogan2">E-books pour petits et grands</small></div>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="cur-btn active" data-cur="FCFA">FCFA</button>
+      <button class="cur-btn" data-cur="EUR">EUR €</button>
+      <button class="cur-btn" data-cur="USD">USD $</button>
+      <button class="cart-btn" id="cartBtn">🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)</button>
+      <button class="nav-toggle" id="navToggle">☰ <span data-i18n="navigation">Navigation</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+    <h3 data-i18n="navigation">Navigation</h3>
+    <ul class="drawer-links" id="drawerLinks"></ul>
+  </div>
+</div>
+
+<!-- ACCUEIL -->
+<section class="section" id="accueil">
+  <div class="bubble bubble-gold center" style="padding:36px;">
+    <h1 style="font-size:2.4rem;margin-bottom:10px;">OCEANE GUIDES</h1>
+    <p style="font-size:1.1rem;color:var(--gold-dark);font-weight:500;margin-bottom:18px;" data-i18n="heroTag">L'Excellence Éditoriale Digitale — E-books pour petits et grands</p>
+    <p style="max-width:720px;margin:0 auto 20px;" data-i18n="heroText">Maison d'édition digitale internationale fondée par <strong>Oceane Deza Laguette</strong>. Découvrez nos e-books, berceuses, ateliers de coloriage, séances de coaching privé et bien plus encore.</p>
+    <div class="row" style="justify-content:center;">
+      <button class="btn btn-gold" onclick="scrollToSection('bibliotheque')" data-i18n="exploreLib">Explorer la Bibliothèque</button>
+      <button class="btn btn-outline" onclick="scrollToSection('coaching')" data-i18n="seeCoaching">Séances Coaching Privées</button>
+    </div>
+  </div>
+</section>
+
+<div class="country-ribbon">
+  <h3 data-i18n="ribbon">D'où venez-vous ? — 195 pays du monde</h3>
+  <div class="country-scroll" id="countryScroll"></div>
+</div>
+
+<!-- BIBLIOTHÈQUE -->
+<section class="section" id="bibliotheque">
+  <h2 class="section-title" data-i18n="navLib">Bibliothèque</h2>
+  <p class="section-sub" data-i18n="libSub">Aperçu réel : descriptif, 2 pages de lecture et audio</p>
+  <div class="filters" id="filters"></div>
+  <div class="books-grid" id="booksGrid"></div>
+</section>
+
+<!-- COLORIAGE -->
+<section class="section" id="coloriage">
+  <h2 class="section-title" data-i18n="navColor">Atelier Coloriage</h2>
+  <p class="section-sub" data-i18n="colorSub">Cahiers de coloriage interactifs à dessiner en ligne et imprimer</p>
+  <div class="bubble bubble-gold">
+    <h3 class="center" data-i18n="colorStudio">🎨 Cahiers de coloriage interactifs</h3>
+    <div class="tpl-grid" id="tplGrid" style="margin-top:12px;"></div>
+  </div>
+  <div class="bubble">
+    <h3 class="center" data-i18n="printables">Ateliers à télécharger et imprimer (PDF)</h3>
+    <div class="workshops-grid" id="workshopsGrid"></div>
+  </div>
+  <div class="bubble center">
+    <h3 data-i18n="quizTitle">Défi &amp; Quiz</h3>
+    <p style="margin:8px 0 14px;" data-i18n="quizText">Relevez le défi : 5 questions, un score, et votre nom au Tableau d'Honneur Doré !</p>
+    <button class="btn btn-gold" onclick="startQuiz()" data-i18n="quizBtn">Lancer le Quiz</button>
+  </div>
+  <div class="bubble bubble-gold">
+    <h3 class="center" data-i18n="honor">🏆 Tableau d'Honneur Doré</h3>
+    <div id="honorBoard" class="center" style="font-size:.95rem;"></div>
+  </div>
+</section>
+
+<!-- BERCEUSES -->
+<section class="section" id="berceuses">
+  <h2 class="section-title" data-i18n="navLull">Studio Berceuses Bébé</h2>
+  <p class="section-sub" data-i18n="lullSub">10 vraies berceuses jouables — 1ère ouverte à tous, 5 en Or, 10 en Diamond</p>
+  <div class="lullabies-grid" id="lullabiesGrid"></div>
+  <div class="bubble bubble-gold">
+    <h3 class="center" data-i18n="nightTitle">Veilleuses Nocturnes Tamisées</h3>
+    <div class="nightlights">
+      <div class="nightlight nl-1" data-nl="1" data-bg="#0B132B" role="button" tabindex="0">🌙 1. Bleu Nuit</div>
+      <div class="nightlight nl-2" data-nl="2" data-bg="#141E30" role="button" tabindex="0">🌌 2. Velours Nocturne</div>
+      <div class="nightlight nl-3" data-nl="3" data-bg="#1F1612" role="button" tabindex="0">🕯️ 3. Ambre Tamisé</div>
+    </div>
+    <p class="hint center" style="margin-top:10px;" data-i18n="nightHint">Touchez une veilleuse : écran sombre plein écran, avec minuteur d'endormissement.</p>
+  </div>
+</section>
+
+<!-- ACCESSIBILITÉ -->
+<section class="section" id="accessibilite">
+  <h2 class="section-title" data-i18n="navAcc">Accessibilité</h2>
+  <p class="section-sub" data-i18n="accSub">Adaptez votre expérience de lecture</p>
+  <div class="bubble bubble-gold">
+    <div class="access-bar">
+      <button data-access="100" class="active">100 %</button>
+      <button data-access="125">125 %</button>
+      <button data-access="150">150 %</button>
+      <button data-access="175">175 %</button>
+      <button id="contrastBtn" data-i18n="contrast">Contraste</button>
+      <button id="speakBtn" data-i18n="voice">Lecture vocale</button>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section class="section" id="coaching">
+  <h2 class="section-title" data-i18n="navCoach">Séances Coaching Privées</h2>
+  <p class="section-sub" data-i18n="coachSub">4 formules — touchez une carte pour voir exactement ce qu'elle comprend</p>
+  <div class="coaching-grid" id="coachingGrid"></div>
+
+  <div class="bubble bubble-gold" id="reservation" style="margin-top:28px;">
+    <h3 class="center" data-i18n="bookTitle">Réserver une séance Coaching Privée</h3>
+    <div class="steps" id="bkSteps"></div>
+    <div id="bk1">
+      <div class="field"><label data-i18n="bk1Label">1. Décrivez votre problème (obligatoire)</label>
+        <textarea id="bkProblem" placeholder="Expliquez votre situation, ce qui vous bloque, ce que vous attendez de la séance..."></textarea></div>
+      <button class="btn btn-gold" onclick="bkGo(2)" data-i18n="next">Suivant →</button>
+    </div>
+    <div id="bk2" class="hidden">
+      <p style="font-weight:600;" data-i18n="bk2Label">2. Choisissez un jour puis un horaire disponible (planning synchronisé)</p>
+      <div class="cal-head"><button class="btn btn-outline btn-sm" onclick="calMove('bk',-1)">←</button><strong id="bkMonth"></strong><button class="btn btn-outline btn-sm" onclick="calMove('bk',1)">→</button></div>
+      <div id="bkCal" class="calendar"></div>
+      <div id="bkSlots" class="slots"></div>
+      <div class="row">
+        <button class="btn btn-outline" onclick="bkGo(1)" data-i18n="back">← Retour</button>
+        <button class="btn btn-gold" onclick="bkGo(3)" data-i18n="toPay">Continuer vers le paiement →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="section" id="podcast">
+  <h2 class="section-title" data-i18n="navPod">Studio Podcast Royal</h2>
+  <div class="grid-2">
+    <div class="bubble bubble-gold">
+      <h3>🎙️ <span data-i18n="live">Direct du Dimanche</span></h3>
+      <div id="liveBox" style="font-size:.95rem;"></div>
+    </div>
+    <div class="bubble bubble-gold">
+      <h3>🎧 <span data-i18n="adultPod">Podcasts Adultes</span></h3>
+      <p class="hint" data-i18n="adultHint">Réservé aux abonnés Or et Diamond.</p>
+      <div id="podList" style="margin-top:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="section" id="tarifs">
+  <h2 class="section-title" data-i18n="navTarifs">Tarifs &amp; VIP</h2>
+  <p class="section-sub" data-i18n="tarifSub">Mensuel &amp; Annuel (-20 %) côte à côte — choisissez votre Pass</p>
+  <div class="pricing-grid" id="pricingGrid"></div>
+</section>
+
+<!-- FONDATRICE -->
+<section class="section" id="fondatrice">
+  <h2 class="section-title" data-i18n="navFound">La Fondatrice</h2>
+  <div class="bubble bubble-gold founder-bubble">
+    <img id="founderImg" src="photo-oceane.png" alt="Portrait d'Oceane Deza Laguette" class="founder-portrait">
+    <p data-i18n="f1"><strong>Oceane Deza Laguette</strong> est la fondatrice visionnaire d'<strong>Oceane Guides</strong>, une maison d'édition digitale internationale dédiée à l'excellence éditoriale. Animée par une passion profonde pour la transmission du savoir et la beauté des mots, elle a bâti un univers où chaque e-book, chaque berceuse et chaque atelier de coloriage raconte une histoire unique.</p>
+    <p data-i18n="f2">À travers <strong>Oceane Guides</strong>, <strong>Oceane Deza Laguette</strong> œuvre chaque jour pour rendre la culture accessible à tous, des plus petits aux plus grands. Son engagement : offrir des contenus d'une qualité irréprochable, pensés avec soin et adaptés aux besoins de chaque famille à travers le monde.</p>
+    <p data-i18n="f3">Aujourd'hui, <strong>Oceane Guides</strong> rayonne dans 195 pays et continue d'innover avec des studios de berceuses, des ateliers créatifs, des séances de coaching privé et bien d'autres trésors éditoriaux. Rejoignez notre communauté et découvrez l'excellence à la française.</p>
+    <div class="center"><button class="btn btn-outline btn-sm" onclick="openVideo()" data-i18n="video">▶ Message vidéo d'Oceane</button></div>
+    <div class="founder-email"><a href="mailto:oceaneguides@gmail.com">oceaneguides@gmail.com</a></div>
+  </div>
+</section>
+
+<!-- COMMUNAUTÉ -->
+<section class="section" id="communaute">
+  <h2 class="section-title" data-i18n="navComm">Communauté</h2>
+  <div class="bubble bubble-gold">
+    <p class="center" style="margin-bottom:14px;" data-i18n="commText">Partagez un mot, un coup de cœur de lecture, un encouragement.</p>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label data-i18n="yourName">Votre prénom</label><input id="postName" maxlength="40"></div>
+        <div class="field"><label data-i18n="yourMsg">Votre message</label><textarea id="postText" maxlength="400"></textarea></div>
+        <button class="btn btn-gold btn-sm" onclick="addPost()" data-i18n="publish">Publier</button>
+      </div>
+      <div id="postsList" class="list" style="max-height:340px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACE CLIENT -->
+<section class="section" id="espace-client">
+  <h2 class="section-title" data-i18n="navClient">Espace Client</h2>
+  <div class="bubble bubble-gold">
+    <div id="clientGuest" class="center">
+      <p style="margin-bottom:12px;" data-i18n="clientGuest">Connectez-vous ou créez votre compte pour retrouver vos achats et réservations.</p>
+      <button class="btn btn-gold" onclick="openAuth('client')" data-i18n="login">Se connecter / Créer un compte</button>
+    </div>
+    <div id="clientBox" class="hidden">
+      <h3 id="clientWelcome"></h3>
+      <div class="dash-grid" style="margin-top:12px;">
+        <div class="dash-col">
+          <div class="bubble"><h3 data-i18n="myPurchases">Mes achats</h3><div id="clientOrders" class="list"></div></div>
+          <div class="bubble"><h3 data-i18n="myBookings">Mes réservations coaching</h3><div id="clientBookings" class="list"></div></div>
+        </div>
+        <div class="dash-col">
+          <div class="bubble"><h3>Coaching</h3>
+            <p style="font-size:.9rem;margin-bottom:10px;" data-i18n="coachBlurb">Réservez votre séance en 3 étapes : votre problème, un créneau, le paiement.</p>
+            <button class="btn btn-gold" onclick="scrollToSection('reservation')" data-i18n="bookBtn">Réserver une séance Coaching Privée</button></div>
+          <div class="bubble"><h3>Support</h3><p style="font-size:.9rem;">Contact : <a href="mailto:oceaneguides@gmail.com">oceaneguides@gmail.com</a></p>
+            <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="logout()" data-i18n="logout">Se déconnecter</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACE AUTEURS -->
+<section class="section" id="espace-auteurs">
+  <h2 class="section-title" data-i18n="navAuth">Espace Auteurs</h2>
+  <div class="bubble bubble-gold">
+    <div id="authorGuest" class="center">
+      <p style="margin-bottom:12px;" data-i18n="authGuest">Auteurs : connectez-vous pour suivre vos ventes, votre portefeuille et vos retraits.</p>
+      <button class="btn btn-gold" onclick="openAuth('author')" data-i18n="login">Se connecter / Créer un compte</button>
+    </div>
+    <div id="authorBox" class="hidden">
+      <h3 id="authorWelcome"></h3>
+      <p id="authorWelcomeSub" style="font-size:.92rem;margin-top:4px;"></p>
+      <button class="btn btn-outline btn-sm hidden" id="authorBackAdmin" onclick="backToAdmin()" style="margin-top:10px;">← Retour à mon Espace Admin</button>
+      <div class="divider"></div>
+      <div class="dash-grid">
+        <div class="dash-col">
+          <div class="bubble">
+            <h3>Portefeuille Auteur</h3>
+            <div class="wallet-balance" id="authorBalance">0 FCFA</div>
+            <div class="stat-row"><span>Part nette (75 %) cumulée</span><strong id="authorNet">0</strong></div>
+            <div class="stat-row"><span>Déjà demandé / retiré</span><strong id="authorWithdrawn">0</strong></div>
+            <div class="stat-row"><span>Nombre total de ventes</span><strong id="authorSales">0</strong></div>
+            <button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="openWithdraw()">💸 Demander un retrait / paiement anticipé</button>
+          </div>
+          <div class="bubble">
+            <h3>Codes promo auteur</h3>
+            <div class="grid-2">
+              <div class="field"><label>Code</label><input id="promoCode" placeholder="EX: AUTEUR20" maxlength="20"></div>
+              <div class="field"><label>Réduction (%)</label><input id="promoPct" type="number" min="1" max="50" value="10"></div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="createPromo()">Créer le code</button>
+            <div id="promoList" class="list" style="margin-top:10px;"></div>
+          </div>
+        </div>
+        <div class="dash-col">
+          <div class="bubble"><h3>Clients acheteurs de mes e-books</h3><div id="authorClients" class="list"></div></div>
+          <div class="bubble"><h3>Mes demandes de retrait</h3><div id="authorWds" class="list"></div></div>
+          <div class="bubble"><h3>Relevé financier</h3><button class="btn btn-gold btn-sm" onclick="authorStatementPDF()">Télécharger le Relevé PDF</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALLER -->
+<section class="section" id="installer">
+  <h2 class="section-title" data-i18n="navInstall">Installer l'application</h2>
+  <div class="bubble bubble-gold center">
+    <p data-i18n="installText">Installez OCEANE GUIDES sur votre appareil pour un accès rapide.</p>
+    <button class="btn btn-gold" id="installBtn" style="margin-top:12px;" onclick="installApp()" data-i18n="installBtn">📲 Installer maintenant</button>
+    <p class="hint" id="installHint" style="margin-top:10px;"></p>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="section hidden" id="admin">
+  <h2 class="section-title">Espace Admin</h2>
+  <div class="center" style="margin-bottom:14px;">
+    <button class="btn btn-outline btn-sm" onclick="openAuthorAsAdmin()">Voir mon Espace Auteur</button>
+    <button class="btn btn-outline btn-sm" onclick="adminLogout()">Quitter l'Espace Admin</button>
+  </div>
+  <div class="bubble bubble-gold" style="background:var(--ivory);">
+    <div class="dash-grid">
+      <div class="dash-col">
+        <div class="bubble">
+          <h3>Portefeuille Administrateur</h3>
+          <div class="wallet-balance" id="admBalance">0 FCFA</div>
+          <div class="stat-row"><span>Recettes globales (100 %)</span><strong id="admGross">0</strong></div>
+          <div class="stat-row"><span>Part plateforme</span><strong id="admPlat">0</strong></div>
+          <div class="stat-row"><span>Déjà retiré</span><strong id="admWd">0</strong></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-gold btn-sm" onclick="adminWithdraw()">Retrait administrateur</button>
+            <button class="btn btn-outline btn-sm" onclick="adminStatementPDF()">Relevé PDF</button>
+          </div>
+        </div>
+        <div class="bubble"><h3>Clients, Acheteurs, Clients Réguliers &amp; Livres les Plus Aimés</h3><div id="admInsights" class="list"></div></div>
+        <div class="bubble"><h3>Annuaire auteurs / clients</h3><div id="admDir" class="list"></div></div>
+        <div class="bubble"><h3>Demandes de retrait des auteurs</h3><div id="admWds" class="list"></div></div>
+        <div class="bubble"><h3>Comptabilité 100 % / 75 % / 25 %</h3><div id="admAcct"></div>
+          <button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="adminStatementPDF()">Relevé comptable PDF</button></div>
+        <div class="bubble"><h3>Régie Podcast &amp; Direct du dimanche</h3>
+          <div class="field"><label>Titre du direct</label><input id="liveTitle"></div>
+          <div class="grid-2">
+            <div class="field"><label>Date et heure</label><input id="liveWhen" type="datetime-local"></div>
+            <div class="field"><label>Lien du direct (URL)</label><input id="liveUrl" type="url" placeholder="https://..."></div>
+          </div>
+          <label style="font-size:.88rem;"><input type="checkbox" id="liveOn"> En direct maintenant</label>
+          <div class="row" style="margin-top:8px;"><button class="btn btn-gold btn-sm" onclick="saveLive()">Enregistrer le direct</button></div>
+          <div class="divider"></div>
+          <div class="field"><label>Nouvel épisode adulte — titre</label><input id="epTitle"></div>
+          <div class="field"><label>Texte / résumé (lu à voix haute)</label><textarea id="epText"></textarea></div>
+          <button class="btn btn-outline btn-sm" onclick="addEpisode()">Ajouter l'épisode</button>
+          <div id="admEps" class="list" style="margin-top:8px;"></div>
+        </div>
+        <div class="bubble"><h3>Radar</h3><div id="admRadar" class="list"></div></div>
+      </div>
+      <div class="dash-col">
+        <div class="bubble">
+          <h3>Gestionnaire de mon Planning Coaching</h3>
+          <p class="hint">Cliquez un jour pour ouvrir/fermer ses horaires. Les clients ne voient que ces créneaux.</p>
+          <div class="cal-head"><button class="btn btn-outline btn-sm" onclick="calMove('adm',-1)">←</button><strong id="admMonth"></strong><button class="btn btn-outline btn-sm" onclick="calMove('adm',1)">→</button></div>
+          <div id="admCal" class="calendar"></div>
+          <div id="admDay" style="margin-top:10px;"></div>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn btn-outline btn-sm" onclick="planBulk(true)">Ouvrir jours ouvrés du mois</button>
+            <button class="btn btn-outline btn-sm" onclick="planBulk(false)">Fermer le mois</button>
+          </div>
+        </div>
+        <div class="bubble"><h3>Boîte des Notes &amp; Réservations Payées</h3><div id="admNotes" class="list" style="max-height:380px;"></div></div>
+        <div class="bubble"><h3>Copilote IA Coaching</h3>
+          <div class="field"><select id="aiNoteSel" onchange="renderCopilot()"></select></div>
+          <div id="admAI"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="royal">
+  <div class="footer-inner">
+    <div>
+      <h4>OCEANE GUIDES</h4>
+      <p style="font-size:.88rem;opacity:.85;" data-i18n="heroTag">L'Excellence Éditoriale Digitale — E-books pour petits et grands</p>
+      <p style="font-size:.88rem;margin-top:8px;"><a href="mailto:oceaneguides@gmail.com">oceaneguides@gmail.com</a></p>
+      <p style="font-size:.88rem;margin-top:4px;"><a href="https://oceanedeza.com">oceanedeza.com</a></p>
+    </div>
+    <div><h4 data-i18n="navigation">Navigation</h4><ul id="footerNav"></ul></div>
+    <div><h4 data-i18n="legal">Légal</h4>
+      <ul>
+        <li><a href="#" data-legal="mentions">Mentions légales</a></li>
+        <li><a href="#" data-legal="privacy">Confidentialité</a></li>
+        <li><a href="#" data-legal="cgv">CGV</a></li>
+      </ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 OCEANE GUIDES — Fondatrice : Oceane Deza Laguette. Tous droits réservés.</div>
+</footer>
+
+<!-- BULLES FLOTTANTES -->
+<div class="floating-bubbles">
+  <button class="fab" onclick="toggleAI()">🤖<span class="lbl" data-i18n="aiName">Conseiller IA Royal</span></button>
+  <button class="fab" onclick="openModal('contactModal')">✉️<span class="lbl">Contact</span></button>
+  <button class="fab" onclick="scrollToSection('top')">⬆️<span class="lbl" data-i18n="top">Haut de page</span></button>
+</div>
+<div id="aiBubble" class="bubble bubble-gold hidden">
+  <div class="row" style="justify-content:space-between;"><strong data-i18n="aiName">Conseiller IA Royal</strong><button onclick="toggleAI()" style="font-size:1.3rem;">×</button></div>
+  <div id="aiLog"></div>
+  <div class="row"><input type="text" id="aiInput" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid var(--gold);" placeholder="Votre question..." data-i18n-ph="aiPh"><button class="btn btn-gold btn-sm" onclick="aiAsk()">OK</button></div>
+</div>
+
+<!-- NIGHT LIGHT -->
+<div id="nightOverlay">
+  <div class="moon">🌙</div>
+  <div id="nightName" style="font-family:var(--font-serif);font-size:1.5rem;"></div>
+  <div class="row" style="justify-content:center;">
+    <select id="nightTimer"><option value="0">Sans minuteur</option><option value="15">Éteindre dans 15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+    <button class="btn btn-sm" onclick="nightPlayToggle()" id="nightPlay">♪ Berceuse</button>
+    <button class="btn btn-sm" onclick="nightOff()">Quitter la veilleuse</button>
+  </div>
+</div>
+
+<!-- COLORING STUDIO -->
+<div class="studio" id="colorStudio">
+  <div class="studio-bar">
+    <strong id="studioTitle" style="font-family:var(--font-serif);font-size:1.2rem;">Coloriage</strong>
+    <button class="btn active" data-tool="fill" onclick="setTool('fill')">🪣 Remplir</button>
+    <button class="btn" data-tool="brush" onclick="setTool('brush')">✏️ Crayon</button>
+    <button class="btn" data-tool="eraser" onclick="setTool('eraser')">🧽 Gomme</button>
+    <label style="font-size:.8rem;">Taille <input type="range" id="brushSize" min="2" max="40" value="10"></label>
+    <button class="btn" onclick="colorUndo()">↩ Annuler</button>
+    <button class="btn" onclick="colorReset()">🗑 Recommencer</button>
+    <button class="btn" onclick="colorSave()">💾 Enregistrer PNG</button>
+    <button class="btn" onclick="colorPrint()">🖨 Imprimer</button>
+    <button class="btn" onclick="closeStudio()" style="margin-left:auto;">✕ Fermer</button>
+  </div>
+  <div class="studio-body">
+    <div class="palette" id="palette"></div>
+    <canvas id="colorCanvas" width="800" height="800"></canvas>
+  </div>
+</div>
+
+<!-- READER -->
+<div class="studio" id="readerStudio" style="background:#f3ecdc;">
+  <div class="studio-bar">
+    <strong id="readerTitle" style="font-family:var(--font-serif);font-size:1.2rem;"></strong>
+    <button class="btn" onclick="readerFont(-1)">A−</button><button class="btn" onclick="readerFont(1)">A+</button>
+    <button class="btn" onclick="readerSpeak()">🔊 Écouter</button>
+    <button class="btn" onclick="closeReader()" style="margin-left:auto;">✕ Fermer</button>
+  </div>
+  <div class="studio-body">
+    <div class="reader-page" id="readerPage"></div>
+    <div class="row"><button class="btn btn-outline" onclick="readerGo(-1)">← Page précédente</button><span id="readerNum" style="font-weight:600;"></span><button class="btn btn-outline" onclick="readerGo(1)">Page suivante →</button></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="bookModal"><div class="modal-box wide"><button class="modal-close" onclick="closeModal('bookModal')">×</button><div id="bookModalBody"></div></div></div>
+
+<div class="modal" id="passModal"><div class="modal-box wide"><button class="modal-close" onclick="closeModal('passModal')">×</button>
+  <h3 data-i18n="passTitle">Découvrir les Pass &amp; S'abonner</h3><p data-i18n="passText">Choisissez votre Pass pour accéder à tous nos contenus exclusifs.</p>
+  <div class="pricing-grid" style="margin-top:14px;" id="modalPricing"></div></div></div>
+
+<div class="modal" id="infoModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('infoModal')">×</button>
+  <h3 id="infoTitle"></h3><div id="infoBody"></div>
+  <div class="center" style="margin-top:16px;"><button class="btn btn-gold" id="infoCta" onclick="closeModal('infoModal');openModal('passModal')" data-i18n="discover">Découvrir les Pass &amp; S'abonner</button></div></div></div>
+
+<div class="modal" id="coachPayModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('coachPayModal')">×</button>
+  <h3 data-i18n="step3">3. Confirmer et payer</h3>
+  <div class="field"><label data-i18n="formula">Séance (vous pouvez la changer)</label><select id="cpFormula" onchange="cpRefresh()"></select></div>
+  <div id="cpSummary" style="font-size:.9rem;margin-bottom:12px;"></div>
+  <div class="grid-2">
+    <div class="field"><label>Nom</label><input id="cpName"></div>
+    <div class="field"><label>E-mail</label><input id="cpEmail" type="email"></div>
+  </div>
+  <div class="field"><label>WhatsApp (pour le suivi)</label><input id="cpPhone" placeholder="+221..."></div>
+  <div class="field"><label data-i18n="payWith">Payer par</label><div class="pay-methods" id="cpMethods"></div></div>
+  <button class="btn btn-gold" style="width:100%;" onclick="cpPay()" data-i18n="payNow">Payer maintenant</button></div></div>
+
+<div class="modal" id="cartModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('cartModal')">×</button>
+  <h3 data-i18n="cart">Panier</h3><div id="cartBody"></div></div></div>
+
+<div class="modal" id="authModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('authModal')">×</button>
+  <h3 id="authTitle">Connexion</h3>
+  <div class="field"><label>Nom complet <small>(création de compte)</small></label><input id="auName"></div>
+  <div class="field"><label>E-mail</label><input id="auEmail" type="email" autocomplete="email"></div>
+  <div class="field"><label>Mot de passe (6 caractères min.)</label><input id="auPass" type="password" autocomplete="current-password"></div>
+  <div id="auErr" style="color:var(--danger);font-size:.88rem;margin-bottom:8px;"></div>
+  <div class="row"><button class="btn btn-gold" onclick="doLogin()">Se connecter</button><button class="btn btn-outline" onclick="doRegister()">Créer mon compte</button></div></div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box" style="max-width:360px;"><button class="modal-close" onclick="closeModal('adminModal')">×</button>
+  <h3>Accès</h3>
+  <div class="field"><label for="admEmail">E-mail</label><input id="admEmail" type="email" autocomplete="username"></div>
+  <div class="field"><label for="admPass">Mot de passe</label><input id="admPass" type="password" autocomplete="current-password"></div>
+  <button class="btn btn-gold" id="admBtn" style="width:100%;" onclick="adminCheck()">Se connecter</button><div id="admErr" style="color:var(--danger);margin-top:8px;font-size:.88rem;"></div></div></div>
+
+<div class="modal" id="withdrawModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('withdrawModal')">×</button>
+  <h3>💸 Demande de retrait / paiement anticipé</h3>
+  <p style="font-size:.9rem;margin-bottom:10px;">Solde disponible : <strong id="wdAvail"></strong></p>
+  <div class="field"><label>Montant (FCFA)</label><input id="wdAmount" type="number" min="1000"></div>
+  <div class="field"><label>Mode de paiement</label><select id="wdMethod" onchange="wdHint()"><option value="wave">Wave</option><option value="orange">Orange Money</option><option value="rib">RIB / IBAN</option></select></div>
+  <div class="field"><label id="wdLabel">Numéro Wave</label><input id="wdDetails"></div>
+  <button class="btn btn-gold" onclick="submitWithdraw()">Envoyer la demande</button></div></div>
+
+<div class="modal" id="askModal"><div class="modal-box"><button class="modal-close" onclick="askDone(null)">×</button>
+  <h3 id="askTitle"></h3><div class="field"><label id="askLabel"></label><input id="askInput"></div>
+  <button class="btn btn-gold" onclick="askDone(document.getElementById('askInput').value)">Valider</button></div></div>
+
+<div class="modal" id="contactModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('contactModal')">×</button>
+  <h3>Contact</h3><p data-i18n="contactText">Pour toute question, écrivez-nous à :</p>
+  <p class="center" style="margin:14px 0;"><a href="mailto:oceaneguides@gmail.com" style="font-size:1.1rem;font-weight:600;">oceaneguides@gmail.com</a></p></div></div>
+
+<div class="modal" id="quizModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('quizModal')">×</button><div id="quizBody"></div></div></div>
+<div class="modal" id="videoModal"><div class="modal-box wide"><button class="modal-close" onclick="closeVideo()">×</button><video id="founderVideo" controls playsinline preload="none" style="width:100%;border-radius:12px;" src=""></video></div></div>
+<div class="modal" id="textModal"><div class="modal-box"><button class="modal-close" onclick="closeModal('textModal')">×</button><h3 id="textTitle"></h3><div id="textBody" style="font-size:.92rem;"></div></div></div>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ================================================================
+   OCEANE GUIDES — Application interactive
+   ================================================================ */
+'use strict';
+
+/* ---------- CONFIG (à ajuster ici uniquement) ---------- */
+const CFG = {
+  supabaseUrl: 'https://rydbgukjilmjohxslnmk.supabase.co',
+  supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5ZGJndWtqaWxtam9oeHNsbm1rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NDA4OTksImV4cCI6MjExMTQxNjg5OX0.hmuiER_tp83mLULUTIeWTR-ydTgD5ukmEVCAOUAntxo',
+  site: 'https://oceanedeza.com',
+  waveBase: 'https://wave.com/pay?amount=',            // + montant FCFA
+  payWorker: 'https://workers.dev/pay/',                // + orange | paytech | card
+  whatsappOr: 'https://whatsapp.com',
+  whatsappDiamond: 'https://whatsapp.com',
+  email: 'oceaneguides@gmail.com',
+  eurRate: 655.957, usdRate: 602
+};
+
+/* ---------- UTILITAIRES ---------- */
+const $ = id => document.getElementById(id);
+const qsa = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const isEN = () => state.lang === 'en';
+const L = (fr, en) => (isEN() && en != null ? en : fr);
+
+const state = { lang: 'fr', cur: 'FCFA', highContrast: false, admin: false, adminViewAuthor: false, country: null };
+
+/* ---------- STOCKAGE LOCAL (avec repli mémoire) ---------- */
+const DEFAULTS = {
+  orders: [], notes: [], withdrawals: [], promos: [], users: [], session: null, posts: [], likes: {}, cart: [],
+  planning: null, live: { title: 'Direct du Dimanche', when: '', url: '', on: false }, episodes: null,
+  admWithdrawals: [], radar: [], honor: [], countries: {}, plan: 'decouverte', bookings: []
+};
+const DB = {};
+function dbLoad() {
+  Object.keys(DEFAULTS).forEach(k => {
+    let v; try { v = JSON.parse(localStorage.getItem('og_' + k)); } catch (e) { v = null; }
+    DB[k] = (v === null || v === undefined) ? JSON.parse(JSON.stringify(DEFAULTS[k])) : v;
+  });
+}
+function dbSave(k) { try { localStorage.setItem('og_' + k, JSON.stringify(DB[k])); } catch (e) {} if (typeof remoteHook === 'function') remoteHook(k); }
+function radar(msg) { DB.radar.unshift({ t: new Date().toISOString(), msg }); DB.radar = DB.radar.slice(0, 80); dbSave('radar'); }
+
+/* ---------- SUPABASE (silencieux, repli local) ---------- */
+let sb = null;
+function initSupabase() {
+  try { if (window.supabase && window.supabase.createClient && !sb) sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey); } catch (e) { sb = null; }
+}
+async function sbTry(fn) { try { if (!sb) return null; return await fn(sb); } catch (e) { return null; } }
+async function loadRemoteBooks() {
+  const r = await sbTry(c => c.from('oceane_books').select('*'));
+  if (r && Array.isArray(r.data) && r.data.length) {
+    const paras = x => String(x.content_fr || '').split(/\n\s*\n/).filter(Boolean);
+    const mapped = r.data.filter(x => !x.status || x.status === 'published').map(x => ({
+      id: String(x.id), title: x.title || x.titre, cat: x.category || x.cat || x.categorie || 'Livres',
+      price: Number(x.is_promo && x.promo_price ? x.promo_price : (x.price || x.prix || 0)), desc: x.summary || x.description || x.desc || '', authorId: 'oceane',
+      pages: [paras(x)[0] || x.summary || '', paras(x)[1] || ''], pdf: x.pdf_url || '', audio: x.audio_url || ''
+    })).filter(b => b.title && b.price >= 0);
+    if (mapped.length) { BOOKS = mapped; renderBooks(); }
+  }
+}
+/* ---------- SYNCHRO SUPABASE (voir supabase-setup.sql) ----------
+   Visiteurs : lisent planning / créneaux pris / direct, et créent commandes, réservations, retraits.
+   Admin : après le code, se connecte à Supabase Auth (e-mail CFG.email) pour lire et écrire le reste.
+   Sans connexion Supabase, tout continue de fonctionner en local. */
+let REMOTE_BOOKED = [];
+state.sbAdmin = false;
+const rowOrder = o => ({ id: o.id, type: o.type, amount: o.amount, email: o.email, name: o.name, status: o.status, payload: o });
+const rowNote = n => ({ id: n.id, order_id: n.orderId, date: n.date, time: n.time, status: n.status, email: n.email, payload: n });
+const rowWd = w => ({ id: w.id, author_id: w.authorId, amount: w.amount, status: w.status, payload: w });
+function syncOrder(o) { sbTry(c => c.from('oceane_site_orders').insert([rowOrder(o)])); }
+function syncWithdrawal(w) { sbTry(c => c.from('oceane_withdrawals').insert([rowWd(w)])); }
+// Réserve le créneau côté serveur (index unique). Renvoie false seulement si le créneau est déjà pris.
+async function syncNote(n) {
+  if (!sb) return true;
+  try { const r = await sb.from('oceane_notes').insert([rowNote(n)]); if (r.error && r.error.code === '23505') return false; } catch (e) {}
+  return true;
+}
+const rtimers = {};
+function remoteHook(k) { if (!state.sbAdmin || !['orders', 'notes', 'withdrawals', 'planning', 'live', 'episodes'].includes(k)) return; clearTimeout(rtimers[k]); rtimers[k] = setTimeout(() => pushRemote(k), 600); }
+async function pushRemote(k) {
+  if (!state.sbAdmin) return;
+  if (k === 'orders' && DB.orders.length) await sbTry(c => c.from('oceane_site_orders').upsert(DB.orders.map(rowOrder)));
+  if (k === 'notes' && DB.notes.length) await sbTry(c => c.from('oceane_notes').upsert(DB.notes.map(rowNote)));
+  if (k === 'withdrawals' && DB.withdrawals.length) await sbTry(c => c.from('oceane_withdrawals').upsert(DB.withdrawals.map(rowWd)));
+  if (k === 'live') await sbTry(c => c.from('oceane_live').upsert([{ id: 1, data: DB.live }]));
+  if (k === 'planning') {
+    const rows = Object.entries(DB.planning).map(([date, slots]) => ({ date, slots }));
+    if (rows.length) await sbTry(c => c.from('oceane_planning').upsert(rows));
+    const r = await sbTry(c => c.from('oceane_planning').select('date')), gone = r && r.data ? r.data.map(x => x.date).filter(d => !(d in DB.planning)) : [];
+    if (gone.length) await sbTry(c => c.from('oceane_planning').delete().in('date', gone));
+  }
+}
+async function pullPublic() {
+  const p = await sbTry(c => c.from('oceane_planning').select('date,slots'));
+  if (p && Array.isArray(p.data) && p.data.length && !state.sbAdmin) { const m = {}; p.data.forEach(r => { m[r.date] = r.slots || []; }); DB.planning = m; try { localStorage.setItem('og_planning', JSON.stringify(m)); } catch (e) {} }
+  const b = await sbTry(c => c.from('oceane_booked_slots').select('date,time')); if (b && Array.isArray(b.data) && !state.sbAdmin) REMOTE_BOOKED = b.data;
+  const l = await sbTry(c => c.from('oceane_live').select('data').eq('id', 1).maybeSingle()); if (l && l.data && l.data.data && !state.sbAdmin) DB.live = l.data.data;
+  renderAll();
+}
+const sRank = s => (s === 'pending' ? 0 : 1);
+function mergeRemote(local, rows, mk) {
+  (rows || []).forEach(r => {
+    const rem = Object.assign({}, r.payload || {}, mk(r)), i = local.findIndex(x => x.id === rem.id);
+    if (i < 0) local.push(rem); else if (sRank(rem.status) >= sRank(local[i].status)) local[i] = Object.assign({}, local[i], { status: rem.status });
+  });
+}
+// Connexion admin = compte Supabase Auth uniquement (e-mail + mot de passe). Renvoie true si réussie.
+async function adminSbLogin(email, pw) {
+  if (!sb || String(email).trim().toLowerCase() !== CFG.email) return false;
+  const res = await sbTry(c => c.auth.signInWithPassword({ email: CFG.email, password: pw }));
+  const ok = res && res.data && res.data.session && res.data.user && String(res.data.user.email).toLowerCase() === CFG.email;
+  if (!ok) { if (res && res.data && res.data.session) sbTry(c => c.auth.signOut()); return false; }
+  state.sbAdmin = true; REMOTE_BOOKED = [];
+  const [o, n, w, p, l] = await Promise.all(['oceane_site_orders', 'oceane_notes', 'oceane_withdrawals', 'oceane_planning', 'oceane_live'].map(t => sbTry(c => c.from(t).select('*'))));
+  mergeRemote(DB.orders, o && o.data, r => ({ id: r.id, status: r.status })); mergeRemote(DB.notes, n && n.data, r => ({ id: r.id, status: r.status })); mergeRemote(DB.withdrawals, w && w.data, r => ({ id: r.id, status: r.status }));
+  if (p && p.data && p.data.length) p.data.forEach(r => { if (!(r.date in DB.planning)) DB.planning[r.date] = r.slots || []; });
+  if (l && l.data && l.data[0] && l.data[0].data) DB.live = l.data[0].data;
+  ['orders', 'notes', 'withdrawals', 'planning', 'live'].forEach(k => { dbSave(k); });
+  return true;
+}
+
+/* ---------- DONNÉES ---------- */
+const COUNTRIES_RAW = 'dz:Algérie|ao:Angola|bj:Bénin|bw:Botswana|bf:Burkina Faso|bi:Burundi|cv:Cap-Vert|cm:Cameroun|cf:Centrafrique|td:Tchad|km:Comores|cg:Congo|cd:RD Congo|ci:Côte d\'Ivoire|dj:Djibouti|eg:Égypte|gq:Guinée équatoriale|er:Érythrée|sz:Eswatini|et:Éthiopie|ga:Gabon|gm:Gambie|gh:Ghana|gn:Guinée|gw:Guinée-Bissau|ke:Kenya|ls:Lesotho|lr:Libéria|ly:Libye|mg:Madagascar|mw:Malawi|ml:Mali|mr:Mauritanie|mu:Maurice|ma:Maroc|mz:Mozambique|na:Namibie|ne:Niger|ng:Nigéria|rw:Rwanda|st:Sao Tomé-et-Principe|sn:Sénégal|sc:Seychelles|sl:Sierra Leone|so:Somalie|za:Afrique du Sud|ss:Soudan du Sud|sd:Soudan|tz:Tanzanie|tg:Togo|tn:Tunisie|ug:Ouganda|zm:Zambie|zw:Zimbabwe|' +
+  'al:Albanie|ad:Andorre|at:Autriche|by:Biélorussie|be:Belgique|ba:Bosnie-Herzégovine|bg:Bulgarie|hr:Croatie|cy:Chypre|cz:Tchéquie|dk:Danemark|ee:Estonie|fi:Finlande|fr:France|de:Allemagne|gr:Grèce|hu:Hongrie|is:Islande|ie:Irlande|it:Italie|lv:Lettonie|li:Liechtenstein|lt:Lituanie|lu:Luxembourg|mt:Malte|md:Moldavie|mc:Monaco|me:Monténégro|nl:Pays-Bas|mk:Macédoine du Nord|no:Norvège|pl:Pologne|pt:Portugal|ro:Roumanie|ru:Russie|sm:Saint-Marin|rs:Serbie|sk:Slovaquie|si:Slovénie|es:Espagne|se:Suède|ch:Suisse|ua:Ukraine|gb:Royaume-Uni|va:Vatican|' +
+  'af:Afghanistan|am:Arménie|az:Azerbaïdjan|bh:Bahreïn|bd:Bangladesh|bt:Bhoutan|bn:Brunéi|kh:Cambodge|cn:Chine|ge:Géorgie|in:Inde|id:Indonésie|ir:Iran|iq:Irak|il:Israël|jp:Japon|jo:Jordanie|kz:Kazakhstan|kw:Koweït|kg:Kirghizistan|la:Laos|lb:Liban|my:Malaisie|mv:Maldives|mn:Mongolie|mm:Birmanie|np:Népal|kp:Corée du Nord|om:Oman|pk:Pakistan|ph:Philippines|qa:Qatar|sa:Arabie saoudite|sg:Singapour|kr:Corée du Sud|lk:Sri Lanka|sy:Syrie|tj:Tadjikistan|th:Thaïlande|tl:Timor oriental|tr:Turquie|tm:Turkménistan|ae:Émirats arabes unis|uz:Ouzbékistan|vn:Viêt Nam|ye:Yémen|ps:Palestine|' +
+  'ag:Antigua-et-Barbuda|ar:Argentine|bs:Bahamas|bb:Barbade|bz:Belize|bo:Bolivie|br:Brésil|ca:Canada|cl:Chili|co:Colombie|cr:Costa Rica|cu:Cuba|dm:Dominique|do:République dominicaine|ec:Équateur|sv:Salvador|gd:Grenade|gt:Guatemala|gy:Guyana|ht:Haïti|hn:Honduras|jm:Jamaïque|mx:Mexique|ni:Nicaragua|pa:Panama|py:Paraguay|pe:Pérou|kn:Saint-Christophe-et-Niévès|lc:Sainte-Lucie|vc:Saint-Vincent-et-les-Grenadines|sr:Suriname|tt:Trinité-et-Tobago|us:États-Unis|uy:Uruguay|ve:Venezuela|' +
+  'au:Australie|fj:Fidji|ki:Kiribati|mh:Îles Marshall|fm:Micronésie|nr:Nauru|nz:Nouvelle-Zélande|pw:Palaos|pg:Papouasie-Nouvelle-Guinée|ws:Samoa|sb:Îles Salomon|to:Tonga|tv:Tuvalu|vu:Vanuatu';
+const COUNTRIES = COUNTRIES_RAW.split('|').map(s => { const i = s.indexOf(':'); return { code: s.slice(0, i), name: s.slice(i + 1) }; });
+const CFA = ['sn','ci','ml','bf','bj','tg','ne','cm','ga','cg','cf','td','gq','gw'];
+const EURO = ['fr','de','it','es','pt','be','nl','lu','ie','at','fi','gr','mt','cy','sk','si','ee','lv','lt','hr','mc','sm','va','ad','me'];
+
+const NAV_LINKS = [
+  ['accueil','Accueil','Home'], ['bibliotheque','Bibliothèque','Library'], ['coloriage','Atelier Coloriage','Coloring Workshop'],
+  ['berceuses','Studio Berceuses Bébé','Baby Lullaby Studio'], ['accessibilite','Accessibilité','Accessibility'],
+  ['coaching','Séances Coaching Privées','Private Coaching Sessions'], ['podcast','Studio Podcast Royal','Royal Podcast Studio'],
+  ['tarifs','Tarifs & VIP','Pricing & VIP'], ['fondatrice','La Fondatrice','The Founder'], ['communaute','Communauté','Community'],
+  ['espace-client','Espace Client','Client Area'], ['espace-auteurs','Espace Auteurs','Author Area'], ['installer','Installer l\'application','Install the app']
+];
+
+const EN = {
+  slogan1:'Digital Editorial Excellence', slogan2:'E-books for young and old', cart:'Cart', navigation:'Navigation',
+  heroTag:'Digital Editorial Excellence — E-books for young and old',
+  heroText:'International digital publishing house founded by <strong>Oceane Deza Laguette</strong>. Discover our e-books, lullabies, coloring workshops, private coaching sessions and much more.',
+  exploreLib:'Explore the Library', seeCoaching:'Private Coaching Sessions', ribbon:'Where are you from? — 195 countries of the world',
+  navLib:'Library', libSub:'Real preview: description, 2 reading pages and audio',
+  navColor:'Coloring Workshop', colorSub:'Interactive coloring books to draw online and print', colorStudio:'🎨 Interactive coloring books',
+  printables:'Workshops to download and print (PDF)', quizTitle:'Challenge & Quiz', quizText:'Take the challenge: 5 questions, a score, and your name on the Golden Honor Board!',
+  quizBtn:'Start the Quiz', honor:'🏆 Golden Honor Board', navLull:'Baby Lullaby Studio',
+  lullSub:'10 real playable lullabies — 1st open to all, 5 in Gold, 10 in Diamond', nightTitle:'Dimmed Night Lights',
+  nightHint:'Tap a night light: full-screen dark display with a sleep timer.', navAcc:'Accessibility', accSub:'Adapt your reading experience',
+  contrast:'Contrast', voice:'Read aloud', navCoach:'Private Coaching Sessions', coachSub:'4 packages — tap a card to see exactly what it includes',
+  bookTitle:'Book a Private Coaching Session', bk1Label:'1. Describe your problem (required)', next:'Next →',
+  bk2Label:'2. Pick a day, then an available time (synced with the coach\'s schedule)', back:'← Back', toPay:'Continue to payment →',
+  navPod:'Royal Podcast Studio', live:'Sunday Live', adultPod:'Adult Podcasts', adultHint:'Reserved for Gold and Diamond members.',
+  navTarifs:'Pricing & VIP', tarifSub:'Monthly & Yearly (-20%) side by side — choose your Pass',
+  navFound:'The Founder', video:'▶ Oceane\'s video message',
+  f1:'<strong>Oceane Deza Laguette</strong> is the visionary founder of <strong>Oceane Guides</strong>, an international digital publishing house devoted to editorial excellence. Driven by a deep passion for sharing knowledge and the beauty of words, she has built a universe where every e-book, lullaby and coloring workshop tells a unique story.',
+  f2:'Through <strong>Oceane Guides</strong>, <strong>Oceane Deza Laguette</strong> works every day to make culture accessible to all, from the youngest to the oldest. Her commitment: offering content of impeccable quality, carefully designed and adapted to the needs of every family around the world.',
+  f3:'Today, <strong>Oceane Guides</strong> shines in 195 countries and keeps innovating with lullaby studios, creative workshops, private coaching sessions and many other editorial treasures. Join our community and discover French-style excellence.',
+  navComm:'Community', commText:'Share a word, a favorite read, some encouragement.', yourName:'Your first name', yourMsg:'Your message', publish:'Post',
+  navClient:'Client Area', clientGuest:'Log in or create your account to find your purchases and bookings.', login:'Log in / Create an account',
+  myPurchases:'My purchases', myBookings:'My coaching bookings', coachBlurb:'Book your session in 3 steps: your problem, a slot, payment.',
+  bookBtn:'Book a Private Coaching Session', logout:'Log out', navAuth:'Author Area',
+  authGuest:'Authors: log in to follow your sales, wallet and withdrawals.', navInstall:'Install the app',
+  installText:'Install OCEANE GUIDES on your device for quick access.', installBtn:'📲 Install now', legal:'Legal',
+  aiName:'Royal AI Advisor', top:'Back to top', aiPh:'Your question...', passTitle:'Discover the Passes & Subscribe',
+  passText:'Choose your Pass to unlock all our exclusive content.', discover:'Discover the Passes & Subscribe',
+  step3:'3. Confirm and pay', formula:'Session (you can change it)', payWith:'Pay with', payNow:'Pay now',
+  contactText:'For any question, write to us at:'
+};
+let T_FR = {};
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  qsa('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (!(k in T_FR)) T_FR[k] = el.innerHTML;
+    el.innerHTML = (isEN() && EN[k]) ? EN[k] : T_FR[k];
+  });
+  qsa('[data-i18n-ph]').forEach(el => { el.placeholder = isEN() ? 'Your question...' : 'Votre question...'; });
+}
+
+/* ---------- FORMAT PRIX ---------- */
+function fmt(fcfa) {
+  if (state.cur === 'EUR') return (fcfa / CFG.eurRate).toFixed(2).replace('.', ',') + ' €';
+  if (state.cur === 'USD') return (fcfa / CFG.usdRate).toFixed(2).replace('.', ',') + ' $';
+  return Math.round(fcfa).toLocaleString('fr-FR') + ' FCFA';
+}
+const fmtF = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+const dt = iso => { try { return new Date(iso).toLocaleString(isEN() ? 'en-GB' : 'fr-FR', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } };
+
+/* ---------- LIVRES (repli intégré, remplacés par oceane_books si disponible) ---------- */
+let BOOKS = [
+  { id: 'b1', title: 'Les Contes de la Sagesse', cat: 'Contes', price: 2500, authorId: 'oceane', desc: 'Un recueil de contes intemporels pour petits et grands.',
+    pages: ['Il était une fois, au bord d\'un grand fleuve, une vieille tortue que tous les animaux venaient consulter. « La sagesse, disait-elle, ne crie jamais : elle murmure, et il faut savoir se taire pour l\'entendre. »', 'Un matin, le jeune lièvre arriva essoufflé. « Comment gagner la course de la vie ? » La tortue sourit : « En ne courant pas contre les autres, mais vers ce qui te rend heureux. »'] },
+  { id: 'b2', title: 'L\'Art de la Bienveillance', cat: 'Développement', price: 3500, authorId: 'oceane', desc: 'Guide pratique pour cultiver la bienveillance au quotidien.',
+    pages: ['Chapitre 1 — Commencer par soi. La bienveillance n\'est pas un luxe : c\'est une hygiène de l\'esprit. Chaque matin, offrez-vous une phrase douce avant d\'ouvrir votre téléphone.', 'Exercice : notez trois gestes simples que vous pouvez offrir aujourd\'hui — un merci, une écoute, un sourire. Relisez-les le soir et observez ce qui a changé.'] },
+  { id: 'b3', title: 'Poèmes d\'Or', cat: 'Poésie', price: 1800, authorId: 'oceane', desc: 'Une collection de poèmes dorés pour l\'âme.',
+    pages: ['Le soleil pose ses doigts d\'or\nSur le front des jours tranquilles ;\nChaque aube est un nouveau trésor\nQue l\'on ouvre sans tour de clé.', 'Les mots sont des graines de lumière :\nOn les sème à voix basse,\nEt dans le jardin du cœur\nIls fleurissent en silence.'] },
+  { id: 'b4', title: 'Le Petit Explorateur', cat: 'Jeunesse', price: 1500, authorId: 'oceane', desc: 'Aventure interactive pour les jeunes lecteurs.',
+    pages: ['Léo ajusta son chapeau d\'explorateur et ouvrit sa carte au trésor. « Première étape : la forêt des murmures. » Son sac à dos tremblait de curiosité.', 'Au pied d\'un grand baobab, une petite voix l\'appela : « Je suis perdue ! » Léo sut alors que le vrai trésor, c\'est d\'aider les autres.'] },
+  { id: 'b5', title: 'Méditations Nocturnes', cat: 'Développement', price: 4200, authorId: 'oceane', desc: 'Des méditations guidées pour des nuits paisibles.',
+    pages: ['Allongez-vous. Laissez le poids de la journée s\'enfoncer dans le matelas. Inspirez sur quatre temps, retenez deux temps, expirez sur six. Recommencez, lentement.', 'Imaginez une lanterne dorée au creux de votre poitrine. À chaque souffle, elle éclaire un peu plus votre calme. Vous n\'avez rien à résoudre cette nuit.'] },
+  { id: 'b6', title: 'Les Secrets du Royaume', cat: 'Contes', price: 2800, authorId: 'oceane', desc: 'Plongez dans un royaume de mystères et de magie.',
+    pages: ['Dans le royaume d\'Orélia, chaque porte du château cachait un secret. La princesse Amara, elle, possédait la seule clé qui ne s\'ouvrait que par la bonté.', 'Elle poussa la dernière porte : derrière, pas de trésor, mais un jardin où chaque habitant du royaume avait planté un vœu. Le royaume était riche de ses rêves.'] }
+];
+
+const LULLABIES = [
+  { id: 1, title: 'Berceuse des Étoiles', tier: 'free', desc: 'La première berceuse, ouverte à tous.', src: '' },
+  { id: 2, title: 'Douce Nuit Dorée', tier: 'gold', desc: 'Une mélodie apaisante pour les tout-petits.', src: '' },
+  { id: 3, title: 'Le Chant des Anges', tier: 'gold', desc: 'Des voix célestes pour bercer bébé.', src: '' },
+  { id: 4, title: 'Rêves de Velours', tier: 'gold', desc: 'Un cocon musical pour un sommeil profond.', src: '' },
+  { id: 5, title: 'La Brise du Soir', tier: 'gold', desc: 'Le souffle doux du soir sur le berceau.', src: '' },
+  { id: 6, title: 'Étoile Filante', tier: 'diamond', desc: 'Une berceuse scintillante pour les rêveurs.', src: '' },
+  { id: 7, title: 'Lune de Miel', tier: 'diamond', desc: 'Une berceuse royale pour les nuits précieuses.', src: '' },
+  { id: 8, title: 'Nuages de Coton', tier: 'diamond', desc: 'Des nuages moelleux pour un sommeil léger.', src: '' },
+  { id: 9, title: 'Le Jardin des Songes', tier: 'diamond', desc: 'Un jardin enchanté pour bercer bébé.', src: '' },
+  { id: 10, title: 'Câlin de Maman', tier: 'diamond', desc: 'La plus tendre des berceuses.', src: '' }
+];
+
+const COACHING = [
+  { id: 'etincelle', n: 1, title: 'Séance Étincelle', titleEN: 'Spark Session', fcfa: 20000, eur: '30,50 €', usd: '33 $',
+    short: '1 séance unique (30 min) • Sans suivi • Réponse ciblée et déblocage immédiat sur un point précis.',
+    shortEN: '1 single session (30 min) • No follow-up • Targeted answer and immediate unblocking on one precise point.',
+    detail: 'Ce que comprend la séance : 1 séance unique de 30 minutes en visio. Aucun suivi après la séance. Idéale si vous avez un point précis à débloquer : vous repartez avec une réponse ciblée et une action immédiate.',
+    detailEN: 'What it includes: 1 single 30-minute video session. No follow-up afterwards. Ideal for one precise point to unblock: you leave with a targeted answer and an immediate action.' },
+  { id: 'clarte', n: 2, title: 'Séance Clarté & Élan', titleEN: 'Clarity & Momentum Session', fcfa: 40000, eur: '61 €', usd: '66,50 $',
+    short: 'Répartie sur 2 semaines (1 séance/semaine selon disponibilités) • Diagnostic approfondi et plan d\'action.',
+    shortEN: 'Spread over 2 weeks (1 session/week depending on availability) • In-depth diagnosis and action plan.',
+    detail: 'Ce que comprend la séance : 2 rendez-vous répartis sur 2 semaines (1 séance par semaine, selon les disponibilités). Semaine 1 : diagnostic approfondi de votre situation. Semaine 2 : plan d\'action concret et ajustements.',
+    detailEN: 'What it includes: 2 appointments over 2 weeks (1 per week, depending on availability). Week 1: in-depth diagnosis. Week 2: concrete action plan and adjustments.' },
+  { id: 'immersion', n: 3, title: 'Session Immersion Royale', titleEN: 'Royal Immersion Session', fcfa: 65000, eur: '99 €', usd: '108 $',
+    short: 'Répartie sur 3 semaines (1 rendez-vous/semaine selon disponibilités) + Suivi écrit WhatsApp pendant 7 jours.',
+    shortEN: 'Spread over 3 weeks (1 appointment/week depending on availability) + written WhatsApp follow-up for 7 days.',
+    detail: 'Ce que comprend la session : 3 rendez-vous répartis sur 3 semaines (1 par semaine, selon les disponibilités) + suivi écrit par WhatsApp pendant 7 jours pour garder le cap entre et après les séances.',
+    detailEN: 'What it includes: 3 appointments over 3 weeks (1 per week, depending on availability) + written WhatsApp follow-up for 7 days to keep you on track.' },
+  { id: 'prestige', n: 4, title: 'Programme Mentorat Prestige', titleEN: 'Prestige Mentoring Program', fcfa: 165000, eur: '251,50 €', usd: '274 $',
+    short: 'Répartie sur 4 semaines (4 séances sur 1 mois selon disponibilités) + Suivi écrit WhatsApp pendant 7 jours après la 4e séance.',
+    shortEN: 'Spread over 4 weeks (4 sessions in 1 month depending on availability) + written WhatsApp follow-up for 7 days after the 4th session.',
+    detail: 'Ce que comprend le programme : 4 séances sur 1 mois (selon les disponibilités) pour un accompagnement complet, puis un suivi écrit par WhatsApp pendant 7 jours après la 4e séance.',
+    detailEN: 'What it includes: 4 sessions over 1 month (depending on availability) for complete mentoring, then written WhatsApp follow-up for 7 days after the 4th session.' }
+];
+function coachPrice(c) { return state.cur === 'EUR' ? c.eur : state.cur === 'USD' ? c.usd : fmtF(c.fcfa); }
+
+const PASSES = [
+  { id: 'decouverte', title: 'Pass Découverte', m: 0, y: 0, features: ['1ère berceuse gratuite', '1 coloriage d\'essai'] },
+  { id: 'or', title: 'Pass Or Impérial', m: 20900, y: 209000, featured: true,
+    features: ['5 berceuses', 'Studio Podcast Royal Adultes', 'Lettre Privée du Dimanche', 'WhatsApp Or'], wa: CFG.whatsappOr },
+  { id: 'diamond', title: 'Pass Royal Diamond', m: 35900, y: 359000,
+    features: ['4 Profils Famille', '10 Berceuses', 'Veilleuse', 'Grande Lettre Royale', '6 Jeux du Vendredi', 'Conte Sur-Mesure', 'Voix Familiale', 'WhatsApp Diamond'], wa: CFG.whatsappDiamond }
+];
+const PASS_EN = { 'Pass Découverte': 'Discovery Pass', 'Pass Or Impérial': 'Imperial Gold Pass', 'Pass Royal Diamond': 'Royal Diamond Pass',
+  '1ère berceuse gratuite': '1st lullaby free', '1 coloriage d\'essai': '1 trial coloring page', '5 berceuses': '5 lullabies',
+  'Studio Podcast Royal Adultes': 'Royal Podcast Studio for Adults', 'Lettre Privée du Dimanche': 'Private Sunday Letter', 'WhatsApp Or': 'Gold WhatsApp',
+  '4 Profils Famille': '4 Family Profiles', '10 Berceuses': '10 Lullabies', 'Veilleuse': 'Night light', 'Grande Lettre Royale': 'Grand Royal Letter',
+  '6 Jeux du Vendredi': '6 Friday Games', 'Conte Sur-Mesure': 'Tailor-made Tale', 'Voix Familiale': 'Family Voice', 'WhatsApp Diamond': 'Diamond WhatsApp' };
+const pe = s => isEN() && PASS_EN[s] ? PASS_EN[s] : s;
+const planRank = { decouverte: 0, or: 1, diamond: 2 };
+const tierRank = { free: 0, gold: 1, diamond: 2 };
+function curPlan() { return DB.plan || 'decouverte'; }
+function lullUnlocked(l) {
+  if (l.tier === 'free') return true;
+  const idx = LULLABIES.indexOf(l) + 1;
+  if (curPlan() === 'diamond') return true;
+  if (curPlan() === 'or') return idx <= 5;
+  return false;
+}
+
+/* ---------- UI DE BASE ---------- */
+function showToast(msg) {
+  const t = $('toast'); t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(t._t); t._t = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 3000);
+}
+function scrollToSection(id) {
+  const el = $(id);
+  if (id === 'admin' && !state.admin) return;
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  closeDrawer();
+}
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+document.addEventListener('click', e => { if (e.target.classList && e.target.classList.contains('modal') && e.target.id !== 'askModal') e.target.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { qsa('.modal.open').forEach(m => m.classList.remove('open')); closeDrawer(); } });
+function infoModal(title, html, cta) { $('infoTitle').textContent = title; $('infoBody').innerHTML = html; $('infoCta').classList.toggle('hidden', !cta); openModal('infoModal'); }
+
+let askResolve = null;
+function ask(title, label, placeholder, def) {
+  return new Promise(res => {
+    askResolve = res; $('askTitle').textContent = title; $('askLabel').textContent = label;
+    const i = $('askInput'); i.placeholder = placeholder || ''; i.value = def || ''; openModal('askModal'); setTimeout(() => i.focus(), 60);
+  });
+}
+function askDone(v) { closeModal('askModal'); if (askResolve) { const r = askResolve; askResolve = null; r(v === null ? null : String(v).trim()); } }
+
+function buildNavigation() {
+  const d = $('drawerLinks'), f = $('footerNav'); d.innerHTML = ''; f.innerHTML = '';
+  NAV_LINKS.forEach(([id, fr, en]) => {
+    [d, f].forEach(ul => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + id; a.textContent = L(fr, en);
+      a.addEventListener('click', e => { e.preventDefault(); scrollToSection(id); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+  });
+}
+function closeDrawer() { $('drawer').classList.remove('open'); $('drawer').setAttribute('aria-hidden', 'true'); }
+$('navToggle').addEventListener('click', () => { $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); });
+$('drawerClose').addEventListener('click', closeDrawer);
+$('drawer').addEventListener('click', e => { if (e.target === $('drawer')) closeDrawer(); });
+
+qsa('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  qsa('.lang-btn').forEach(x => x.classList.toggle('active', x === b)); state.lang = b.dataset.lang; renderAll();
+}));
+qsa('.cur-btn').forEach(b => b.addEventListener('click', () => {
+  qsa('.cur-btn').forEach(x => x.classList.toggle('active', x === b)); state.cur = b.dataset.cur; renderAll();
+}));
+
+function createPetals() {
+  const c = $('petals'); c.innerHTML = '';
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div'); p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%'; p.style.animationDuration = (10 + Math.random() * 12) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's'; p.style.opacity = .25 + Math.random() * .4;
+    p.style.transform = 'scale(' + (.7 + Math.random() * .8) + ')'; c.appendChild(p);
+  }
+}
+function immersive(on) { document.body.classList.toggle('immersive', !!on); }
+
+function renderCountries() {
+  const sc = $('countryScroll'); sc.innerHTML = '';
+  const track = document.createElement('div'); track.className = 'country-track';
+  COUNTRIES.forEach(p => {
+    const pill = document.createElement('span'); pill.className = 'country-pill'; pill.dataset.code = p.code;
+    pill.innerHTML = `<img src="https://flagcdn.com/w20/${p.code}.png" alt="" style="width:20px;height:14px;border-radius:2px;margin-right:6px;vertical-align:middle;"> ${p.name}`;
+    pill.addEventListener('click', () => pickCountry(p));
+    track.appendChild(pill);
+  });
+  sc.appendChild(track);
+  const clone = track.cloneNode(true); clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('.country-pill').forEach(el => el.addEventListener('click', () => pickCountry(COUNTRIES.find(c => c.code === el.dataset.code))));
+  sc.appendChild(clone);
+}
+function pickCountry(p) {
+  state.country = p.code; DB.countries[p.code] = (DB.countries[p.code] || 0) + 1; dbSave('countries'); radar('Visiteur : ' + p.name);
+  const cur = CFA.includes(p.code) ? 'FCFA' : EURO.includes(p.code) ? 'EUR' : 'USD';
+  const btn = document.querySelector('.cur-btn[data-cur="' + cur + '"]'); if (btn) btn.click();
+  qsa('.country-pill').forEach(el => el.classList.toggle('sel', el.dataset.code === p.code));
+  showToast(L('Bienvenue depuis ' + p.name + ' — devise : ' + cur, 'Welcome from ' + p.name + ' — currency: ' + cur));
+}
+
+/* ================================================================
+   PDF (générateur intégré, sans bibliothèque)
+   ================================================================ */
+const GOLD = [.79, .64, .15], BORD = [.23, .09, .125], GREY = [.55, .55, .55], BLACK = [0, 0, 0];
+const WIN1252 = { '€': 0x80, '…': 0x85, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, 'œ': 0x9C, 'Œ': 0x8C, '✦': 42, '→': 62, '←': 60 };
+function pdfStr(s) {
+  let o = '';
+  for (const ch of String(s).replace(/[\r\n\t]/g, ' ')) {
+    let c = ch.charCodeAt(0);
+    if (WIN1252[ch] !== undefined) c = WIN1252[ch]; else if (c > 255) c = 63;
+    o += (c === 40 || c === 41 || c === 92) ? '\\' + String.fromCharCode(c) : String.fromCharCode(c);
+  }
+  return o;
+}
+const tw = (s, size) => String(s).length * size * 0.5;
+function wrapText(s, size, maxW) {
+  const out = [];
+  String(s).split('\n').forEach(par => {
+    let line = '';
+    par.split(/\s+/).forEach(w => {
+      const test = line ? line + ' ' + w : w;
+      if (tw(test, size) > maxW && line) { out.push(line); line = w; } else line = test;
+    });
+    out.push(line);
+  });
+  return out;
+}
+const rgb = c => c.map(v => v.toFixed(3)).join(' ');
+function makePDF(pages) {
+  const W = 595, H = 842, objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  const kids = pages.map((_, i) => (6 + i * 2) + ' 0 R').join(' ');
+  objs[2] = '<< /Type /Pages /Kids [' + kids + '] /Count ' + pages.length + ' >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>';
+  pages.forEach((ops, i) => {
+    let s = '';
+    ops.forEach(o => {
+      if (o.t === 'text') {
+        const size = o.s || 12, f = o.f || 1, w = tw(o.txt, size * (f === 2 ? 1.08 : 1));
+        let x = o.x; if (o.a === 'c') x -= w / 2; else if (o.a === 'r') x -= w;
+        s += `BT /F${f} ${size} Tf ${rgb(o.c || BORD)} rg ${x.toFixed(1)} ${(H - o.y).toFixed(1)} Td (${pdfStr(o.txt)}) Tj ET\n`;
+      } else if (o.t === 'rect') {
+        s += `${o.dash ? '[5 4] 0 d' : '[] 0 d'} ${o.lw || 1} w ${rgb(o.c || GOLD)} RG `;
+        if (o.fill) s += `${rgb(o.fill)} rg ${o.x} ${H - o.y - o.h} ${o.w} ${o.h} re B\n`; else s += `${o.x} ${H - o.y - o.h} ${o.w} ${o.h} re S\n`;
+      } else if (o.t === 'line') {
+        s += `${o.dash ? '[4 3] 0 d' : '[] 0 d'} ${o.lw || 1} w ${rgb(o.c || GREY)} RG ${o.x1} ${H - o.y1} m ${o.x2} ${H - o.y2} l S\n`;
+      }
+    });
+    objs[6 + i * 2] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${7 + i * 2} 0 R >>`;
+    objs[7 + i * 2] = `<< /Length ${s.length} >>\nstream\n${s}endstream`;
+  });
+  let out = '%PDF-1.4\n'; const offs = [];
+  for (let i = 1; i < objs.length; i++) { offs[i] = out.length; out += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = out.length;
+  out += `xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+  for (let i = 1; i < objs.length; i++) out += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  out += `trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return new Blob([bytes], { type: 'application/pdf' });
+}
+function saveBlob(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+const pdfFoot = ops => ops.push({ t: 'text', x: 297, y: 822, s: 9, txt: 'OCEANE GUIDES — oceanedeza.com — ' + CFG.email, a: 'c', c: GREY });
+
+function workshopPages(id, a1, a2) {
+  const P = []; let ops;
+  const T = (x, y, txt, s, o) => ops.push(Object.assign({ t: 'text', x, y, txt, s }, o || {}));
+  const R = (x, y, w, h, o) => ops.push(Object.assign({ t: 'rect', x, y, w, h }, o || {}));
+  const Ln = (x1, y1, x2, y2, o) => ops.push(Object.assign({ t: 'line', x1, y1, x2, y2 }, o || {}));
+  if (id === 1) { // Marque-pages
+    ops = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) {
+      const x = 30 + i * 138, y = 40 + r * 385;
+      R(x, y, 125, 360, { dash: true, lw: 1.5 }); R(x + 8, y + 8, 109, 344, { lw: .8 });
+      T(x + 62, y + 38, 'MARQUE-PAGE', 11, { a: 'c', f: 2 });
+      T(x + 62, y + 56, a1 || 'Mon livre préféré', 10, { a: 'c', f: 3, c: GOLD });
+      Ln(x + 20, y + 68, x + 105, y + 68, { c: GOLD });
+      T(x + 62, y + 190, 'À colorier', 10, { a: 'c', c: GREY });
+      for (let k = 0; k < 4; k++) R(x + 22 + k * 2, y + 110 + k * 2, 81 - k * 4, 160 - k * 4, { c: GREY, lw: .6 });
+      T(x + 62, y + 335, 'OCEANE GUIDES', 8, { a: 'c', f: 2, c: GOLD });
+    }
+    pdfFoot(ops); P.push(ops);
+  } else if (id === 2) { // Carte pensée douce
+    ops = [];
+    R(40, 40, 515, 360, { lw: 2 }); R(52, 52, 491, 336, { lw: .8 });
+    T(297, 120, 'Une pensée douce pour toi', 26, { a: 'c', f: 2 });
+    Ln(180, 135, 415, 135, { c: GOLD, lw: 1.5 });
+    wrapText(a1 || 'Que cette journée t\'apporte de la lumière, de la paix et de belles surprises.', 15, 400).forEach((l, i) => T(297, 190 + i * 24, l, 15, { a: 'c', f: 3 }));
+    T(500, 350, a2 ? 'Avec tendresse, ' + a2 : 'Avec tendresse', 13, { a: 'r', f: 3, c: GOLD });
+    T(297, 430, '✂ Pliez ici ✂', 9, { a: 'c', c: GREY }); Ln(40, 440, 555, 440, { dash: true });
+    R(40, 460, 515, 340, { lw: 2 }); T(297, 500, 'Décore ta carte à ta façon !', 16, { a: 'c', f: 2 });
+    for (let k = 0; k < 5; k++) R(70 + k * 10, 520 + k * 10, 455 - k * 20, 250 - k * 20, { c: GREY, lw: .6, dash: true });
+    pdfFoot(ops); P.push(ops);
+  } else if (id === 3) { // Capsule temporelle
+    ops = []; R(30, 30, 535, 770, { lw: 2.5 });
+    T(297, 85, 'CAPSULE TEMPORELLE', 26, { a: 'c', f: 2 }); T(297, 108, 'Écris aujourd\'hui, ouvre demain', 13, { a: 'c', f: 3, c: GOLD });
+    const f = ['Je m\'appelle :', 'Date d\'aujourd\'hui :', 'À ouvrir le :', 'Ce que j\'aime en ce moment :', 'Mon plus beau souvenir de cette année :', 'Mon rêve pour l\'avenir :', 'Un message pour moi dans le futur :'];
+    f.forEach((q, i) => { const y = 160 + i * 88; T(60, y, q, 12, { f: 2 }); Ln(60, y + 24, 535, y + 24); Ln(60, y + 48, 535, y + 48); });
+    pdfFoot(ops); P.push(ops);
+  } else if (id === 4) { // Carnet de citations
+    for (let p = 0; p < 2; p++) {
+      ops = []; T(297, 60, 'CARNET DE CITATIONS', 22, { a: 'c', f: 2 }); T(297, 80, 'Page ' + (p + 1), 10, { a: 'c', c: GREY });
+      for (let i = 0; i < 5; i++) { const y = 105 + i * 140; R(45, y, 505, 125, { lw: 1.2 });
+        T(60, y + 24, 'Citation :', 11, { f: 2 }); Ln(60, y + 52, 535, y + 52); Ln(60, y + 76, 535, y + 76);
+        T(60, y + 106, 'Auteur / Source :', 10, { f: 3, c: GOLD }); Ln(160, y + 108, 535, y + 108); }
+      pdfFoot(ops); P.push(ops);
+    }
+  } else if (id === 5) { // Ex-libris
+    ops = []; T(297, 40, 'EX-LIBRIS — à découper et coller dans vos livres', 11, { a: 'c', c: GREY });
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
+      const x = 40 + c * 260, y = 60 + r * 185;
+      R(x, y, 250, 170, { dash: true, lw: 1.2 }); R(x + 8, y + 8, 234, 154, { lw: 1.6 });
+      T(x + 125, y + 50, 'EX-LIBRIS', 22, { a: 'c', f: 2 }); Ln(x + 55, y + 62, x + 195, y + 62, { c: GOLD, lw: 1.5 });
+      T(x + 125, y + 90, 'Ce livre appartient à', 12, { a: 'c', f: 3 });
+      if (a1) T(x + 125, y + 125, a1, 18, { a: 'c', f: 2, c: GOLD }); else Ln(x + 40, y + 130, x + 210, y + 130);
+      T(x + 125, y + 152, 'OCEANE GUIDES', 7, { a: 'c', c: GREY });
+    }
+    pdfFoot(ops); P.push(ops);
+  } else if (id === 6) { // Diplôme
+    ops = []; R(25, 25, 545, 790, { lw: 4 }); R(38, 38, 519, 764, { lw: 1.2 });
+    T(297, 150, 'OCEANE GUIDES', 14, { a: 'c', f: 2, c: GOLD });
+    T(297, 230, 'DIPLÔME', 46, { a: 'c', f: 2 }); T(297, 270, 'D\'EXCELLENCE', 26, { a: 'c', f: 2, c: GOLD });
+    Ln(150, 295, 445, 295, { c: GOLD, lw: 2 });
+    T(297, 370, 'décerné avec fierté à', 16, { a: 'c', f: 3 });
+    T(297, 430, a1 || '..............................', 34, { a: 'c', f: 2 });
+    Ln(120, 445, 475, 445, { c: GOLD });
+    wrapText(a2 || 'pour son courage, sa créativité et sa persévérance', 16, 380).forEach((l, i) => T(297, 500 + i * 24, l, 16, { a: 'c', f: 3 }));
+    T(120, 700, new Date().toLocaleDateString('fr-FR'), 12, { f: 2 }); Ln(100, 690, 220, 690);
+    T(475, 700, 'Oceane Deza Laguette', 13, { a: 'c', f: 3 }); Ln(400, 690, 545, 690); T(475, 718, 'Fondatrice', 9, { a: 'c', c: GREY });
+    pdfFoot(ops); P.push(ops);
+  }
+  return P;
+}
+const WORKSHOPS = [
+  { id: 1, fr: 'Marque-Page', en: 'Bookmark', dfr: '8 marque-pages à colorier et découper.', den: '8 bookmarks to color and cut out.', q: ['Titre du livre', 'Titre du livre (facultatif)'] },
+  { id: 2, fr: 'Carte Pensée Douce', en: 'Gentle Thought Card', dfr: 'Une carte à personnaliser et offrir.', den: 'A card to personalize and give.', q: ['Votre message', 'Votre message pour la carte'], q2: ['Signature', 'Votre prénom'] },
+  { id: 3, fr: 'Capsule Temporelle', en: 'Time Capsule', dfr: 'Gravez vos souvenirs pour l\'avenir.', den: 'Capture memories for the future.' },
+  { id: 4, fr: 'Carnet de Citations', en: 'Quote Notebook', dfr: 'Collectionnez vos citations préférées.', den: 'Collect your favorite quotes.' },
+  { id: 5, fr: 'Ex-Libris', en: 'Bookplates', dfr: '8 ex-libris à coller dans vos livres.', den: '8 bookplates to stick in your books.', q: ['Votre nom', 'Votre nom (facultatif)'] },
+  { id: 6, fr: 'Diplômes', en: 'Diplomas', dfr: 'Un diplôme personnalisé pour toute occasion.', den: 'A personalized diploma for any occasion.', q: ['Nom du lauréat', 'Nom de la personne'], q2: ['Motif', 'Pour quelle raison ? (ex. : bravo pour tes efforts)'] }
+];
+function renderWorkshops() {
+  const g = $('workshopsGrid'); g.innerHTML = '';
+  WORKSHOPS.forEach(w => {
+    const c = document.createElement('div'); c.className = 'workshop-card';
+    c.innerHTML = `<div style="font-size:2rem;">📄</div><h4>${esc(L(w.fr, w.en))}</h4><p style="font-size:.84rem;">${esc(L(w.dfr, w.den))}</p>
+      <button class="btn btn-outline btn-sm" data-w="${w.id}">${L('Télécharger le PDF', 'Download PDF')}</button>`;
+    c.querySelector('button').addEventListener('click', () => downloadWorkshop(w.id)); g.appendChild(c);
+  });
+}
+async function downloadWorkshop(id) {
+  const w = WORKSHOPS.find(x => x.id === id); let a1 = '', a2 = '';
+  if (w.q) { a1 = await ask(L(w.fr, w.en), w.q[1], '', ''); if (a1 === null) return; }
+  if (w.q2) { a2 = await ask(L(w.fr, w.en), w.q2[1], '', ''); if (a2 === null) return; }
+  saveBlob(makePDF(workshopPages(id, a1, a2)), 'oceane-guides-' + w.fr.toLowerCase().replace(/[^a-z]+/g, '-') + '.pdf');
+  showToast(L('PDF prêt — ouvrez-le pour imprimer.', 'PDF ready — open it to print.'));
+}
+
+/* ================================================================
+   LECTURE VOCALE
+   ================================================================ */
+function speak(text) {
+  if (!('speechSynthesis' in window)) { showToast(L('Lecture vocale non disponible sur cet appareil.', 'Read-aloud is not available on this device.')); return false; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = isEN() ? 'en-US' : 'fr-FR'; u.rate = .95; speechSynthesis.speak(u); return true;
+}
+function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
+
+/* ================================================================
+   BERCEUSES — boîte à musique synthétisée (WebAudio)
+   ================================================================ */
+const MB = { ctx: null, timer: null, id: null, el: null };
+const MB_BASE = [0, -2, 2, -5, 3, -3, 5, -7, 0, 2], MB_SC = [0, 2, 4, 7, 9, 12, 14, 16];
+function mbSeq(id) {
+  let s = id * 7919 + 13; const r = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const seq = []; let i = 3 + (id % 3);
+  for (let k = 0; k < 24; k++) { const step = [-2, -1, -1, 0, 1, 1, 2][Math.floor(r() * 7)]; i = Math.max(0, Math.min(MB_SC.length - 1, i + step)); if (k > 20) i = Math.max(0, i - 1); seq.push(i); }
+  return seq;
+}
+function mbNote(freq, accent) {
+  const c = MB.ctx, t = c.currentTime;
+  [[1, .18], [2, .05]].forEach(([m, v]) => {
+    const o = c.createOscillator(), g = c.createGain(); o.type = m === 1 ? 'sine' : 'triangle'; o.frequency.value = freq * m;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (accent ? 1.35 : 1), t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.7);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 1.8);
+  });
+}
+function stopLull() {
+  clearInterval(MB.timer); MB.timer = null; if (MB.el) { MB.el.pause(); MB.el = null; } MB.id = null;
+  qsa('.lullaby-card').forEach(c => { c.classList.remove('playing'); const b = c.querySelector('[data-play]'); if (b) b.textContent = '▶ ' + L('Écouter', 'Play'); });
+  const np = $('nightPlay'); if (np) np.textContent = '♪ ' + L('Berceuse', 'Lullaby');
+}
+function playLull(id) {
+  const l = LULLABIES.find(x => x.id === id); if (!l) return;
+  if (!lullUnlocked(l)) { lullInfo(id); return; }
+  if (MB.id === id) { stopLull(); return; }
+  stopLull(); MB.id = id;
+  if (l.src) { MB.el = new Audio(l.src); MB.el.loop = true; MB.el.play().catch(() => {}); }
+  else {
+    try { MB.ctx = MB.ctx || new (window.AudioContext || window.webkitAudioContext)(); MB.ctx.resume(); } catch (e) { showToast(L('Audio indisponible sur cet appareil.', 'Audio unavailable on this device.')); MB.id = null; return; }
+    const seq = mbSeq(id), base = MB_BASE[(id - 1) % 10], tempo = 520 + (id % 4) * 70; let k = 0;
+    const tick = () => { mbNote(261.63 * Math.pow(2, (MB_SC[seq[k % seq.length]] + base) / 12), k % 3 === 0); k++; };
+    tick(); MB.timer = setInterval(tick, tempo);
+  }
+  const card = document.querySelector('.lullaby-card[data-id="' + id + '"]');
+  if (card) { card.classList.add('playing'); card.querySelector('[data-play]').textContent = '⏸ ' + L('Pause', 'Pause'); }
+  const np = $('nightPlay'); if (np && $('nightOverlay').classList.contains('on')) np.textContent = '⏸ ' + L('Berceuse', 'Lullaby');
+}
+function lullInfo(id) {
+  const l = LULLABIES.find(x => x.id === id), ok = lullUnlocked(l);
+  const tier = l.tier === 'free' ? L('ouverte à tous', 'open to everyone') : l.tier === 'gold' ? L('incluse dans le Pass Or Impérial et le Pass Royal Diamond', 'included in the Imperial Gold and Royal Diamond Pass') : L('incluse dans le Pass Royal Diamond', 'included in the Royal Diamond Pass');
+  infoModal('#' + l.id + ' — ' + l.title, `<p>${esc(l.desc)}</p><p style="margin-top:8px;">${L('Cette berceuse est', 'This lullaby is')} <strong>${tier}</strong>.</p>`, !ok);
+}
+function renderLullabies() {
+  const g = $('lullabiesGrid'); g.innerHTML = '';
+  LULLABIES.forEach(l => {
+    const ok = lullUnlocked(l), cls = l.tier === 'free' ? 'tag-free' : l.tier === 'gold' ? 'tag-gold' : 'tag-diamond';
+    const lab = l.tier === 'free' ? L('GRATUIT', 'FREE') : l.tier === 'gold' ? L('OR', 'GOLD') : 'DIAMOND';
+    const c = document.createElement('div'); c.className = 'lullaby-card' + (ok ? '' : ' locked'); c.dataset.id = l.id;
+    c.innerHTML = `<span class="lullaby-tag ${cls}">${lab}</span><h4>${l.id}. ${esc(l.title)}</h4><p style="font-size:.8rem;">${esc(l.desc)}</p>
+      <div class="row"><button class="btn ${ok ? 'btn-gold' : 'btn-outline'} btn-sm" data-play>${ok ? '▶ ' + L('Écouter', 'Play') : '🔒 ' + L('Débloquer', 'Unlock')}</button>
+      <button class="btn btn-outline btn-sm" data-info>ℹ️</button></div>`;
+    c.querySelector('[data-play]').addEventListener('click', () => playLull(l.id));
+    c.querySelector('[data-info]').addEventListener('click', () => lullInfo(l.id));
+    g.appendChild(c);
+  });
+  if (MB.id) { const c = document.querySelector('.lullaby-card[data-id="' + MB.id + '"]'); if (c) { c.classList.add('playing'); c.querySelector('[data-play]').textContent = '⏸ ' + L('Pause', 'Pause'); } }
+}
+
+/* ---------- VEILLEUSES ---------- */
+let nightTO = null;
+const NL = { 1: 'Bleu Nuit', 2: 'Velours Nocturne', 3: 'Ambre Tamisé' };
+function nightOn(n, bg) {
+  const o = $('nightOverlay'); o.style.background = bg; o.classList.add('on'); o.style.opacity = '1';
+  $('nightName').textContent = n + '. ' + NL[n] + ' — ' + bg; immersive(true); radar('Veilleuse ' + NL[n]);
+  $('nightTimer').onchange = armNight; armNight();
+}
+function armNight() {
+  clearTimeout(nightTO); const m = parseInt($('nightTimer').value, 10);
+  if (m > 0) nightTO = setTimeout(() => { stopLull(); $('nightOverlay').style.background = '#000'; $('nightName').textContent = ''; document.querySelector('#nightOverlay .moon').style.opacity = .15; }, m * 60000);
+}
+function nightPlayToggle() { const l = LULLABIES.find(x => lullUnlocked(x)); playLull(MB.id ? MB.id : l.id); }
+function nightOff() { clearTimeout(nightTO); $('nightOverlay').classList.remove('on'); document.querySelector('#nightOverlay .moon').style.opacity = ''; immersive(false); }
+qsa('.nightlight').forEach(el => {
+  const go = () => nightOn(parseInt(el.dataset.nl, 10), el.dataset.bg);
+  el.addEventListener('click', go); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+
+/* ================================================================
+   STUDIO DE COLORIAGE
+   ================================================================ */
+const TPLS = [['mandala', '🌸', 'Mandala'], ['flower', '🌼', 'Fleur'], ['star', '⭐', 'Étoile'], ['house', '🏠', 'Maison'], ['fish', '🐠', 'Poisson'], ['butterfly', '🦋', 'Papillon'], ['heart', '💛', 'Cœur'], ['blank', '✏️', 'Dessin libre']];
+const TPL_EN = { Mandala: 'Mandala', Fleur: 'Flower', 'Étoile': 'Star', Maison: 'House', Poisson: 'Fish', Papillon: 'Butterfly', 'Cœur': 'Heart', 'Dessin libre': 'Free drawing' };
+const PALETTE = ['#E8C96A', '#C9A227', '#B23A48', '#E86A8A', '#F4A261', '#F2D16B', '#2E7D5B', '#7BC67B', '#2A9DB5', '#4A6FD8', '#7A4BB5', '#C98BD8', '#8B5A2B', '#3B1820', '#8E8E8E', '#FFFFFF'];
+const CS = { tpl: 'mandala', tool: 'fill', color: PALETTE[0], undo: [], drawing: false, last: null };
+function renderTplGrid() {
+  const g = $('tplGrid'); g.innerHTML = '';
+  TPLS.forEach(([id, ic, nm]) => { const b = document.createElement('button'); b.className = 'tpl'; b.innerHTML = `<span>${ic}</span>${esc(L(nm, TPL_EN[nm]))}`; b.addEventListener('click', () => openStudio(id)); g.appendChild(b); });
+}
+function drawTpl(ctx, n) {
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 800, 800); ctx.strokeStyle = '#222'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const C = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); };
+  const E = (x, y, rx, ry, rot) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot || 0, 0, 7); ctx.stroke(); };
+  const P = pts => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.stroke(); };
+  const Ln = (a, b, c, d) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+  const star = (cx, cy, ro, ri) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? ri : ro; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } P(p); return p; };
+  const heart = (cx, cy, s) => { ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.lineWidth = 5 / s; ctx.beginPath(); ctx.moveTo(0, 250); ctx.bezierCurveTo(-300, 30, -250, -280, 0, -150); ctx.bezierCurveTo(250, -280, 300, 30, 0, 250); ctx.stroke(); ctx.restore(); };
+  if (n === 'mandala') {
+    [40, 95, 160, 230, 300, 360].forEach(r => C(400, 400, r));
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; E(400 + Math.cos(a) * 127, 400 + Math.sin(a) * 127, 28, 20, a); E(400 + Math.cos(a) * 265, 400 + Math.sin(a) * 265, 24, 24, 0); }
+    for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; E(400 + Math.cos(a) * 195, 400 + Math.sin(a) * 195, 28, 11, a); C(400 + Math.cos(a) * 330, 400 + Math.sin(a) * 330, 16); }
+  } else if (n === 'flower') {
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; E(400 + Math.cos(a) * 125, 330 + Math.sin(a) * 125, 72, 38, a); }
+    C(400, 330, 55); C(400, 330, 28);
+    ctx.beginPath(); ctx.moveTo(388, 530); ctx.bezierCurveTo(370, 620, 430, 700, 390, 780); ctx.moveTo(412, 530); ctx.bezierCurveTo(395, 620, 455, 700, 414, 780); ctx.stroke();
+    E(320, 650, 62, 26, -.5); E(485, 600, 62, 26, .5); Ln(0, 780, 800, 780); C(90, 90, 40); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; Ln(90 + Math.cos(a) * 52, 90 + Math.sin(a) * 52, 90 + Math.cos(a) * 80, 90 + Math.sin(a) * 80); }
+  } else if (n === 'star') {
+    const p = star(400, 410, 300, 125); for (let i = 0; i < 10; i += 2) Ln(400, 410, p[i][0], p[i][1]); C(400, 410, 38);
+    star(110, 110, 50, 22); star(690, 130, 40, 18); star(110, 700, 40, 18); star(690, 690, 50, 22);
+  } else if (n === 'house') {
+    ctx.strokeRect(230, 400, 340, 300); P([[200, 400], [400, 230], [600, 400]]);
+    ctx.beginPath(); ctx.moveTo(480, 298); ctx.lineTo(480, 270); ctx.lineTo(530, 270); ctx.lineTo(530, 340); ctx.stroke();
+    ctx.strokeRect(360, 540, 80, 160); C(425, 625, 5); ctx.strokeRect(260, 450, 80, 80); Ln(300, 450, 300, 530); Ln(260, 490, 340, 490);
+    ctx.strokeRect(460, 450, 80, 80); Ln(500, 450, 500, 530); Ln(460, 490, 540, 490);
+    C(110, 110, 50); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; Ln(110 + Math.cos(a) * 62, 110 + Math.sin(a) * 62, 110 + Math.cos(a) * 92, 110 + Math.sin(a) * 92); }
+    Ln(0, 700, 800, 700); E(620, 130, 85, 34); E(670, 105, 50, 28);
+  } else if (n === 'fish') {
+    E(380, 400, 230, 140); P([[610, 400], [740, 290], [740, 510]]); C(250, 360, 24); C(250, 360, 8); P([[330, 265], [400, 175], [470, 272]]);
+    [60, 105].forEach(r => { ctx.beginPath(); ctx.arc(470, 400, r, Math.PI / 2, Math.PI * 1.5); ctx.stroke(); });
+    ctx.beginPath(); ctx.arc(310, 400, 110, -.7, .7); ctx.stroke(); ctx.beginPath(); ctx.arc(160, 430, 40, .3, 1.3); ctx.stroke();
+    C(130, 250, 18); C(100, 190, 12); C(150, 140, 22); E(160, 740, 60, 24); E(400, 750, 80, 28); E(640, 740, 55, 22);
+  } else if (n === 'butterfly') {
+    E(290, 310, 140, 95, -.55); E(510, 310, 140, 95, .55); E(310, 500, 100, 75, .5); E(490, 500, 100, 75, -.5); E(400, 400, 150, 26, Math.PI / 2);
+    ctx.beginPath(); ctx.moveTo(392, 255); ctx.quadraticCurveTo(370, 170, 320, 140); ctx.moveTo(408, 255); ctx.quadraticCurveTo(430, 170, 480, 140); ctx.stroke(); C(320, 140, 10); C(480, 140, 10);
+    C(250, 290, 30); C(550, 290, 30); C(305, 500, 22); C(495, 500, 22); C(330, 350, 14); C(470, 350, 14);
+  } else if (n === 'heart') {
+    heart(400, 450, 1.05); heart(400, 440, .62); heart(150, 150, .25); heart(650, 150, .25); heart(140, 680, .2); heart(660, 690, .2);
+  }
+}
+function openStudio(tpl) {
+  CS.tpl = tpl; CS.undo = []; const cv = $('colorCanvas'), ctx = cv.getContext('2d'); drawTpl(ctx, tpl);
+  const nm = TPLS.find(t => t[0] === tpl)[2]; $('studioTitle').textContent = '🎨 ' + L(nm, TPL_EN[nm]);
+  const pal = $('palette'); pal.innerHTML = '';
+  PALETTE.forEach(c => { const b = document.createElement('button'); b.className = 'swatch' + (c === CS.color ? ' sel' : ''); b.style.background = c; b.setAttribute('aria-label', c);
+    b.addEventListener('click', () => { CS.color = c; qsa('.swatch').forEach(x => x.classList.toggle('sel', x === b)); }); pal.appendChild(b); });
+  const cu = document.createElement('input'); cu.type = 'color'; cu.value = '#C9A227'; cu.title = 'Couleur libre'; cu.style.cssText = 'width:34px;height:34px;border:none;background:none;';
+  cu.addEventListener('input', () => { CS.color = cu.value; qsa('.swatch').forEach(x => x.classList.remove('sel')); }); pal.appendChild(cu);
+  setTool(tpl === 'blank' ? 'brush' : 'fill'); $('colorStudio').classList.add('open'); immersive(true); radar('Coloriage : ' + nm);
+}
+function closeStudio() { $('colorStudio').classList.remove('open'); immersive(false); }
+function setTool(t) { CS.tool = t; qsa('[data-tool]').forEach(b => b.classList.toggle('active', b.dataset.tool === t)); }
+function colorPush() { const ctx = $('colorCanvas').getContext('2d'); CS.undo.push(ctx.getImageData(0, 0, 800, 800)); if (CS.undo.length > 12) CS.undo.shift(); }
+function colorUndo() { const s = CS.undo.pop(); if (s) $('colorCanvas').getContext('2d').putImageData(s, 0, 0); }
+function colorReset() { CS.undo = []; drawTpl($('colorCanvas').getContext('2d'), CS.tpl); }
+function colorSave() { $('colorCanvas').toBlob(b => saveBlob(b, 'coloriage-oceane-guides.png')); }
+function colorPrint() {
+  const url = $('colorCanvas').toDataURL('image/png'), w = window.open('', '_blank');
+  if (!w) { colorSave(); showToast(L('Image enregistrée : ouvrez-la pour l\'imprimer.', 'Image saved: open it to print.')); return; }
+  w.document.write('<title>OCEANE GUIDES</title><body style="margin:0;text-align:center"><img src="' + url + '" style="max-width:100%;max-height:100vh"><script>onload=function(){print()}<\/script></body>'); w.document.close();
+}
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function floodFill(sx, sy, hex) {
+  const cv = $('colorCanvas'), ctx = cv.getContext('2d'), img = ctx.getImageData(0, 0, 800, 800), d = img.data, W = 800, H = 800;
+  const i0 = (sy * W + sx) * 4, tr = d[i0], tg = d[i0 + 1], tb = d[i0 + 2], [fr, fg, fb] = hexRgb(hex);
+  if (tr + tg + tb < 240) return false;                 // on ne remplit pas un trait
+  if (Math.abs(tr - fr) + Math.abs(tg - fg) + Math.abs(tb - fb) < 6) return false;
+  const match = i => Math.abs(d[i] - tr) < 90 && Math.abs(d[i + 1] - tg) < 90 && Math.abs(d[i + 2] - tb) < 90 && (d[i] + d[i + 1] + d[i + 2]) > 330;
+  const seen = new Uint8Array(W * H), stack = [[sx, sy]];
+  while (stack.length) {
+    let [x, y] = stack.pop(); let p = y * W + x;
+    while (x >= 0 && !seen[p] && match(p * 4)) { x--; p--; } x++; p++;
+    let up = false, dn = false;
+    while (x < W && !seen[p] && match(p * 4)) {
+      seen[p] = 1; const i = p * 4; d[i] = fr; d[i + 1] = fg; d[i + 2] = fb; d[i + 3] = 255;
+      if (y > 0) { const q = p - W, m = !seen[q] && match(q * 4); if (m && !up) { stack.push([x, y - 1]); up = true; } else if (!m) up = false; }
+      if (y < H - 1) { const q = p + W, m = !seen[q] && match(q * 4); if (m && !dn) { stack.push([x, y + 1]); dn = true; } else if (!m) dn = false; }
+      x++; p++;
+    }
+  }
+  ctx.putImageData(img, 0, 0); return true;
+}
+(function initCanvasEvents() {
+  const cv = $('colorCanvas'), ctx = cv.getContext('2d');
+  const pos = e => { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(799, Math.round((e.clientX - r.left) * 800 / r.width))), Math.max(0, Math.min(799, Math.round((e.clientY - r.top) * 800 / r.height)))]; };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); const [x, y] = pos(e); colorPush();
+    if (CS.tool === 'fill') { if (!floodFill(x, y, CS.color)) CS.undo.pop(); return; }
+    CS.drawing = true; CS.last = [x, y]; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    ctx.fillStyle = CS.tool === 'eraser' ? '#fff' : CS.color; ctx.beginPath(); ctx.arc(x, y, $('brushSize').value / 2, 0, 7); ctx.fill();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!CS.drawing) return; const [x, y] = pos(e);
+    ctx.strokeStyle = CS.tool === 'eraser' ? '#fff' : CS.color; ctx.lineWidth = $('brushSize').value; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(CS.last[0], CS.last[1]); ctx.lineTo(x, y); ctx.stroke(); CS.last = [x, y];
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { CS.drawing = false; }));
+})();
+
+/* ================================================================
+   LISEUSE
+   ================================================================ */
+const RD = { book: null, page: 0, size: 1.15 };
+function openReader(bookId) {
+  const b = BOOKS.find(x => x.id === bookId); if (!b) return; RD.book = b; RD.page = 0; closeModal('bookModal');
+  $('readerTitle').textContent = '📖 ' + b.title; $('readerStudio').classList.add('open'); immersive(true); renderReader(); radar('Lecture : ' + b.title);
+}
+function renderReader() {
+  const b = RD.book, el = $('readerPage'), n = b.pdf ? 1 : b.pages.length;
+  if (b.pdf) el.innerHTML = `<iframe src="${esc(b.pdf)}" style="width:100%;height:68vh;border:0"></iframe>`;
+  else {
+    el.style.fontSize = RD.size + 'rem';
+    el.innerHTML = `<h3>${esc(b.title)}</h3><div style="white-space:pre-wrap;">${esc(b.pages[RD.page] || '')}</div>` +
+      (RD.page === n - 1 ? `<div class="center" style="margin-top:20px;"><p class="hint">${L('Fin de l\'aperçu gratuit.', 'End of the free preview.')}</p><button class="btn btn-gold btn-sm" onclick="addToCart('${esc(b.id)}');closeReader();openCart()">${L('Acheter le livre complet', 'Buy the full book')} — ${fmt(b.price)}</button></div>` : '');
+  }
+  $('readerNum').textContent = L('Page ', 'Page ') + (RD.page + 1) + ' / ' + n;
+}
+function readerGo(d) { const n = RD.book.pdf ? 1 : RD.book.pages.length; RD.page = Math.max(0, Math.min(n - 1, RD.page + d)); stopSpeak(); renderReader(); }
+function readerFont(d) { RD.size = Math.max(.9, Math.min(2, RD.size + d * .15)); renderReader(); }
+function readerSpeak() { if (speechSynthesis.speaking) { stopSpeak(); return; } speak((RD.book.pages[RD.page] || RD.book.desc)); }
+function closeReader() { stopSpeak(); $('readerStudio').classList.remove('open'); immersive(false); }
+
+/* ================================================================
+   ACCESSIBILITÉ
+   ================================================================ */
+qsa('.access-bar [data-access]').forEach(b => b.addEventListener('click', () => {
+  qsa('.access-bar [data-access]').forEach(x => x.classList.toggle('active', x === b));
+  document.documentElement.style.fontSize = (parseInt(b.dataset.access, 10) / 100 * 16) + 'px';
+}));
+$('contrastBtn').addEventListener('click', function () { state.highContrast = !state.highContrast; document.body.classList.toggle('high-contrast', state.highContrast); this.classList.toggle('active', state.highContrast); });
+$('speakBtn').addEventListener('click', function () {
+  if ('speechSynthesis' in window && speechSynthesis.speaking) { stopSpeak(); this.classList.remove('active'); return; }
+  let txt = (window.getSelection() + '').trim();
+  if (!txt) {
+    const secs = qsa('section[id]:not(.hidden)'); let best = secs[0];
+    secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < window.innerHeight * .5 && r.bottom > 80) best = s; });
+    txt = best ? best.innerText : document.body.innerText;
+  }
+  if (speak(txt.slice(0, 2500))) this.classList.add('active');
+});
+
+/* ================================================================
+   BIBLIOTHÈQUE
+   ================================================================ */
+const authorName = id => id === 'oceane' ? 'Oceane Deza Laguette' : ((DB.users.find(u => u.id === id) || {}).name || 'Auteur');
+const getLiked = () => { try { return JSON.parse(localStorage.getItem('og_liked') || '[]'); } catch (e) { return []; } };
+let bookFilter = 'all';
+function renderBooks() {
+  const f = $('filters'); f.innerHTML = '';
+  const cats = ['all', ...new Set(BOOKS.map(b => b.cat))];
+  cats.forEach(c => {
+    const b = document.createElement('button'); b.className = 'filter-btn' + (c === bookFilter ? ' active' : ''); b.textContent = c === 'all' ? L('Tous', 'All') : c;
+    b.addEventListener('click', () => { bookFilter = c; renderBooks(); }); f.appendChild(b);
+  });
+  const g = $('booksGrid'); g.innerHTML = ''; const liked = getLiked();
+  BOOKS.filter(b => bookFilter === 'all' || b.cat === bookFilter).forEach(b => {
+    const c = document.createElement('div'); c.className = 'book-card';
+    c.innerHTML = `<div class="book-cover">${esc(b.title)}<button class="like-btn ${liked.includes(b.id) ? 'on' : ''}" data-like aria-label="J'aime">♥ ${DB.likes[b.id] || 0}</button></div>
+      <div class="book-body"><h4>${esc(b.title)}</h4><div style="font-size:.78rem;color:var(--gold-dark);">${esc(authorName(b.authorId))} · ${esc(b.cat)}</div>
+      <div class="price">${fmt(b.price)}</div><div style="font-size:.84rem;">${esc(b.desc)}</div>
+      <div class="row" style="margin-top:auto;padding-top:8px;"><button class="btn btn-outline btn-sm" data-prev>${L('Aperçu', 'Preview')}</button><button class="btn btn-gold btn-sm" data-add>${L('Ajouter au panier', 'Add to cart')}</button></div></div>`;
+    c.querySelector('[data-like]').addEventListener('click', () => likeBook(b.id));
+    c.querySelector('[data-prev]').addEventListener('click', () => openBook(b.id));
+    c.querySelector('[data-add]').addEventListener('click', () => addToCart(b.id));
+    g.appendChild(c);
+  });
+}
+function likeBook(id) {
+  const liked = getLiked(), i = liked.indexOf(id);
+  if (i >= 0) { liked.splice(i, 1); DB.likes[id] = Math.max(0, (DB.likes[id] || 1) - 1); } else { liked.push(id); DB.likes[id] = (DB.likes[id] || 0) + 1; }
+  try { localStorage.setItem('og_liked', JSON.stringify(liked)); } catch (e) {} dbSave('likes'); renderBooks();
+}
+let bookAudioOn = false;
+function openBook(id) {
+  const b = BOOKS.find(x => x.id === id); if (!b) return; stopSpeak(); bookAudioOn = false;
+  const pages = b.pdf ? `<iframe src="${esc(b.pdf)}" style="width:100%;height:340px;border:0;margin:12px 0"></iframe>` :
+    `<div class="preview-pages">${b.pages.slice(0, 2).map((p, i) => `<div class="pdf-page"><div style="white-space:pre-wrap;">${esc(p)}</div><small>— ${i + 1} —</small></div>`).join('')}</div>`;
+  $('bookModalBody').innerHTML = `<h3>${esc(b.title)}</h3><div style="font-size:.85rem;color:var(--gold-dark);">${esc(authorName(b.authorId))} · ${esc(b.cat)} · <strong>${fmt(b.price)}</strong></div>
+    <p style="margin-top:8px;"><strong>${L('Descriptif', 'Description')} :</strong> ${esc(b.desc)}</p>${pages}
+    <div class="row"><button class="btn btn-outline btn-sm" id="bkAudio">🔊 ${L('Audio de l\'extrait', 'Excerpt audio')}</button>
+    <button class="btn btn-outline btn-sm" onclick="openReader('${esc(b.id)}')">📖 ${L('Ouvrir dans la liseuse', 'Open in reader')}</button>
+    <button class="btn btn-gold btn-sm" onclick="addToCart('${esc(b.id)}');closeModal('bookModal');openCart()">${L('Ajouter au panier', 'Add to cart')}</button></div>`;
+  $('bkAudio').addEventListener('click', () => {
+    if (bookAudioOn || (window.speechSynthesis && speechSynthesis.speaking)) { stopSpeak(); bookAudioOn = false; return; }
+    bookAudioOn = speak(b.title + '. ' + b.desc + ' ' + b.pages.join(' '));
+  });
+  openModal('bookModal'); radar('Aperçu : ' + b.title);
+}
+document.getElementById('bookModal').addEventListener('click', e => { if (e.target.id === 'bookModal') stopSpeak(); });
+
+/* ================================================================
+   COMMANDES, PANIER, PAIEMENT
+   ================================================================ */
+const METHODS = [['wave', 'Wave'], ['orange', 'Orange Money'], ['paytech', 'PayTech'], ['card', 'Carte bancaire']];
+const emailOk = s => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
+function payUrl(o, m) {
+  const ret = encodeURIComponent(CFG.site + '/?paid=' + o.id);
+  return m === 'wave' ? CFG.waveBase + o.amount + '&ref=' + o.id + '&return=' + ret : CFG.payWorker + m + '?amount=' + o.amount + '&ref=' + o.id + '&return=' + ret;
+}
+function startPayment(o, m) {
+  const url = payUrl(o, m); let w = null; try { w = window.open(url, '_blank'); } catch (e) {}
+  if (w) { try { w.opener = null; } catch (e) {} showToast(L('Redirection vers le paiement…', 'Redirecting to payment…')); }
+  else infoModal(L('Finaliser le paiement', 'Complete payment'), `<p>${L('Cliquez pour ouvrir la page de paiement sécurisée :', 'Click to open the secure payment page:')}</p><p class="center" style="margin:14px 0;"><a class="btn btn-gold" href="${esc(url)}" target="_blank" rel="noopener">${L('Payer', 'Pay')} ${fmtF(o.amount)}</a></p>`, false);
+}
+function createOrder(o) {
+  const order = Object.assign({ id: uid('OG'), status: 'pending', date: new Date().toISOString() }, o);
+  DB.orders.push(order); dbSave('orders'); syncOrder(order); radar('Commande ' + order.type + ' — ' + fmtF(order.amount) + ' (en attente)'); return order;
+}
+function markPaid(id, byAdmin) {
+  const o = DB.orders.find(x => x.id === id); if (!o || o.status === 'paid') return;
+  o.status = 'paid'; o.paidAt = new Date().toISOString(); dbSave('orders');
+  DB.notes.forEach(n => { if (n.orderId === id) n.status = 'paid'; }); dbSave('notes');
+  if (o.type === 'pass' && !byAdmin) { if (planRank[o.plan] > planRank[curPlan()]) DB.plan = o.plan; dbSave('plan'); }
+  radar('Paiement confirmé — ' + fmtF(o.amount));
+  renderAll();
+}
+function handleReturn() {
+  const m = /[?&]paid=([^&]+)/.exec(location.search); if (!m) return;
+  const id = decodeURIComponent(m[1]); try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (DB.orders.find(x => x.id === id)) { markPaid(id, false); infoModal(L('Merci !', 'Thank you!'), `<p>${L('Votre paiement a bien été reçu. Merci pour votre confiance.', 'Your payment has been received. Thank you for your trust.')}</p>`, false); }
+}
+function addToCart(id) {
+  if (!DB.cart.includes(id)) DB.cart.push(id); dbSave('cart'); updateCartCount(); const b = BOOKS.find(x => x.id === id);
+  showToast(L('« ' + (b ? b.title : '') + ' » ajouté au panier', '“' + (b ? b.title : '') + '” added to cart')); radar('Panier : ' + (b ? b.title : id));
+}
+function updateCartCount() { $('cartCount').textContent = DB.cart.length; }
+$('cartBtn').addEventListener('click', () => openCart());
+
+let CHK = null;
+function openCart() { openCheckout({ type: 'book' }); }
+function openCheckout(spec) {
+  CHK = spec;
+  if (spec.type === 'book') {
+    spec.lines = DB.cart.map(id => BOOKS.find(b => b.id === id)).filter(Boolean).map(b => ({ bookId: b.id, label: b.title, fcfa: b.price, authorId: b.authorId }));
+    if (!spec.lines.length) { $('cartBody').innerHTML = `<p class="center" style="margin:16px 0;">${L('Votre panier est vide.', 'Your cart is empty.')}</p><div class="center"><button class="btn btn-gold" onclick="closeModal('cartModal');scrollToSection('bibliotheque')">${L('Voir la Bibliothèque', 'Browse the Library')}</button></div>`; openModal('cartModal'); return; }
+  }
+  const u = DB.session || {}; spec.promo = spec.promo || null;
+  $('cartBody').innerHTML = `<div id="chkLines"></div>
+    ${spec.type === 'book' ? `<div class="field" style="margin-top:10px;"><label>${L('Code promo', 'Promo code')}</label><div class="row"><input id="chkPromo" style="flex:1" placeholder="AUTEUR20"><button class="btn btn-outline btn-sm" onclick="applyPromo()">${L('Appliquer', 'Apply')}</button></div></div>` : ''}
+    <div class="grid-2"><div class="field"><label>${L('Nom', 'Name')}</label><input id="chkName" value="${esc(u.name || '')}"></div><div class="field"><label>E-mail</label><input id="chkEmail" type="email" value="${esc(u.email || '')}"></div></div>
+    <div class="field"><label>${L('Payer par', 'Pay with')}</label><div class="pay-methods">${METHODS.map((m, i) => `<label><input type="radio" name="chkM" value="${m[0]}" ${i ? '' : 'checked'}>${m[1]}</label>`).join('')}</div></div>
+    <button class="btn btn-gold" style="width:100%;" onclick="payCheckout()">${L('Payer maintenant', 'Pay now')}</button>`;
+  renderChkLines(); openModal('cartModal');
+}
+function chkTotals() {
+  let total = 0; const lines = CHK.lines.map(l => { let f = l.fcfa; if (CHK.promo && l.authorId && l.authorId === CHK.promo.authorId) f = Math.round(f * (100 - CHK.promo.pct) / 100); total += f; return Object.assign({}, l, { paid: f }); });
+  return { lines, total };
+}
+function renderChkLines() {
+  const { lines, total } = chkTotals();
+  $('chkLines').innerHTML = lines.map((l, i) => `<div class="stat-row"><span>${esc(l.label)}</span><span><strong>${fmt(l.paid)}</strong>${CHK.type === 'book' ? ` <button onclick="cartRemove('${esc(l.bookId)}')" aria-label="Retirer" style="color:var(--danger);font-size:1.1rem;">🗑</button>` : ''}</span></div>`).join('') +
+    `<div class="stat-row" style="font-size:1.05rem;"><span>Total</span><strong>${fmt(total)}</strong></div>` + (CHK.promo ? `<p class="hint">${L('Code', 'Code')} ${esc(CHK.promo.code)} −${CHK.promo.pct} %</p>` : '');
+}
+function cartRemove(id) { DB.cart = DB.cart.filter(x => x !== id); dbSave('cart'); updateCartCount(); openCheckout({ type: 'book', promo: CHK && CHK.promo }); }
+function applyPromo() {
+  const code = $('chkPromo').value.trim().toUpperCase(), p = DB.promos.find(x => x.code === code);
+  if (!p) { showToast(L('Code promo invalide.', 'Invalid promo code.')); return; }
+  CHK.promo = p; renderChkLines(); showToast(L('Code appliqué : −' + p.pct + ' %', 'Code applied: −' + p.pct + '%'));
+}
+function payCheckout() {
+  const name = $('chkName').value.trim(), email = $('chkEmail').value.trim(), m = (document.querySelector('input[name="chkM"]:checked') || {}).value || 'wave';
+  if (!name || !emailOk(email)) { showToast(L('Indiquez votre nom et un e-mail valide.', 'Please enter your name and a valid e-mail.')); return; }
+  const { lines, total } = chkTotals();
+  const o = createOrder({ type: CHK.type, items: lines.map(l => ({ bookId: l.bookId, title: l.label, price: l.paid, authorId: l.authorId })), amount: total, name, email, method: m, promo: CHK.promo ? CHK.promo.code : '', plan: CHK.plan, period: CHK.period, label: CHK.label });
+  if (CHK.promo) { CHK.promo.uses = (CHK.promo.uses || 0) + 1; dbSave('promos'); }
+  if (CHK.type === 'book') { DB.cart = []; dbSave('cart'); updateCartCount(); }
+  closeModal('cartModal'); closeModal('passModal'); startPayment(o, m); renderAll();
+}
+
+/* ================================================================
+   TARIFS
+   ================================================================ */
+function passCardHTML(p) {
+  const feats = p.features.map(f => `<li>${esc(pe(f))}</li>`).join('');
+  const wa = p.wa ? `<p class="center" style="margin:6px 0;"><a href="${p.wa}" target="_blank" rel="noopener">💬 ${L('Rejoindre le groupe', 'Join the group')} ${p.id === 'or' ? 'WhatsApp Or' : 'WhatsApp Diamond'}</a></p>` : '';
+  const cur = curPlan() === p.id ? `<span class="chip">✓ ${L('Votre Pass', 'Your Pass')}</span>` : '';
+  const body = p.m === 0 ?
+    `<div class="price-opt" style="margin:12px 0;"><b>0 FCFA</b><span>${L('Gratuit pour toujours', 'Free forever')}</span><button class="btn btn-outline" data-pass="${p.id}" data-per="m">${L('Commencer gratuitement', 'Start free')}</button></div>` :
+    `<div class="price-duo"><div class="price-opt"><span>${L('Mensuel', 'Monthly')}</span><b>${fmt(p.m)}</b><span>${L('/mois', '/month')}</span><button class="btn btn-gold" data-pass="${p.id}" data-per="m">${L('Choisir', 'Choose')}</button></div>
+    <div class="price-opt" style="background:#FBEFC7;"><span>${L('Annuel -20 %', 'Yearly -20%')}</span><b>${fmt(p.y)}</b><span>${L('/an', '/year')}</span><button class="btn btn-gold" data-pass="${p.id}" data-per="y">${L('Choisir', 'Choose')}</button></div></div>`;
+  return `${p.featured ? `<span class="badge">${L('RECOMMANDÉ', 'RECOMMENDED')}</span>` : ''}<h3>${esc(pe(p.title))}</h3><div class="center">${cur}</div>${body}<ul class="price-features">${feats}</ul>${wa}`;
+}
+function renderPricing() {
+  [$('pricingGrid'), $('modalPricing')].forEach(g => {
+    g.innerHTML = '';
+    PASSES.forEach(p => {
+      const c = document.createElement('div'); c.className = 'price-card' + (p.featured ? ' featured' : ''); c.innerHTML = passCardHTML(p);
+      c.querySelectorAll('[data-pass]').forEach(b => b.addEventListener('click', () => choosePass(b.dataset.pass, b.dataset.per))); g.appendChild(c);
+    });
+  });
+}
+function choosePass(id, per) {
+  const p = PASSES.find(x => x.id === id); if (!p) return;
+  if (p.m === 0) { showToast(L('Pass Découverte actif : profitez de votre berceuse et de votre coloriage d\'essai !', 'Discovery Pass active: enjoy your lullaby and trial coloring!')); closeModal('passModal'); return; }
+  const amt = per === 'y' ? p.y : p.m;
+  openCheckout({ type: 'pass', plan: id, period: per, label: p.title + ' — ' + (per === 'y' ? L('annuel', 'yearly') : L('mensuel', 'monthly')), lines: [{ label: pe(p.title) + ' — ' + (per === 'y' ? L('annuel', 'yearly') : L('mensuel', 'monthly')), fcfa: amt }] });
+}
+
+/* ================================================================
+   COMPTES (Supabase Auth + repli local fluide)
+   ================================================================ */
+let authCtx = 'client';
+async function sha(s) {
+  try { if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('og|' + s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); } } catch (e) {}
+  let h = 5381; for (const ch of 'og|' + s) h = ((h << 5) + h + ch.charCodeAt(0)) | 0; return 'x' + h;
+}
+function openAuth(ctx) { authCtx = ctx; $('authTitle').textContent = ctx === 'author' ? L('Espace Auteurs — Connexion', 'Author Area — Log in') : L('Espace Client — Connexion', 'Client Area — Log in'); $('auErr').textContent = ''; openModal('authModal'); }
+function authErr(m) { $('auErr').textContent = m; }
+function setSession(u) { DB.session = { id: u.id, email: u.email, name: u.name }; dbSave('session'); closeModal('authModal'); radar('Connexion : ' + u.name); renderAll(); showToast(L('Bienvenue, ' + u.name + ' !', 'Welcome, ' + u.name + '!')); scrollToSection(authCtx === 'author' ? 'espace-auteurs' : 'espace-client'); }
+async function doRegister() {
+  const name = $('auName').value.trim(), email = $('auEmail').value.trim().toLowerCase(), pass = $('auPass').value;
+  if (!name) return authErr(L('Indiquez votre nom.', 'Please enter your name.'));
+  if (!emailOk(email)) return authErr(L('E-mail invalide.', 'Invalid e-mail.'));
+  if (pass.length < 6) return authErr(L('Mot de passe : 6 caractères minimum.', 'Password: 6 characters minimum.'));
+  if (DB.users.find(u => u.email === email)) return authErr(L('Cet e-mail a déjà un compte : connectez-vous.', 'This e-mail already has an account: please log in.'));
+  sbTry(c => c.auth.signUp({ email, password: pass, options: { data: { name } } }));
+  const u = { id: uid('U'), name, email, hash: await sha(pass), createdAt: new Date().toISOString() }; DB.users.push(u); dbSave('users'); setSession(u);
+}
+async function doLogin() {
+  const email = $('auEmail').value.trim().toLowerCase(), pass = $('auPass').value;
+  if (!emailOk(email) || !pass) return authErr(L('Saisissez votre e-mail et votre mot de passe.', 'Enter your e-mail and password.'));
+  let u = DB.users.find(x => x.email === email);
+  const h = await sha(pass);
+  if (u && u.hash === h) return setSession(u);
+  const r = await sbTry(c => c.auth.signInWithPassword({ email, password: pass }));
+  if (r && r.data && r.data.user) {
+    if (!u) { u = { id: uid('U'), name: (r.data.user.user_metadata && r.data.user.user_metadata.name) || email.split('@')[0], email, hash: h, createdAt: new Date().toISOString() }; DB.users.push(u); dbSave('users'); }
+    return setSession(u);
+  }
+  authErr(u ? L('E-mail ou mot de passe incorrect.', 'Incorrect e-mail or password.') : L('Aucun compte avec cet e-mail : cliquez sur « Créer mon compte ».', 'No account with this e-mail: click “Create my account”.'));
+}
+function logout() { sbTry(c => c.auth.signOut()); DB.session = null; dbSave('session'); renderAll(); showToast(L('Vous êtes déconnecté(e).', 'You are logged out.')); }
+
+function renderClient() {
+  const s = DB.session; $('clientGuest').classList.toggle('hidden', !!s); $('clientBox').classList.toggle('hidden', !s); if (!s) return;
+  $('clientWelcome').textContent = L('Bonjour ' + s.name + ' ✨', 'Hello ' + s.name + ' ✨');
+  const mine = DB.orders.filter(o => o.email && o.email.toLowerCase() === s.email);
+  $('clientOrders').innerHTML = mine.length ? mine.slice().reverse().map(o => {
+    const reads = o.status === 'paid' && o.type === 'book' ? o.items.map(i => `<button class="btn btn-outline btn-sm" onclick="openReader('${esc(i.bookId)}')">📖 ${esc(i.title)}</button>`).join(' ') : '';
+    return `<div class="stat-row"><span>${esc(o.label || (o.type === 'book' ? o.items.map(i => i.title).join(', ') : 'Coaching'))}<br><small>${dt(o.date)}</small></span><span><strong>${fmtF(o.amount)}</strong> <span class="tag-status ${o.status === 'paid' ? 'st-paid' : 'st-pending'}">${o.status === 'paid' ? L('payé', 'paid') : L('en attente', 'pending')}</span></span>${reads ? `<div style="width:100%">${reads}</div>` : ''}</div>`;
+  }).join('') : L('Aucun achat pour le moment.', 'No purchases yet.');
+  const nb = DB.notes.filter(n => n.email && n.email.toLowerCase() === s.email);
+  $('clientBookings').innerHTML = nb.length ? nb.slice().reverse().map(n => `<div class="stat-row"><span>${esc(n.formula)}<br><small>${esc(n.date)} ${esc(n.time)}</small></span><span class="tag-status ${n.status === 'paid' ? 'st-paid' : 'st-pending'}">${n.status === 'paid' ? L('payé', 'paid') : L('en attente', 'pending')}</span></div>`).join('') : L('Aucune réservation.', 'No bookings.');
+}
+
+/* ================================================================
+   COACHING — cartes, planning, réservation en 3 étapes
+   ================================================================ */
+const BK = { problem: '', formula: 'etincelle', date: null, time: null };
+const SLOTS = ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'];
+const CAL = { bk: null, adm: null };
+const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function planInit() {
+  if (DB.planning) return; const p = {}, d = new Date();
+  for (let i = 0; i < 75; i++) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i); if (x.getDay() > 0 && x.getDay() < 6) p[isoD(x)] = SLOTS.slice(); }
+  DB.planning = p; dbSave('planning');
+}
+const booked = (date, time) => DB.notes.some(n => n.date === date && n.time === time && n.status !== 'cancelled') || REMOTE_BOOKED.some(b => b.date === date && b.time === time);
+function freeSlots(date) {
+  const now = new Date(), today = isoD(now);
+  return (DB.planning[date] || []).slice().sort().filter(t => !booked(date, t) && (date > today || (date === today && parseInt(t, 10) > now.getHours())));
+}
+function renderCoaching() {
+  const g = $('coachingGrid'); g.innerHTML = '';
+  COACHING.forEach(c => {
+    const el = document.createElement('div'); el.className = 'coach-card'; el.tabIndex = 0;
+    el.innerHTML = `<h3>${c.n}. ${esc(L(c.title, c.titleEN))}</h3><div class="coach-price">${coachPrice(c)}</div><div style="font-size:.76rem;color:var(--gold-dark);">${c.fcfa.toLocaleString('fr-FR')} FCFA · ${c.eur} · ${c.usd}</div>
+      <div class="coach-short">${esc(L(c.short, c.shortEN))}</div><div class="coach-detail">${esc(L(c.detail, c.detailEN))}</div>
+      <button class="btn btn-gold btn-sm" data-book>${L('Réserver cette séance', 'Book this session')}</button>`;
+    el.addEventListener('click', e => { if (e.target.closest('[data-book]')) return; el.classList.toggle('open'); });
+    el.querySelector('[data-book]').addEventListener('click', () => { BK.formula = c.id; scrollToSection('reservation'); showToast(L('Séance choisie : ' + c.title, 'Selected: ' + c.titleEN)); });
+    g.appendChild(el);
+  });
+}
+function renderBkSteps(cur) {
+  const n = [L('1. Votre problème', '1. Your problem'), L('2. Calendrier', '2. Calendar'), L('3. Paiement', '3. Payment')];
+  $('bkSteps').innerHTML = n.map((t, i) => `<span class="step-dot ${i + 1 === cur ? 'on' : i + 1 < cur ? 'done' : ''}">${t}</span>`).join('');
+}
+function bkGo(s) {
+  if (s === 1) { $('bk1').classList.remove('hidden'); $('bk2').classList.add('hidden'); renderBkSteps(1); return; }
+  if (s === 2 || s === 3) {
+    const pr = $('bkProblem').value.trim();
+    if (pr.length < 10) { showToast(L('Décrivez votre problème en quelques phrases (obligatoire).', 'Please describe your problem in a few sentences (required).')); $('bkProblem').focus(); return; }
+    BK.problem = pr;
+  }
+  if (s === 2) { $('bk1').classList.add('hidden'); $('bk2').classList.remove('hidden'); renderBkSteps(2); const n = new Date(); CAL.bk = CAL.bk || { y: n.getFullYear(), m: n.getMonth() }; renderCal('bk'); renderSlotsBk(); }
+  if (s === 3) {
+    if (!BK.date || !BK.time) { showToast(L('Choisissez un jour puis un horaire.', 'Pick a day and a time.')); return; }
+    renderBkSteps(3); openCoachPay();
+  }
+}
+function calMove(w, d) {
+  const n = new Date(), c = CAL[w] || { y: n.getFullYear(), m: n.getMonth() }; let m = c.m + d, y = c.y; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+  if (w === 'bk' && (y < n.getFullYear() || (y === n.getFullYear() && m < n.getMonth()))) return;
+  CAL[w] = { y, m }; renderCal(w);
+}
+let ADM_DATE = null;
+function renderCal(w) {
+  const n = new Date(), c = CAL[w] || (CAL[w] = { y: n.getFullYear(), m: n.getMonth() }), cont = $(w + 'Cal'); if (!cont) return; cont.innerHTML = '';
+  const first = new Date(c.y, c.m, 1);
+  $(w + 'Month').textContent = first.toLocaleDateString(isEN() ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric' });
+  (isEN() ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']).forEach(d => { const e = document.createElement('div'); e.className = 'cal-cell head'; e.textContent = d; cont.appendChild(e); });
+  for (let i = 0; i < (first.getDay() + 6) % 7; i++) { const e = document.createElement('div'); e.className = 'cal-cell empty'; cont.appendChild(e); }
+  const dim = new Date(c.y, c.m + 1, 0).getDate(), today = isoD(n);
+  for (let d = 1; d <= dim; d++) {
+    const iso = c.y + '-' + String(c.m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), e = document.createElement('div'), past = iso < today; e.textContent = d;
+    if (w === 'bk') {
+      const ok = !past && freeSlots(iso).length > 0; e.className = 'cal-cell ' + (ok ? 'available' : 'disabled') + (BK.date === iso ? ' selected' : '');
+      if (ok) e.addEventListener('click', () => { BK.date = iso; BK.time = null; renderCal('bk'); renderSlotsBk(); });
+    } else {
+      const open = (DB.planning[iso] || []).length > 0; e.className = 'cal-cell ' + (past ? 'disabled' : 'available') + (ADM_DATE === iso ? ' selected' : '') + (open && ADM_DATE !== iso ? '' : ''); if (open && !past && ADM_DATE !== iso) e.style.background = 'var(--gold-light)';
+      if (!past) e.addEventListener('click', () => { ADM_DATE = iso; renderCal('adm'); renderAdmDay(); });
+    }
+    cont.appendChild(e);
+  }
+}
+function renderSlotsBk() {
+  const el = $('bkSlots');
+  if (!BK.date) { el.innerHTML = `<span class="hint">${L('Sélectionnez un jour en doré.', 'Select a gold day.')}</span>`; return; }
+  el.innerHTML = `<div style="width:100%;font-weight:600;">${esc(BK.date)}</div>` + freeSlots(BK.date).map(t => `<button class="slot ${BK.time === t ? 'sel' : ''}" data-t="${t}">${t}</button>`).join('');
+  el.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => { BK.time = b.dataset.t; renderSlotsBk(); }));
+}
+function openCoachPay() {
+  const u = DB.session || {}; $('cpName').value = $('cpName').value || u.name || ''; $('cpEmail').value = $('cpEmail').value || u.email || '';
+  $('cpFormula').innerHTML = COACHING.map(c => `<option value="${c.id}" ${c.id === BK.formula ? 'selected' : ''}>${c.n}. ${esc(L(c.title, c.titleEN))} — ${coachPrice(c)}</option>`).join('');
+  $('cpMethods').innerHTML = METHODS.map((m, i) => `<label><input type="radio" name="cpM" value="${m[0]}" ${i ? '' : 'checked'}>${m[1]}</label>`).join('');
+  cpRefresh(); openModal('coachPayModal');
+}
+function cpRefresh() {
+  BK.formula = $('cpFormula').value; const c = COACHING.find(x => x.id === BK.formula);
+  $('cpSummary').innerHTML = `<div class="stat-row"><span>${L('Date', 'Date')}</span><strong>${esc(BK.date)} — ${esc(BK.time)}</strong></div>
+    <div class="stat-row"><span>${L('Problème', 'Problem')}</span><span style="max-width:65%;text-align:right;">${esc(BK.problem.slice(0, 90))}${BK.problem.length > 90 ? '…' : ''}</span></div>
+    <p style="font-size:.84rem;margin:8px 0;">${esc(L(c.short, c.shortEN))}</p>
+    <div class="stat-row" style="font-size:1.05rem;"><span>Total</span><strong>${coachPrice(c)}</strong></div>`;
+}
+async function cpPay() {
+  const name = $('cpName').value.trim(), email = $('cpEmail').value.trim(), phone = $('cpPhone').value.trim(), m = (document.querySelector('input[name="cpM"]:checked') || {}).value || 'wave';
+  if (!name || !emailOk(email)) { showToast(L('Indiquez votre nom et un e-mail valide.', 'Please enter your name and a valid e-mail.')); return; }
+  if (booked(BK.date, BK.time)) { showToast(L('Ce créneau vient d\'être pris : choisissez-en un autre.', 'This slot was just taken: please pick another.')); closeModal('coachPayModal'); renderSlotsBk(); renderCal('bk'); return; }
+  const c = COACHING.find(x => x.id === BK.formula);
+  const oid = uid('OG'), note = { id: uid('NOTE'), orderId: oid, problem: BK.problem, formulaId: c.id, formula: c.title, date: BK.date, time: BK.time, name, email, phone, amount: c.fcfa, method: m, status: 'pending', createdAt: new Date().toISOString() };
+  if (!(await syncNote(note))) { REMOTE_BOOKED.push({ date: note.date, time: note.time }); showToast(L('Ce créneau vient d\'être pris : choisissez-en un autre.', 'This slot was just taken: please pick another.')); closeModal('coachPayModal'); BK.time = null; renderSlotsBk(); renderCal('bk'); return; }
+  const o = createOrder({ id: oid, type: 'coaching', label: c.title + ' — ' + BK.date + ' ' + BK.time, items: [], amount: c.fcfa, name, email, method: m });
+  DB.notes.push(note);
+  dbSave('notes'); radar('Réservation coaching : ' + c.title + ' le ' + BK.date + ' ' + BK.time);
+  closeModal('coachPayModal'); $('bkProblem').value = ''; BK.problem = ''; BK.date = null; BK.time = null; bkGo(1);
+  startPayment(o, m); renderAll(); showToast(L('Réservation enregistrée — merci !', 'Booking saved — thank you!'));
+}
+
+/* ================================================================
+   QUIZ & TABLEAU D'HONNEUR
+   ================================================================ */
+const QUIZ = [
+  ['Combien de couleurs compte l\'arc-en-ciel ?', ['5', '7', '9'], 1], ['Quel animal est surnommé le roi de la jungle ?', ['Le lion', 'L\'éléphant', 'Le singe'], 0],
+  ['Quelle planète est la plus proche du Soleil ?', ['Vénus', 'Mars', 'Mercure'], 2], ['Quelle est la capitale du Sénégal ?', ['Dakar', 'Abidjan', 'Bamako'], 0],
+  ['Combien de lettres compte l\'alphabet français ?', ['24', '26', '28'], 1]
+];
+let QZ = null;
+function startQuiz() { QZ = { i: 0, score: 0 }; renderQuiz(); openModal('quizModal'); }
+function renderQuiz() {
+  if (QZ.i >= QUIZ.length) { quizEnd(); return; }
+  const [q, opts] = QUIZ[QZ.i];
+  $('quizBody').innerHTML = `<h3>${L('Question', 'Question')} ${QZ.i + 1} / ${QUIZ.length}</h3><p style="margin-bottom:14px;">${esc(q)}</p>` + opts.map((o, k) => `<button class="btn btn-outline" style="display:block;width:100%;margin-bottom:8px;" data-k="${k}">${esc(o)}</button>`).join('');
+  $('quizBody').querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { if (parseInt(b.dataset.k, 10) === QUIZ[QZ.i][2]) QZ.score++; QZ.i++; renderQuiz(); }));
+}
+async function quizEnd() {
+  $('quizBody').innerHTML = `<h3>${L('Bravo !', 'Well done!')}</h3><p style="font-size:1.2rem;">${L('Votre score', 'Your score')} : <strong>${QZ.score} / ${QUIZ.length}</strong></p><p>${L('Entrez votre prénom pour le Tableau d\'Honneur.', 'Enter your first name for the Honor Board.')}</p>`;
+  const n = await ask(L('Tableau d\'Honneur Doré', 'Golden Honor Board'), L('Votre prénom', 'Your first name'), '', (DB.session || {}).name || '');
+  if (n) { DB.honor.push({ name: n.slice(0, 30), score: QZ.score, date: new Date().toISOString() }); DB.honor.sort((a, b) => b.score - a.score || (a.date < b.date ? -1 : 1)); DB.honor = DB.honor.slice(0, 10); dbSave('honor'); radar('Quiz : ' + n + ' ' + QZ.score + '/5'); renderHonor(); }
+  closeModal('quizModal');
+}
+function renderHonor() {
+  $('honorBoard').innerHTML = DB.honor.length ? DB.honor.map((h, i) => `<div>${['🥇', '🥈', '🥉'][i] || '🏅'} ${i + 1}. <strong>${esc(h.name)}</strong> — ${h.score} / ${QUIZ.length}</div>`).join('') : `<p class="hint">${L('Soyez le premier à inscrire votre nom !', 'Be the first to add your name!')}</p>`;
+}
+
+/* ================================================================
+   PODCAST & COMMUNAUTÉ
+   ================================================================ */
+function episodes() {
+  if (!DB.episodes) { DB.episodes = [{ id: 'e1', title: 'Oser avancer : la confiance en soi', text: 'Bienvenue dans le Studio Podcast Royal. Aujourd\'hui, parlons de confiance : celle que l\'on construit pas à pas, en honorant chaque petite victoire.' }, { id: 'e2', title: 'Écrire pour se libérer', text: 'Écrire n\'est pas réservé aux auteurs. Quelques lignes par jour peuvent transformer votre regard sur votre propre histoire.' }]; dbSave('episodes'); }
+  return DB.episodes;
+}
+function renderPodcast() {
+  const lv = DB.live, when = lv.when ? new Date(lv.when).toLocaleString(isEN() ? 'en-GB' : 'fr-FR', { dateStyle: 'full', timeStyle: 'short' }) : '';
+  $('liveBox').innerHTML = `<p><strong>${esc(lv.title || L('Direct du Dimanche', 'Sunday Live'))}</strong></p>` +
+    (lv.on && lv.url ? `<p style="margin:8px 0;">🔴 <strong>${L('En direct maintenant !', 'Live now!')}</strong></p><a class="btn btn-gold btn-sm" href="${esc(lv.url)}" target="_blank" rel="noopener">${L('Rejoindre le direct', 'Join the live')}</a>` :
+      `<p style="margin:6px 0;">${when ? L('Prochain direct : ', 'Next live: ') + esc(when) : L('Chaque dimanche à 18h00 (GMT).', 'Every Sunday at 6:00 pm (GMT).')}</p>${lv.url ? `<a class="btn btn-outline btn-sm" href="${esc(lv.url)}" target="_blank" rel="noopener">${L('Lien du direct', 'Live link')}</a>` : ''}`);
+  const ok = planRank[curPlan()] >= 1, el = $('podList'); el.innerHTML = '';
+  episodes().forEach(ep => {
+    const d = document.createElement('div'); d.className = 'stat-row';
+    d.innerHTML = `<span>${ok ? '🎧' : '🔒'} ${esc(ep.title)}</span><button class="btn ${ok ? 'btn-gold' : 'btn-outline'} btn-sm">${ok ? '▶ ' + L('Écouter', 'Listen') : L('Débloquer', 'Unlock')}</button>`;
+    d.querySelector('button').addEventListener('click', () => { if (!ok) { infoModal(ep.title, `<p>${L('Les podcasts adultes sont inclus dans le Pass Or Impérial et le Pass Royal Diamond.', 'Adult podcasts are included in the Imperial Gold and Royal Diamond Pass.')}</p>`, true); return; } if (speechSynthesis.speaking) stopSpeak(); else speak(ep.title + '. ' + ep.text); });
+    el.appendChild(d);
+  });
+}
+function addPost() {
+  const name = $('postName').value.trim() || (DB.session || {}).name || '', text = $('postText').value.trim();
+  if (!name || text.length < 3) { showToast(L('Indiquez votre prénom et un message.', 'Please enter your name and a message.')); return; }
+  DB.posts.unshift({ id: uid('P'), name: name.slice(0, 40), text: text.slice(0, 400), date: new Date().toISOString() }); DB.posts = DB.posts.slice(0, 60); dbSave('posts'); $('postText').value = ''; renderPosts(); radar('Message communauté : ' + name);
+}
+function delPost(id) { DB.posts = DB.posts.filter(p => p.id !== id); dbSave('posts'); renderPosts(); }
+function renderPosts() {
+  $('postsList').innerHTML = DB.posts.length ? DB.posts.map(p => `<div class="stat-row" style="align-items:flex-start;"><span><strong>${esc(p.name)}</strong> <small>${dt(p.date)}</small><br>${esc(p.text)}</span>${state.admin ? `<button class="btn btn-danger btn-sm" onclick="delPost('${p.id}')">×</button>` : ''}</div>`).join('') : `<p class="hint">${L('Aucun message pour le moment : lancez la conversation !', 'No messages yet: start the conversation!')}</p>`;
+}
+
+/* ================================================================
+   COMPTABILITÉ
+   ================================================================ */
+function acct() {
+  const paid = DB.orders.filter(o => o.status === 'paid'); let gross = 0, bookSales = 0, authorShare = 0;
+  paid.forEach(o => { gross += o.amount; if (o.type === 'book') (o.items || []).forEach(i => { bookSales += i.price; authorShare += Math.round(i.price * .75); }); });
+  const platform = gross - authorShare, wd = DB.admWithdrawals.reduce((s, w) => s + w.amount, 0);
+  return { paid, gross, bookSales, authorShare, platform, wd, balance: platform - wd };
+}
+function authorStats(aid) {
+  let sales = 0, net = 0; const clients = [];
+  DB.orders.filter(o => o.status === 'paid' && o.type === 'book').forEach(o => (o.items || []).forEach(i => {
+    if (i.authorId === aid) { sales++; net += Math.round(i.price * .75); clients.push({ name: o.name, email: o.email, title: i.title, date: o.date, price: i.price }); }
+  }));
+  const wds = DB.withdrawals.filter(w => w.authorId === aid), withdrawn = wds.filter(w => w.status !== 'refused').reduce((s, w) => s + w.amount, 0);
+  return { sales, net, clients, wds, withdrawn, balance: net - withdrawn };
+}
+function statementPDF(title, sub, summary, head, cols, rows, fname) {
+  const pages = []; let ops = [], y = 0;
+  const newPage = first => {
+    ops = []; pages.push(ops); ops.push({ t: 'rect', x: 25, y: 25, w: 545, h: 792, lw: 2 });
+    if (first) { ops.push({ t: 'text', x: 297, y: 70, txt: 'OCEANE GUIDES', s: 22, f: 2, a: 'c', c: GOLD }); ops.push({ t: 'text', x: 297, y: 95, txt: title, s: 15, f: 2, a: 'c' }); ops.push({ t: 'text', x: 297, y: 113, txt: sub, s: 10, a: 'c', c: GREY }); y = 140; } else y = 60;
+    pdfFoot(ops);
+  };
+  newPage(true);
+  summary.forEach(([a, b]) => { ops.push({ t: 'text', x: 50, y, txt: a, s: 11 }); ops.push({ t: 'text', x: 545, y, txt: b, s: 11, f: 2, a: 'r' }); y += 18; });
+  y += 14; const header = () => { head.forEach((h, i) => ops.push({ t: 'text', x: cols[i], y, txt: h, s: 9, f: 2, c: GOLD })); ops.push({ t: 'line', x1: 45, y1: y + 5, x2: 550, y2: y + 5, c: GOLD }); y += 20; }; header();
+  rows.forEach(r => { if (y > 780) { newPage(false); header(); } r.forEach((c, i) => ops.push({ t: 'text', x: cols[i], y, txt: String(c).slice(0, i === 0 ? 40 : 34), s: 9 })); y += 15; });
+  if (!rows.length) ops.push({ t: 'text', x: 50, y, txt: 'Aucune ligne pour le moment.', s: 10, f: 3, c: GREY });
+  saveBlob(makePDF(pages), fname);
+}
+const today = () => new Date().toLocaleDateString('fr-FR');
+
+/* ================================================================
+   ESPACE AUTEURS
+   ================================================================ */
+const curAuthorId = () => state.admin ? 'oceane' : (DB.session ? DB.session.id : null);
+function renderAuthor() {
+  const aid = curAuthorId(); $('authorGuest').classList.toggle('hidden', !!aid); $('authorBox').classList.toggle('hidden', !aid); if (!aid) return;
+  const name = authorName(aid), s = authorStats(aid);
+  $('authorWelcome').textContent = L('Bienvenue dans votre Espace Auteur, ' + name.split(' ')[0] + ' ✨', 'Welcome to your Author Area, ' + name.split(' ')[0] + ' ✨');
+  $('authorWelcomeSub').textContent = L('Chaque lecteur touché est une belle histoire de plus. Voici le suivi de vos ventes et de votre portefeuille.', 'Every reader reached is one more beautiful story. Here is your sales and wallet overview.');
+  $('authorBackAdmin').classList.toggle('hidden', !state.admin);
+  $('authorBalance').textContent = fmtF(s.balance); $('authorNet').textContent = fmtF(s.net); $('authorWithdrawn').textContent = fmtF(s.withdrawn); $('authorSales').textContent = s.sales;
+  $('authorClients').innerHTML = s.clients.length ? s.clients.slice().reverse().map(c => `<div class="stat-row"><span><strong>${esc(c.name)}</strong> <small>${esc(c.email)}</small><br>${esc(c.title)}</span><span>${fmtF(c.price)}<br><small>${dt(c.date)}</small></span></div>`).join('') : L('Aucun client pour le moment.', 'No clients yet.');
+  $('authorWds').innerHTML = s.wds.length ? s.wds.slice().reverse().map(w => `<div class="stat-row"><span>${fmtF(w.amount)} — ${esc(w.method)}<br><small>${dt(w.date)}</small></span><span class="tag-status ${w.status === 'validated' ? 'st-paid' : 'st-pending'}">${{ pending: 'en attente', validated: 'validé', refused: 'refusé' }[w.status]}</span></div>`).join('') : 'Aucune demande.';
+  const my = DB.promos.filter(p => p.authorId === aid);
+  $('promoList').innerHTML = my.length ? my.map(p => `<div class="stat-row"><span><strong>${esc(p.code)}</strong> −${p.pct} %</span><span>${p.uses || 0} utilisation(s) <button onclick="delPromo('${esc(p.code)}')" style="color:var(--danger);">🗑</button></span></div>`).join('') : 'Aucun code promo.';
+}
+function backToAdmin() { state.admin && scrollToSection('admin'); }
+function openAuthorAsAdmin() { renderAuthor(); scrollToSection('espace-auteurs'); }
+function createPromo() {
+  const aid = curAuthorId(), code = $('promoCode').value.trim().toUpperCase(), pct = parseInt($('promoPct').value, 10);
+  if (!/^[A-Z0-9]{3,20}$/.test(code)) { showToast('Code : 3 à 20 lettres ou chiffres.'); return; }
+  if (!(pct >= 1 && pct <= 50)) { showToast('Réduction entre 1 et 50 %.'); return; }
+  if (DB.promos.find(p => p.code === code)) { showToast('Ce code existe déjà.'); return; }
+  DB.promos.push({ code, pct, authorId: aid, uses: 0 }); dbSave('promos'); $('promoCode').value = ''; renderAuthor(); showToast('Code « ' + code + ' » créé (−' + pct + ' %).');
+}
+function delPromo(c) { DB.promos = DB.promos.filter(p => p.code !== c); dbSave('promos'); renderAuthor(); }
+function openWithdraw() { const s = authorStats(curAuthorId()); $('wdAvail').textContent = fmtF(s.balance); $('wdAmount').value = ''; $('wdDetails').value = ''; wdHint(); openModal('withdrawModal'); }
+function wdHint() { const m = $('wdMethod').value; $('wdLabel').textContent = m === 'rib' ? 'RIB / IBAN' : m === 'orange' ? 'Numéro Orange Money' : 'Numéro Wave'; }
+function submitWithdraw() {
+  const aid = curAuthorId(), s = authorStats(aid), amt = parseInt($('wdAmount').value, 10), det = $('wdDetails').value.trim(), m = $('wdMethod').value;
+  if (!(amt >= 1000)) { showToast('Montant minimum : 1 000 FCFA.'); return; }
+  if (amt > s.balance) { showToast('Montant supérieur à votre solde disponible.'); return; }
+  if (det.length < 6) { showToast('Indiquez vos coordonnées de paiement.'); return; }
+  const wd = { id: uid('WD'), authorId: aid, authorName: authorName(aid), amount: amt, method: { wave: 'Wave', orange: 'Orange Money', rib: 'RIB/IBAN' }[m], details: det, status: 'pending', date: new Date().toISOString() };
+  DB.withdrawals.push(wd); syncWithdrawal(wd);
+  dbSave('withdrawals'); radar('Demande de retrait : ' + authorName(aid) + ' ' + fmtF(amt)); closeModal('withdrawModal'); renderAll(); showToast('Demande envoyée à l\'administration.');
+}
+function authorStatementPDF() {
+  const aid = curAuthorId(), s = authorStats(aid);
+  statementPDF('Relevé financier auteur', authorName(aid) + ' — édité le ' + today(),
+    [['Ventes totales', String(s.sales)], ['Part nette auteur (75 %)', fmtF(s.net)], ['Retraits demandés / validés', fmtF(s.withdrawn)], ['Solde disponible', fmtF(s.balance)]],
+    ['Date', 'Client', 'E-book', 'Montant'], [50, 120, 270, 480], s.clients.map(c => [new Date(c.date).toLocaleDateString('fr-FR'), c.name, c.title, fmtF(c.price)]), 'releve-auteur.pdf');
+}
+
+/* ================================================================
+   ESPACE ADMIN
+   ================================================================ */
+let logoClicks = 0, logoTimer = null;
+$('logoWrap').addEventListener('click', () => {
+  logoClicks++; clearTimeout(logoTimer); logoTimer = setTimeout(() => { logoClicks = 0; }, 650);
+  if (logoClicks >= 3) { logoClicks = 0; if (state.admin) scrollToSection('admin'); else { $('admPass').value = ''; $('admErr').textContent = ''; openModal('adminModal'); setTimeout(() => $('admEmail').focus(), 80); } }
+});
+['admEmail', 'admPass'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') adminCheck(); }));
+async function adminCheck() {
+  const btn = $('admBtn'); btn.disabled = true; $('admErr').textContent = '';
+  const ok = await adminSbLogin($('admEmail').value, $('admPass').value);
+  btn.disabled = false; $('admPass').value = '';
+  if (!ok) { $('admErr').textContent = 'E-mail ou mot de passe incorrect.'; return; }
+  state.admin = true; closeModal('adminModal'); $('admEmail').value = ''; renderAll(); setTimeout(() => scrollToSection('admin'), 80); showToast('Bienvenue dans votre Espace Admin.');
+}
+function adminLogout() { if (state.sbAdmin) { sbTry(c => c.auth.signOut()); state.sbAdmin = false; pullPublic(); } state.admin = false; $('admin').classList.add('hidden'); renderAll(); scrollToSection('top'); }
+function renderAdmin() {
+  if (!state.admin) return;
+  const a = acct();
+  $('admBalance').textContent = fmtF(a.balance); $('admGross').textContent = fmtF(a.gross); $('admPlat').textContent = fmtF(a.platform); $('admWd').textContent = fmtF(a.wd);
+
+  // clients / acheteurs / réguliers / livres les plus aimés
+  const by = {}; DB.orders.forEach(o => { const k = (o.email || '').toLowerCase(); if (!k) return; (by[k] = by[k] || { name: o.name, email: k, n: 0, total: 0 }); if (o.status === 'paid') { by[k].n++; by[k].total += o.amount; } });
+  const all = Object.values(by), buyers = all.filter(c => c.n >= 1), regs = all.filter(c => c.n >= 2);
+  const sold = {}; a.paid.forEach(o => (o.items || []).forEach(i => { sold[i.bookId] = (sold[i.bookId] || 0) + 1; }));
+  const top = BOOKS.map(b => ({ b, likes: DB.likes[b.id] || 0, sold: sold[b.id] || 0 })).sort((x, y) => (y.likes + y.sold * 2) - (x.likes + x.sold * 2)).slice(0, 5);
+  $('admInsights').innerHTML = `<div class="stat-row"><span>Clients enregistrés</span><strong>${all.length}</strong></div><div class="stat-row"><span>Acheteurs (≥ 1 achat payé)</span><strong>${buyers.length}</strong></div><div class="stat-row"><span>Clients réguliers (≥ 2 achats)</span><strong>${regs.length}</strong></div>` +
+    (regs.length ? '<p style="margin-top:6px;">' + regs.map(c => `<span class="chip">${esc(c.name)} (${c.n})</span>`).join('') + '</p>' : '') +
+    '<p style="margin-top:8px;"><strong>Livres les plus aimés</strong></p>' + top.map((t, i) => `<div class="stat-row"><span>${i + 1}. ${esc(t.b.title)}</span><span>♥ ${t.likes} · ${t.sold} vente(s)</span></div>`).join('');
+
+  // annuaire
+  const dir = {}; DB.users.forEach(u => { dir[u.email] = { name: u.name, email: u.email, role: 'Compte' }; }); all.forEach(c => { if (!dir[c.email]) dir[c.email] = { name: c.name, email: c.email, role: 'Client' }; });
+  $('admDir').innerHTML = '<div class="stat-row"><strong>Auteur — Oceane Deza Laguette</strong><span>fondatrice</span></div>' + (Object.values(dir).map(d => { const s = by[d.email]; return `<div class="stat-row"><span><strong>${esc(d.name)}</strong> <small>${esc(d.email)}</small></span><span>${d.role}${s ? ' · ' + s.n + ' achat(s)' : ''}</span></div>`; }).join('') || '<p class="hint">Aucun compte pour le moment.</p>');
+
+  // retraits
+  $('admWds').innerHTML = DB.withdrawals.length ? DB.withdrawals.slice().reverse().map(w => `<div class="stat-row"><span><strong>${esc(w.authorName)}</strong> — ${fmtF(w.amount)}<br><small>${esc(w.method)} : ${esc(w.details)} · ${dt(w.date)}</small></span>` +
+    (w.status === 'pending' ? `<span><button class="btn btn-gold btn-sm" onclick="wdSet('${w.id}','validated')">Valider</button> <button class="btn btn-outline btn-sm" onclick="wdSet('${w.id}','refused')">Refuser</button></span>` : `<span class="tag-status ${w.status === 'validated' ? 'st-paid' : 'st-pending'}">${w.status === 'validated' ? 'validé' : 'refusé'}</span>`) + '</div>').join('') : 'Aucune demande.';
+
+  // comptabilité + commandes à confirmer
+  const pend = DB.orders.filter(o => o.status !== 'paid');
+  $('admAcct').innerHTML = `<div class="stat-row"><span>100 % — Recettes globales encaissées</span><strong>${fmtF(a.gross)}</strong></div><div class="stat-row"><span>75 % — Part des auteurs (ventes d'e-books)</span><strong>${fmtF(a.authorShare)}</strong></div><div class="stat-row"><span>25 % e-books + 100 % Pass/Coaching — Plateforme</span><strong>${fmtF(a.platform)}</strong></div>` +
+    `<p style="margin-top:10px;"><strong>Commandes en attente de confirmation (${pend.length})</strong></p>` + (pend.slice().reverse().map(o => `<div class="stat-row"><span>${esc(o.label || o.type)}<br><small>${esc(o.name)} · ${esc(o.method)} · ${dt(o.date)}</small></span><span>${fmtF(o.amount)} <button class="btn btn-gold btn-sm" onclick="markPaid('${o.id}',true)">Marquer payé</button></span></div>`).join('') || '<p class="hint">Rien en attente.</p>');
+
+  // régie
+  const lv = DB.live; if (document.activeElement !== $('liveTitle')) { $('liveTitle').value = lv.title || ''; $('liveWhen').value = lv.when || ''; $('liveUrl').value = lv.url || ''; $('liveOn').checked = !!lv.on; }
+  $('admEps').innerHTML = episodes().map(e => `<div class="stat-row"><span>${esc(e.title)}</span><button class="btn btn-outline btn-sm" onclick="delEpisode('${e.id}')">Supprimer</button></div>`).join('');
+
+  // radar
+  const cs = Object.entries(DB.countries).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([c, n]) => `<span class="chip">${esc((COUNTRIES.find(x => x.code === c) || { name: c }).name)} : ${n}</span>`).join('');
+  $('admRadar').innerHTML = (cs ? '<p>Pays des visiteurs : ' + cs + '</p>' : '') + (DB.radar.length ? DB.radar.slice(0, 25).map(r => `<div class="stat-row"><span>${esc(r.msg)}</span><small>${dt(r.t)}</small></div>`).join('') : 'Surveillance active — aucun événement pour l\'instant.');
+
+  // planning + notes + copilote
+  renderCal('adm'); renderAdmDay(); renderNotes();
+}
+function wdSet(id, st) { const w = DB.withdrawals.find(x => x.id === id); if (w) { w.status = st; dbSave('withdrawals'); radar('Retrait ' + st + ' : ' + w.authorName); renderAll(); } }
+async function adminWithdraw() {
+  const a = acct(), v = await ask('Retrait administrateur', 'Montant en FCFA (disponible : ' + fmtF(a.balance) + ')', '', ''); if (v === null) return;
+  const n = parseInt(v, 10); if (!(n > 0) || n > a.balance) { showToast('Montant invalide ou supérieur au solde.'); return; }
+  DB.admWithdrawals.push({ id: uid('AW'), amount: n, date: new Date().toISOString() }); dbSave('admWithdrawals'); radar('Retrait admin : ' + fmtF(n)); renderAll(); showToast('Retrait enregistré.');
+}
+function adminStatementPDF() {
+  const a = acct();
+  statementPDF('Relevé comptable — Administration', 'édité le ' + today(), [['Recettes globales (100 %)', fmtF(a.gross)], ['Part auteurs (75 % des e-books)', fmtF(a.authorShare)], ['Part plateforme', fmtF(a.platform)], ['Retraits administrateur', fmtF(a.wd)], ['Solde disponible', fmtF(a.balance)]],
+    ['Date', 'Type', 'Client', 'Montant'], [50, 120, 270, 480], a.paid.map(o => [new Date(o.date).toLocaleDateString('fr-FR'), o.type, o.name, fmtF(o.amount)]), 'releve-admin.pdf');
+}
+function saveLive() { DB.live = { title: $('liveTitle').value.trim(), when: $('liveWhen').value, url: $('liveUrl').value.trim(), on: $('liveOn').checked }; dbSave('live'); renderPodcast(); showToast('Direct enregistré.'); radar('Régie : direct mis à jour'); }
+function addEpisode() { const t = $('epTitle').value.trim(), x = $('epText').value.trim(); if (!t || !x) { showToast('Titre et texte requis.'); return; } episodes().push({ id: uid('E'), title: t, text: x }); dbSave('episodes'); $('epTitle').value = ''; $('epText').value = ''; renderAll(); showToast('Épisode ajouté.'); }
+function delEpisode(id) { DB.episodes = episodes().filter(e => e.id !== id); dbSave('episodes'); renderAll(); }
+
+/* ---------- planning ---------- */
+function renderAdmDay() {
+  const el = $('admDay'); if (!ADM_DATE) { el.innerHTML = '<p class="hint">Cliquez un jour pour gérer ses horaires.</p>'; return; }
+  const open = DB.planning[ADM_DATE] || [], extra = open.filter(t => !SLOTS.includes(t)), all = SLOTS.concat(extra).sort();
+  el.innerHTML = `<p><strong>${esc(ADM_DATE)}</strong></p><div class="slots">` + all.map(t => `<button class="slot ${open.includes(t) ? '' : 'off'} ${booked(ADM_DATE, t) ? 'booked' : ''}" data-t="${t}">${t}${booked(ADM_DATE, t) ? ' 🔒' : ''}</button>`).join('') + `</div><div class="row"><input type="time" id="admExtra"><button class="btn btn-outline btn-sm" onclick="admAddSlot()">Ajouter cet horaire</button></div>`;
+  el.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.t; if (booked(ADM_DATE, t)) { showToast('Créneau réservé : annulez la réservation pour le libérer.'); return; }
+    const cur = DB.planning[ADM_DATE] || []; DB.planning[ADM_DATE] = cur.includes(t) ? cur.filter(x => x !== t) : cur.concat(t); if (!DB.planning[ADM_DATE].length) delete DB.planning[ADM_DATE];
+    dbSave('planning'); renderCal('adm'); renderAdmDay();
+  }));
+}
+function admAddSlot() { const t = $('admExtra').value; if (!t) return; const cur = DB.planning[ADM_DATE] || []; if (!cur.includes(t)) DB.planning[ADM_DATE] = cur.concat(t); dbSave('planning'); renderCal('adm'); renderAdmDay(); }
+function planBulk(open) {
+  const c = CAL.adm || { y: new Date().getFullYear(), m: new Date().getMonth() }, dim = new Date(c.y, c.m + 1, 0).getDate(), td = isoD(new Date());
+  for (let d = 1; d <= dim; d++) {
+    const iso = c.y + '-' + String(c.m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), dow = new Date(c.y, c.m, d).getDay(); if (iso < td) continue;
+    if (open) { if (dow > 0 && dow < 6) DB.planning[iso] = SLOTS.filter(t => !booked(iso, t) || true); } else { const keep = (DB.planning[iso] || []).filter(t => booked(iso, t)); if (keep.length) DB.planning[iso] = keep; else delete DB.planning[iso]; }
+  }
+  dbSave('planning'); renderCal('adm'); renderAdmDay(); showToast(open ? 'Jours ouvrés ouverts.' : 'Mois fermé (réservations conservées).');
+}
+
+/* ---------- notes & copilote IA ---------- */
+function renderNotes() {
+  const el = $('admNotes');
+  el.innerHTML = DB.notes.length ? DB.notes.slice().reverse().map(n => `<div class="bubble" style="margin:0 0 10px;padding:12px;"><div class="stat-row" style="border:0;"><span><strong>${esc(n.formula)}</strong> — ${esc(n.date)} ${esc(n.time)}</span><span class="tag-status ${n.status === 'paid' ? 'st-paid' : n.status === 'cancelled' ? 'st-pending' : 'st-pending'}">${{ paid: 'payé', pending: 'en attente de paiement', cancelled: 'annulé' }[n.status]}</span></div>
+    <div style="font-size:.84rem;">${esc(n.name)} · <a href="mailto:${esc(n.email)}">${esc(n.email)}</a>${n.phone ? ' · ' + esc(n.phone) : ''} · ${fmtF(n.amount)} (${esc(n.method)})</div>
+    <p style="margin:6px 0;font-size:.88rem;white-space:pre-wrap;">${esc(n.problem)}</p>
+    <div class="row">${n.status === 'pending' ? `<button class="btn btn-gold btn-sm" onclick="markPaid('${n.orderId}',true)">Marquer payé</button>` : ''}${n.status !== 'cancelled' ? `<button class="btn btn-outline btn-sm" onclick="cancelNote('${n.id}')">Annuler &amp; libérer le créneau</button>` : ''}</div></div>`).join('') : 'Aucune réservation pour le moment.';
+  const sel = $('aiNoteSel'), keep = sel.value; sel.innerHTML = DB.notes.length ? DB.notes.slice().reverse().map(n => `<option value="${n.id}">${esc(n.name)} — ${esc(n.date)} ${esc(n.time)}</option>`).join('') : '<option value="">Aucune note</option>';
+  if (keep && DB.notes.find(n => n.id === keep)) sel.value = keep; renderCopilot();
+}
+function cancelNote(id) { const n = DB.notes.find(x => x.id === id); if (n) { n.status = 'cancelled'; dbSave('notes'); radar('Réservation annulée : ' + n.name); renderAll(); } }
+const STOPW = new Set('dans pour avec sans mais donc car cette cela ceci cet ces tout tous toute toutes très trop plus moins aussi comme leur leurs notre votre mon mes ton tes son ses nous vous ils elles suis sont être avoir faire fait peux veux voudrais depuis alors quand lorsque aussi même encore souvent toujours jamais pourtant parce chez entre vers sous sur'.split(' '));
+const POS = [[/motiv|envie|d[ée]termin|volont|courage|pers[ée]v/i, 'Motivation et volonté d\'avancer exprimées'], [/projet|r[êe]ve|objectif|ambition|vision/i, 'Projet ou objectif déjà identifié'], [/passion|aime|adore|joie/i, 'Une énergie positive (passion, envie) sur laquelle s\'appuyer'], [/apprend|progress|[ée]volu|grandir/i, 'Esprit d\'apprentissage et de progression'], [/famille|ami|soutien|entour/i, 'Présence d\'un entourage ou d\'un soutien']];
+const NEG = [[/bloqu|coinc|paralys/i, 'Sentiment de blocage'], [/peur|crainte|angoiss|anxi|stress/i, 'Peur / stress qui freine l\'action'], [/doute|confiance|l[ée]gitim|capable|nul/i, 'Manque de confiance en soi'], [/fatigu|[ée]puis|burn|sommeil/i, 'Fatigue ou épuisement'], [/perdu|confus|flou|sais pas/i, 'Manque de clarté sur la direction'], [/seul|isol|incompris/i, 'Sentiment d\'isolement'], [/procrastin|remets|reporte|temps/i, 'Difficulté de gestion du temps / procrastination']];
+const THEMES = [
+  [/travail|emploi|carri[èe]re|patron|entreprise|job|bureau|reconversion/i, 'Travail & carrière', ['Définir en 1 page le poste idéal (missions, valeurs, revenu) puis lister 3 écarts à combler.', 'Fixer une action hebdomadaire visible (candidature, échange, formation) avec date butoir.'], ['Qu\'est-ce qui, dans votre travail actuel, vous donne de l\'énergie, et qu\'est-ce qui vous en retire ?', 'Que feriez-vous si l\'échec n\'était pas possible ?']],
+  [/argent|dette|revenu|budget|financ|salaire|vendre|client/i, 'Argent & revenus', ['Cartographier revenus/dépenses sur 30 jours et identifier la fuite principale.', 'Choisir UNE source de revenu à développer et un objectif chiffré à 90 jours.'], ['Quel montant vous donnerait une vraie sérénité, et d\'où pourrait-il venir ?', 'Quelle croyance sur l\'argent avez-vous héritée ?']],
+  [/couple|mari|[ée]pou|famille|enfant|parent|relation|conflit|ami/i, 'Relations & famille', ['Préparer une phrase « Je ressens… j\'ai besoin de… » pour la conversation difficile.', 'Planifier un temps de qualité sans écran cette semaine.'], ['Quel besoin non exprimé se cache derrière ce conflit ?', 'Qu\'est-ce qui est de votre responsabilité, et qu\'est-ce qui ne l\'est pas ?']],
+  [/confiance|estime|l[ée]gitim|doute|peur|timid/i, 'Confiance en soi', ['Tenir un « journal des preuves » : 3 réussites par soir, même petites.', 'S\'exposer progressivement : une micro-prise de risque par jour.'], ['Quelle voix intérieure vous freine, et à qui appartient-elle vraiment ?', 'Quand vous êtes-vous senti(e) pleinement capable ?']],
+  [/livre|[ée]crire|[ée]criture|publier|auteur|manuscrit|[ée]dition|ebook|e-book/i, 'Écriture & publication', ['Fixer un rituel d\'écriture de 25 minutes à heure fixe, 5 jours par semaine.', 'Rédiger le plan en 10 points et le premier chapitre, puis le tester auprès de 3 lecteurs.'], ['À quel lecteur précis ce livre s\'adresse-t-il ?', 'Quelle est la promesse en une phrase ?']],
+  [/stress|fatigu|[ée]puis|burn|sommeil|sant[ée]|[ée]quilibre/i, 'Énergie & équilibre', ['Installer une routine de coucher fixe et 10 minutes de respiration le soir.', 'Bloquer 2 plages de repos non négociables dans l\'agenda.'], ['Qu\'est-ce qui vous épuise le plus en ce moment ?', 'Que pourriez-vous déléguer ou arrêter ?']],
+  [/choix|d[ée]cision|orientation|avenir|direction|sens|but/i, 'Décision & orientation', ['Lister 3 options, noter chacune sur 5 critères personnels, puis choisir par élimination.', 'Définir une expérience-test de 2 semaines avant de s\'engager.'], ['Si vous aviez déjà choisi, que ressentiriez-vous ?', 'Quelle décision repoussez-vous le plus ?']]
+];
+function analyze(text) {
+  const toks = (text.toLowerCase().replace(/[’']/g, ' ').match(/[a-zàâäçéèêëîïôöùûüÿœ-]{4,}/g) || []).filter(w => !STOPW.has(w)), cnt = {};
+  toks.forEach(w => { cnt[w] = (cnt[w] || 0) + 1; }); const kw = Object.entries(cnt).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, 8).map(x => x[0]);
+  let st = POS.filter(p => p[0].test(text)).map(p => p[1]); if (!st.length) st = ['A fait la démarche de demander de l\'aide : première décision déjà prise'];
+  let wk = NEG.filter(p => p[0].test(text)).map(p => p[1]); if (!wk.length) wk = ['Points faibles non explicités : à clarifier en début de direct'];
+  const th = THEMES.filter(t => t[0].test(text)); const used = th.length ? th : [[null, 'Orientation générale', ['Clarifier l\'objectif principal en une phrase mesurable.', 'Choisir la plus petite action possible à réaliser dans les 48 h.'], ['Quel serait le résultat idéal à la fin de l\'accompagnement ?', 'Qu\'avez-vous déjà essayé, et qu\'est-ce que cela a appris ?']]];
+  return { kw, st, wk, themes: used.map(t => t[1]), sol: used.flatMap(t => t[2]).slice(0, 5), q: used.flatMap(t => t[3]).concat(['Sur une échelle de 1 à 10, où en êtes-vous aujourd\'hui, et que faudrait-il pour gagner 1 point ?']).slice(0, 6) };
+}
+function renderCopilot() {
+  const n = DB.notes.find(x => x.id === $('aiNoteSel').value), el = $('admAI'); if (!n) { el.innerHTML = '<p class="hint">En attente d\'une note de réservation…</p>'; return; }
+  const r = analyze(n.problem), li = a => '<ul style="padding-left:18px;">' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  el.innerHTML = `<div class="ai-sec"><b>Mots-clés</b><br>${r.kw.map(k => `<span class="chip">${esc(k)}</span>`).join('')}<br><small>Thèmes détectés : ${esc(r.themes.join(', '))}</small></div><div class="ai-sec"><b>Points forts</b>${li(r.st)}</div><div class="ai-sec"><b>Points faibles</b>${li(r.wk)}</div><div class="ai-sec"><b>Solutions concrètes</b>${li(r.sol)}</div><div class="ai-sec"><b>Questions clés pour le direct</b>${li(r.q)}</div><p class="hint">Analyse automatique par mots-clés — à compléter par votre jugement.</p>`;
+}
+
+/* ================================================================
+   CONSEILLER IA ROYAL (règles locales)
+   ================================================================ */
+const AI_RULES = [
+  [/prix|tarif|co[uû]t|combien|abonn|pass|price|cost|subscri/i, 'Nos Pass : Découverte (0 FCFA), Or Impérial (20 900 FCFA/mois ou 209 000 FCFA/an) et Royal Diamond (35 900 FCFA/mois ou 359 000 FCFA/an).', 'Our Passes: Discovery (0 FCFA), Imperial Gold (20,900 FCFA/month or 209,000/year) and Royal Diamond (35,900 FCFA/month or 359,000/year).', 'tarifs'],
+  [/coach|s[ée]ance|rendez|r[ée]serv|mentor|session|book/i, 'Quatre formules de coaching, de 20 000 à 165 000 FCFA. Choisissez la vôtre puis réservez en 3 étapes : votre problème, un créneau, le paiement.', 'Four coaching packages, from 20,000 to 165,000 FCFA. Pick yours then book in 3 steps: your problem, a slot, payment.', 'coaching'],
+  [/berceuse|b[ée]b[ée]|dormir|sommeil|veilleuse|lullab|baby|sleep/i, 'Le Studio Berceuses propose 10 berceuses (la 1ère est gratuite) et 3 veilleuses tamisées avec minuteur.', 'The Lullaby Studio offers 10 lullabies (the 1st is free) and 3 dimmed night lights with a timer.', 'berceuses'],
+  [/color|dessin|imprim|pdf|atelier|draw|print/i, 'L\'Atelier Coloriage permet de colorier en ligne puis d\'imprimer, et de télécharger des ateliers PDF (marque-page, diplômes…).', 'The Coloring Workshop lets you color online then print, and download PDF workshops (bookmarks, diplomas…).', 'coloriage'],
+  [/livre|ebook|e-book|lire|biblioth|book|read|library/i, 'Dans la Bibliothèque, chaque e-book offre un aperçu : descriptif, 2 pages de lecture et audio.', 'In the Library, every e-book has a preview: description, 2 reading pages and audio.', 'bibliotheque'],
+  [/auteur|retrait|vendre|publier|author|withdraw/i, 'L\'Espace Auteurs donne accès à votre portefeuille (75 % de part nette), vos ventes, vos codes promo et vos demandes de retrait.', 'The Author Area gives access to your wallet (75% net share), your sales, promo codes and withdrawal requests.', 'espace-auteurs'],
+  [/paiement|payer|wave|orange|carte|pay/i, 'Vous pouvez payer par Wave, Orange Money, PayTech ou carte bancaire. Vous revenez ensuite automatiquement sur le site.', 'You can pay with Wave, Orange Money, PayTech or card. You are then brought back to the site automatically.', null],
+  [/contact|mail|joindre|whatsapp/i, 'Écrivez-nous à oceaneguides@gmail.com — nous répondons avec plaisir.', 'Write to us at oceaneguides@gmail.com — we are happy to help.', null],
+  [/fondatrice|oceane|qui es/i, 'Oceane Deza Laguette est la fondatrice d\'OCEANE GUIDES, maison d\'édition digitale internationale.', 'Oceane Deza Laguette is the founder of OCEANE GUIDES, an international digital publishing house.', 'fondatrice']
+];
+function aiLog(txt, me, go) {
+  const d = document.createElement('div'); d.className = 'ai-msg ' + (me ? 'ai-me' : 'ai-bot'); d.textContent = txt;
+  if (go) { const b = document.createElement('button'); b.className = 'btn btn-gold btn-sm'; b.style.cssText = 'display:block;margin-top:6px;'; b.textContent = L('Y aller →', 'Go there →'); b.addEventListener('click', () => scrollToSection(go)); d.appendChild(b); }
+  $('aiLog').appendChild(d); $('aiLog').scrollTop = 1e6;
+}
+function toggleAI() { const b = $('aiBubble'); b.classList.toggle('hidden'); if (!b.classList.contains('hidden') && !$('aiLog').children.length) aiLog(L('Bonjour ! Je suis votre Conseiller IA Royal. Posez-moi une question sur nos livres, tarifs, berceuses, coaching…', 'Hello! I am your Royal AI Advisor. Ask me about our books, pricing, lullabies, coaching…')); }
+function aiAsk() {
+  const q = $('aiInput').value.trim(); if (!q) return; aiLog(q, true); $('aiInput').value = '';
+  const r = AI_RULES.find(x => x[0].test(q));
+  aiLog(r ? L(r[1], r[2]) : L('Je n\'ai pas bien compris. Essayez : « tarifs », « coaching », « berceuses », « livres » — ou écrivez à oceaneguides@gmail.com.', 'I did not quite get that. Try: “pricing”, “coaching”, “lullabies”, “books” — or write to oceaneguides@gmail.com.'), false, r && r[3]);
+}
+$('aiInput').addEventListener('keydown', e => { if (e.key === 'Enter') aiAsk(); });
+
+/* ================================================================
+   INSTALLATION, VIDÉO, LÉGAL
+   ================================================================ */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installHint').textContent = L('Application prête à être installée.', 'App ready to install.'); });
+window.addEventListener('appinstalled', () => { $('installHint').textContent = L('Application installée ✓', 'App installed ✓'); });
+function installApp() {
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; }); return; }
+  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) { showToast(L('L\'application est déjà installée.', 'The app is already installed.')); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  infoModal(L('Installer l\'application', 'Install the app'), ios ? `<p>${L('Sur iPhone / iPad : touchez le bouton Partager, puis « Sur l\'écran d\'accueil ».', 'On iPhone / iPad: tap the Share button, then “Add to Home Screen”.')}</p>` : `<p>${L('Dans le menu de votre navigateur (⋮), choisissez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».', 'In your browser menu (⋮), choose “Install app” or “Add to Home screen”.')}</p>`, false);
+}
+function openVideo() {
+  const v = $('founderVideo'); v.onerror = () => { if (!v.dataset.fb) { v.dataset.fb = 1; v.src = 'OCEANE GUIDE/video-oceane.mp4'; v.play().catch(() => {}); } }; v.removeAttribute('data-fb'); v.src = 'video-oceane.mp4'; openModal('videoModal'); v.play().catch(() => {});
+}
+function closeVideo() { const v = $('founderVideo'); v.pause(); v.removeAttribute('src'); v.load(); closeModal('videoModal'); }
+document.getElementById('videoModal').addEventListener('click', e => { if (e.target.id === 'videoModal') closeVideo(); });
+const LEGAL = {
+  mentions: ['Mentions légales', 'Éditeur : OCEANE GUIDES — maison d\'édition digitale internationale. Fondatrice : Oceane Deza Laguette. Site : oceanedeza.com. Contact : oceaneguides@gmail.com.'],
+  privacy: ['Confidentialité', 'Les informations saisies (nom, e-mail, messages de coaching) servent uniquement à traiter vos commandes et réservations. Pour consulter, corriger ou supprimer vos données, écrivez à oceaneguides@gmail.com.'],
+  cgv: ['Conditions générales de vente', 'Les e-books et contenus numériques sont livrés après confirmation du paiement. Les séances de coaching sont planifiées selon le calendrier affiché. Pour toute question ou demande, écrivez à oceaneguides@gmail.com.']
+};
+qsa('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const l = LEGAL[a.dataset.legal]; $('textTitle').textContent = l[0]; $('textBody').textContent = l[1]; openModal('textModal'); }));
+
+/* ================================================================
+   RENDU GLOBAL & DÉMARRAGE
+   ================================================================ */
+function renderAll() {
+  applyLang(); buildNavigation(); renderBooks(); renderWorkshops(); renderTplGrid(); renderLullabies(); renderPricing(); renderCoaching(); renderBkSteps($('bk2').classList.contains('hidden') ? 1 : 2);
+  if (!$('bk2').classList.contains('hidden')) { renderCal('bk'); renderSlotsBk(); }
+  renderPodcast(); renderPosts(); renderHonor(); renderClient(); renderAuthor(); updateCartCount(); $('admin').classList.toggle('hidden', !state.admin); renderAdmin();
+  qsa('.lang-btn').forEach(x => x.classList.toggle('active', x.dataset.lang === state.lang)); qsa('.cur-btn').forEach(x => x.classList.toggle('active', x.dataset.cur === state.cur));
+}
+(function start() {
+  dbLoad(); planInit();
+  const logo = $('logoImg'), chain = ['OCEANE GUIDE/logo-oceane-guides.png', 'logo-oceane-guides.png']; let li = 0;
+  logo.onerror = () => { li++; if (li < chain.length) logo.src = chain[li]; else { logo.classList.add('hidden'); $('logoMedallion').classList.remove('hidden'); } };
+  logo.removeAttribute('src'); logo.src = chain[0];
+  const fi = $('founderImg'), fch = ['photo-oceane.png', 'OCEANE GUIDE/photo-oceane.png']; let fj = 0;
+  fi.onerror = () => { fj++; if (fj < fch.length) fi.src = fch[fj]; else fi.style.display = 'none'; };
+  fi.removeAttribute('src'); fi.src = fch[0];
+  createPetals(); renderCountries(); renderAll(); handleReturn();
+  const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = () => { initSupabase(); loadRemoteBooks(); pullPublic(); }; s.onerror = () => {}; document.head.appendChild(s);
+})();
+
+</script>
+</body>
+</html>
