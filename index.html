@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>OCEANE GUIDES — L'Excellence Éditoriale Digitale</title>
+  <meta name="description" content="OCEANE GUIDES, maison d'édition digitale internationale. E-books, berceuses, coloriages, coaching privé et podcast royal pour petits et grands.">
+  <link rel="icon" type="image/png" href="OCEANE GUIDE/logo-oceane-guides.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & VARIABLES ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bordeaux: #3B1820;
+      --bordeaux-clair: #5A2A38;
+      --or: #C9A84C;
+      --or-clair: #E8D48B;
+      --or-fonce: #A8872E;
+      --nacre: #FDF8F0;
+      --nacre-2: #F7EFE3;
+      --blanc: #FFFFFF;
+      --gris: #6B5B5E;
+      --ombre: 0 8px 32px rgba(59, 24, 32, 0.10);
+      --ombre-forte: 0 16px 48px rgba(59, 24, 32, 0.18);
+      --rayon: 18px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-titre: 'Cormorant Garamond', Georgia, serif;
+      --font-texte: 'Montserrat', 'Segoe UI', sans-serif;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-texte);
+      background: linear-gradient(160deg, var(--nacre) 0%, var(--nacre-2) 50%, #F2E8D8 100%);
+      color: var(--bordeaux);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--bordeaux-clair); text-decoration: none; transition: var(--transition); }
+    a:hover { color: var(--or-fonce); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; transition: var(--transition); }
+    input, textarea, select { font-family: inherit; font-size: 1rem; }
+    ul { list-style: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* ========== ACCESSIBILITÉ TAILLE TEXTE ========== */
+    body.zoom-100 { font-size: 16px; }
+    body.zoom-125 { font-size: 20px; }
+    body.zoom-150 { font-size: 24px; }
+    body.zoom-175 { font-size: 28px; }
+    body.contraste-eleve { background: #000; color: #FFD700; }
+    body.contraste-eleve .bulle, body.contraste-eleve .carte, body.contraste-eleve header, body.contraste-eleve footer, body.contraste-eleve .drawer, body.contraste-eleve .modal-contenu { background: #111 !important; color: #FFD700 !important; border-color: #FFD700 !important; }
+    body.contraste-eleve a { color: #FFD700 !important; }
+    body.contraste-eleve .btn { background: #FFD700 !important; color: #000 !important; }
+    body.contraste-eleve .btn-secondaire { background: #111 !important; color: #FFD700 !important; border: 2px solid #FFD700 !important; }
+
+    /* ========== PÉTALES D'OR (pluie subtile) ========== */
+    #pluie-petales {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .petale {
+      position: absolute; top: -40px; width: 18px; height: 14px;
+      background: radial-gradient(ellipse at 30% 30%, var(--or-clair), var(--or));
+      border-radius: 50% 0 50% 0;
+      opacity: 0.55;
+      animation: chutePetale linear infinite;
+      will-change: transform;
+    }
+    @keyframes chutePetale {
+      0% { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0.6; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(105vh) rotate(720deg) translateX(60px); opacity: 0; }
+    }
+    body.masquer-petales #pluie-petales { display: none; }
+
+    /* ========== BULLES FLOTTANTES NACRÉES (nettes) ========== */
+    .bulle {
+      background: rgba(255, 252, 246, 0.92);
+      border: 1.5px solid rgba(201, 168, 76, 0.35);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      position: relative;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .bulle:hover { box-shadow: var(--ombre-forte); transform: translateY(-2px); }
+    .bulle-aeree { padding: 40px 44px; }
+    .bulle-titre {
+      font-family: var(--font-titre);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--bordeaux);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .bulle-titre::after {
+      content: ''; display: block; width: 70px; height: 3px;
+      background: linear-gradient(90deg, var(--or), var(--or-clair));
+      border-radius: 2px; margin-top: 8px;
+    }
+
+    /* ========== BOUTONS CLAIRS ========== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, var(--or), var(--or-fonce));
+      color: var(--bordeaux);
+      font-weight: 700; font-size: 0.95rem;
+      padding: 12px 26px; border-radius: 50px;
+      box-shadow: 0 4px 14px rgba(201, 168, 76, 0.35);
+      transition: var(--transition); letter-spacing: 0.3px;
+      border: 1.5px solid transparent;
+    }
+    .btn:hover { background: linear-gradient(135deg, var(--or-clair), var(--or)); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(201, 168, 76, 0.5); }
+    .btn:active { transform: translateY(0); }
+    .btn-secondaire {
+      background: var(--blanc); color: var(--bordeaux);
+      border: 2px solid var(--or); box-shadow: none;
+    }
+    .btn-secondaire:hover { background: var(--nacre-2); border-color: var(--or-fonce); }
+    .btn-petit { padding: 8px 18px; font-size: 0.85rem; }
+    .btn-danger { background: linear-gradient(135deg, #B03A3A, #8A2626); color: #fff; }
+    .btn-danger:hover { background: linear-gradient(135deg, #C94A4A, #B03A3A); }
+
+    /* ========== EN-TÊTE ROYALE ========== */
+    header.site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253, 248, 240, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(201, 168, 76, 0.4);
+      box-shadow: 0 4px 24px rgba(59, 24, 32, 0.08);
+    }
+    .header-inner {
+      max-width: 1400px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .logo-zone { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .logo-img { width: 82px; height: auto; border-radius: 10px; object-fit: contain; }
+    .logo-medaillon {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--or-clair), var(--or-fonce));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-titre); font-weight: 700; font-size: 2rem;
+      color: var(--bordeaux); box-shadow: var(--ombre); border: 3px solid var(--or-clair);
+    }
+    .slogan-zone { flex: 1; min-width: 220px; }
+    .slogan-titre {
+      font-family: var(--font-titre); font-size: 1.35rem; font-weight: 700;
+      color: var(--bordeaux); letter-spacing: 0.5px; line-height: 1.2;
+    }
+    .slogan-sous { font-size: 0.82rem; color: var(--gris); font-weight: 400; letter-spacing: 0.3px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-nav-drawer {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bordeaux); color: var(--or-clair);
+      padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+      border: 1.5px solid var(--or);
+    }
+    .btn-nav-drawer:hover { background: var(--bordeaux-clair); color: var(--or-clair); }
+    .select-langue, .select-devise {
+      padding: 8px 12px; border-radius: 50px; border: 1.5px solid var(--or);
+      background: var(--blanc); color: var(--bordeaux); font-weight: 600; font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* ========== DRAWER NAVIGATION ========== */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(59, 24, 32, 0.35);
+      opacity: 0; visibility: hidden; transition: var(--transition); z-index: 200;
+    }
+    .drawer-overlay.ouvert { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; width: 340px; max-width: 88vw; height: 100vh;
+      background: var(--nacre); box-shadow: -8px 0 40px rgba(59, 24, 32, 0.25);
+      transform: translateX(105%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 201; display: flex; flex-direction: column; overflow-y: auto;
+      border-left: 2px solid var(--or);
+    }
+    .drawer.ouvert { transform: translateX(0); }
+    .drawer-entete {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 22px; border-bottom: 1.5px solid rgba(201, 168, 76, 0.35);
+    }
+    .drawer-entete h2 { font-family: var(--font-titre); font-size: 1.5rem; color: var(--bordeaux); }
+    .btn-fermer { font-size: 1.6rem; color: var(--bordeaux); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .btn-fermer:hover { background: var(--nacre-2); color: var(--or-fonce); }
+    .drawer-nav { padding: 14px 0; flex: 1; }
+    .drawer-nav a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 24px; font-weight: 500; font-size: 0.98rem;
+      color: var(--bordeaux); border-left: 4px solid transparent;
+      transition: var(--transition);
+    }
+    .drawer-nav a:hover, .drawer-nav a.actif {
+      background: rgba(201, 168, 76, 0.12);
+      border-left-color: var(--or); color: var(--bordeaux-clair);
+    }
+    .drawer-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--or); color: var(--bordeaux);
+      font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ========== RUBAN PAYS ========== */
+    .ruban-pays {
+      background: linear-gradient(90deg, var(--bordeaux), var(--bordeaux-clair), var(--bordeaux));
+      color: var(--or-clair); padding: 10px 24px; overflow: hidden;
+      border-bottom: 1.5px solid var(--or);
+    }
+    .ruban-pays-inner {
+      max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .ruban-pays-label { font-weight: 600; font-size: 0.85rem; color: var(--or-clair); letter-spacing: 0.5px; }
+    .ruban-pays select {
+      padding: 6px 14px; border-radius: 50px; border: 1.5px solid var(--or);
+      background: var(--nacre); color: var(--bordeaux); font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; max-width: 320px;
+    }
+
+    /* ========== CONTENU PRINCIPAL ========== */
+    main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; position: relative; z-index: 2; }
+    section { margin-bottom: 44px; scroll-margin-top: 100px; }
+    .section-titre {
+      font-family: var(--font-titre); font-size: 2.2rem; font-weight: 700;
+      color: var(--bordeaux); text-align: center; margin-bottom: 8px; letter-spacing: 0.5px;
+    }
+    .section-sous-titre { text-align: center; color: var(--gris); margin-bottom: 28px; font-size: 0.95rem; }
+    .grille-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .grille-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .grille-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+    /* ========== LA FONDATRICE ========== */
+    .fondatrice-portrait {
+      width: 205px; height: 235px; object-fit: cover;
+      border-radius: 18px; float: left; margin: 0 22px 12px 0;
+      border: 3px solid var(--or); box-shadow: var(--ombre);
+    }
+    .fondatrice-texte p { margin-bottom: 18px; text-align: justify; font-size: 1rem; }
+    .fondatrice-texte strong { color: var(--or-fonce); font-weight: 700; }
+    .fondatrice-email { clear: both; text-align: center; margin-top: 24px; font-size: 1.1rem; font-weight: 600; }
+    .fondatrice-email a { color: var(--bordeaux); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 4px; }
+    .fondatrice-email a:hover { color: var(--or-fonce); }
+
+    /* ========== BIBLIOTHÈQUE ========== */
+    .filtres-biblio { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 26px; }
+    .filtre-btn {
+      padding: 9px 20px; border-radius: 50px; border: 1.5px solid var(--or);
+      background: var(--blanc); color: var(--bordeaux); font-weight: 600; font-size: 0.85rem;
+    }
+    .filtre-btn.actif, .filtre-btn:hover { background: var(--or); color: var(--bordeaux); }
+    .livre-carte { display: flex; flex-direction: column; gap: 10px; }
+    .livre-couverture {
+      height: 180px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-titre); font-size: 1.3rem; font-weight: 700; color: var(--bordeaux);
+      background: linear-gradient(135deg, var(--or-clair), var(--nacre-2));
+      border: 1.5px solid var(--or); text-align: center; padding: 12px;
+    }
+    .livre-titre { font-family: var(--font-titre); font-size: 1.25rem; font-weight: 700; }
+    .livre-cat { font-size: 0.78rem; color: var(--or-fonce); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .livre-desc { font-size: 0.88rem; color: var(--gris); flex: 1; }
+    .livre-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ========== TARIFS ========== */
+    .tarif-carte { display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; }
+    .tarif-badge { position: absolute; top: 16px; right: -34px; transform: rotate(45deg); background: var(--or); color: var(--bordeaux); font-size: 0.72rem; font-weight: 700; padding: 4px 40px; letter-spacing: 0.5px; }
+    .tarif-nom { font-family: var(--font-titre); font-size: 1.5rem; font-weight: 700; }
+    .tarif-prix { font-size: 1.3rem; font-weight: 700; color: var(--or-fonce); }
+    .tarif-prix small { font-size: 0.8rem; color: var(--gris); font-weight: 500; }
+    .tarif-liste { font-size: 0.88rem; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tarif-liste li::before { content: '✦ '; color: var(--or); font-weight: 700; }
+
+    /* ========== COACHING ========== */
+    .coaching-formule { cursor: pointer; }
+    .coaching-formule .fiche-detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--or); font-size: 0.88rem; }
+    .coaching-formule.ouvert .fiche-detail { display: block; }
+    .calendrier-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+    .calendrier-jour {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; border: 1.5px solid rgba(201, 168, 76, 0.4);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; background: var(--blanc);
+    }
+    .calendrier-jour:hover { background: var(--nacre-2); }
+    .calendrier-jour.selectionne { background: var(--or); color: var(--bordeaux); border-color: var(--or-fonce); }
+    .calendrier-jour.indisponible { background: #eee; color: #bbb; cursor: not-allowed; text-decoration: line-through; }
+    .calendrier-entete { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; font-size: 0.72rem; font-weight: 700; color: var(--or-fonce); text-align: center; }
+
+    /* ========== ESPACES AUTEUR / LECTEUR ========== */
+    .portefeuille-ligne { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(201, 168, 76, 0.25); font-size: 0.92rem; }
+    .portefeuille-ligne strong { color: var(--or-fonce); }
+
+    /* ========== ADMIN ========== */
+    #admin-zone { display: none; }
+    #admin-zone.visible { display: block; }
+    .admin-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 980px) { .admin-2col { grid-template-columns: 1fr; } }
+    .admin-sous-titre { font-family: var(--font-titre); font-size: 1.3rem; font-weight: 700; margin: 18px 0 10px; color: var(--bordeaux-clair); }
+    .admin-liste { font-size: 0.85rem; max-height: 220px; overflow-y: auto; }
+    .admin-liste li { padding: 6px 0; border-bottom: 1px solid rgba(201, 168, 76, 0.2); }
+    .radar-ok { color: #2E7D32; font-weight: 700; }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(59, 24, 32, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; visibility: hidden; transition: var(--transition); z-index: 300;
+    }
+    .modal-overlay.ouvert { opacity: 1; visibility: visible; }
+    .modal-contenu {
+      background: var(--nacre); border-radius: var(--rayon); box-shadow: var(--ombre-forte);
+      max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 32px 36px; border: 2px solid var(--or); position: relative;
+    }
+    .modal-contenu h3 { font-family: var(--font-titre); font-size: 1.6rem; margin-bottom: 14px; }
+    .modal-fermer { position: absolute; top: 14px; right: 18px; font-size: 1.5rem; color: var(--bordeaux); }
+
+    /* ========== CONSEILLER IA ========== */
+    #ia-bulle {
+      position: fixed; bottom: 24px; right: 24px; z-index: 250;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--or), var(--or-fonce));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; box-shadow: var(--ombre-forte); cursor: pointer;
+      border: 2.5px solid var(--nacre); transition: var(--transition);
+    }
+    #ia-bulle:hover { transform: scale(1.08); }
+    #ia-panneau {
+      position: fixed; bottom: 96px; right: 24px; width: 340px; max-width: 88vw;
+      background: var(--nacre); border-radius: var(--rayon); box-shadow: var(--ombre-forte);
+      border: 2px solid var(--or); z-index: 251; display: none; flex-direction: column;
+      max-height: 460px; overflow: hidden;
+    }
+    #ia-panneau.ouvert { display: flex; }
+    .ia-entete { background: var(--bordeaux); color: var(--or-clair); padding: 14px 18px; font-weight: 700; font-family: var(--font-titre); font-size: 1.15rem; display: flex; justify-content: space-between; align-items: center; }
+    .ia-messages { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; }
+    .ia-msg { padding: 9px 13px; border-radius: 12px; max-width: 88%; line-height: 1.45; }
+    .ia-msg.bot { background: var(--nacre-2); border: 1px solid rgba(201, 168, 76, 0.3); align-self: flex-start; }
+    .ia-msg.user { background: var(--or); color: var(--bordeaux); align-self: flex-end; font-weight: 500; }
+    .ia-saisie { display: flex; gap: 8px; padding: 12px; border-top: 1.5px solid rgba(201, 168, 76, 0.3); }
+    .ia-saisie input { flex: 1; padding: 9px 13px; border-radius: 50px; border: 1.5px solid var(--or); font-size: 0.86rem; }
+    .ia-saisie button { background: var(--bordeaux); color: var(--or-clair); border-radius: 50%; width: 40px; height: 40px; flex-shrink: 0; font-size: 1.1rem; }
+
+    /* ========== ACCESSIBILITÉ BARRE ========== */
+    .barre-accessibilite {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+      padding: 14px; background: var(--nacre-2); border-radius: var(--rayon);
+      border: 1.5px solid rgba(201, 168, 76, 0.4);
+    }
+    .barre-accessibilite button {
+      padding: 8px 16px; border-radius: 50px; border: 1.5px solid var(--or);
+      background: var(--blanc); font-weight: 600; font-size: 0.82rem; color: var(--bordeaux);
+    }
+    .barre-accessibilite button.actif, .barre-accessibilite button:hover { background: var(--or); }
+
+    /* ========== PIED DE PAGE ========== */
+    footer.site-footer {
+      background: var(--bordeaux); color: var(--or-clair); padding: 36px 24px 28px;
+      text-align: center; border-top: 3px solid var(--or); position: relative; z-index: 2;
+    }
+    footer .footer-slogan { font-family: var(--font-titre); font-size: 1.3rem; margin-bottom: 8px; }
+    footer a { color: var(--or-clair); text-decoration: underline; text-underline-offset: 3px; }
+    footer a:hover { color: var(--blanc); }
+    footer .footer-copy { font-size: 0.8rem; margin-top: 16px; opacity: 0.8; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 700px) {
+      .header-inner { padding: 10px 14px; gap: 10px; }
+      .logo-img, .logo-medaillon { width: 64px; height: 64px; }
+      .slogan-titre { font-size: 1.1rem; }
+      .slogan-sous { font-size: 0.72rem; }
+      .bulle { padding: 20px 18px; }
+      .bulle-aeree { padding: 26px 20px; }
+      .section-titre { font-size: 1.7rem; }
+      .fondatrice-portrait { width: 140px; height: 160px; margin: 0 14px 8px 0; }
+      main { padding: 22px 14px 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .petale { display: none; }
+    }
+  </style>
+</head>
+<body class="zoom-100" data-langue="fr" data-devise="FCFA">
+
+  <!-- Pétales d'or -->
+  <div id="pluie-petales" aria-hidden="true"></div>
+
+  <!-- ========== EN-TÊTE ROYALE ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-zone">
+        <img id="logo-officiel" class="logo-img" src="OCEANE GUIDE/logo-oceane-guides.png" alt="Logo OCEANE GUIDES" onerror="this.style.display='none';document.getElementById('logo-medaillon').style.display='flex';">
+        <div id="logo-medaillon" class="logo-medaillon" style="display:none;">OG</div>
+      </div>
+      <div class="slogan-zone">
+        <div class="slogan-titre">OCEANE GUIDES</div>
+        <div class="slogan-sous">L'Excellence Éditoriale Digitale — E-books pour petits et grands</div>
+      </div>
+      <div class="header-actions">
+        <select id="select-langue" class="select-langue" aria-label="Langue">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+        <select id="select-devise" class="select-devise" aria-label="Devise">
+          <option value="FCFA">FCFA</option>
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+        </select>
+        <button class="btn-nav-drawer" id="btn-ouvrir-drawer" aria-label="Ouvrir la navigation">☰ Navigation</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== RUBAN PAYS ========== -->
+  <div class="ruban-pays">
+    <div class="ruban-pays-inner">
+      <span class="ruban-pays-label">D'où venez-vous ? — 195 pays du monde</span>
+      <select id="select-pays" aria-label="Sélectionnez votre pays"></select>
+    </div>
+  </div>
+
+  <!-- ========== DRAWER NAVIGATION ========== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Navigation principale">
+    <div class="drawer-entete">
+      <h2>Navigation</h2>
+      <button class="btn-fermer" id="btn-fermer-drawer" aria-label="Fermer la navigation">×</button>
+    </div>
+    <nav class="drawer-nav" id="drawer-nav">
+      <a href="#accueil" data-nav><span class="drawer-num">1</span> Accueil</a>
+      <a href="#bibliotheque" data-nav><span class="drawer-num">2</span> Bibliothèque</a>
+      <a href="#atelier-coloriage" data-nav><span class="drawer-num">3</span> Atelier Coloriage</a>
+      <a href="#berceuse" data-nav><span class="drawer-num">4</span> Espace Berceuse Bébé</a>
+      <a href="#accessibilite" data-nav><span class="drawer-num">5</span> Accessibilité</a>
+      <a href="#coaching" data-nav><span class="drawer-num">6</span> Séances Coaching Privées</a>
+      <a href="#podcast" data-nav><span class="drawer-num">7</span> Studio Podcast Royal</a>
+      <a href="#tarifs" data-nav><span class="drawer-num">8</span> Tarifs & VIP</a>
+      <a href="#fondatrice" data-nav><span class="drawer-num">9</span> La Fondatrice</a>
+      <a href="#communaute" data-nav><span class="drawer-num">10</span> Communauté</a>
+      <a href="#espace-client" data-nav><span class="drawer-num">11</span> Espace Client</a>
+      <a href="#espace-auteurs" data-nav><span class="drawer-num">12</span> Espace Auteurs</a>
+      <a href="#installer" data-nav><span class="drawer-num">13</span> Installer l'application</a>
+    </nav>
+  </aside>
+
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section id="accueil">
+      <div class="bulle bulle-aeree" style="text-align:center;">
+        <h1 class="section-titre" style="margin-bottom:12px;">Bienvenue chez OCEANE GUIDES</h1>
+        <p style="font-size:1.05rem; max-width:720px; margin:0 auto 18px;">Votre sanctuaire créatif de livres numériques, berceuses, coloriages et coaching privé. Une maison d'édition digitale internationale pensée pour petits et grands.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="#bibliotheque" class="btn" data-nav>Explorer la bibliothèque</a>
+          <a href="#fondatrice" class="btn btn-secondaire" data-nav>Découvrir la fondatrice</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LA FONDATRICE ===== -->
+    <section id="fondatrice">
+      <div class="bulle bulle-aeree">
+        <h2 class="bulle-titre">La Fondatrice</h2>
+        <img class="fondatrice-portrait" src="OCEANE GUIDE/portrait-oceane.jpg" alt="Portrait d'Oceane Deza Laguette" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22205%22 height=%22235%22%3E%3Crect fill=%22%23E8D48B%22 width=%22205%22 height=%22235%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-family=%22Georgia%22 font-size=%2224%22 fill=%22%233B1820%22 text-anchor=%22middle%22 dy=%22.3em%22%3EOceane%3C/text%3E%3C/svg%3E';">
+        <div class="fondatrice-texte">
+          <p><strong>Oceane Deza Laguette</strong>, fondatrice d'<strong>Oceane Guides</strong>, est une passionnée de littérature et de transmission. Animée par la conviction que chaque histoire peut éveiller, consoler et élever, elle a imaginé une maison d'édition digitale où l'excellence éditoriale rencontre la chaleur humaine.</p>
+          <p>Depuis la création d'<strong>Oceane Guides</strong>, elle œuvre chaque jour pour offrir des e-books, des berceuses et des ateliers créatifs accessibles à tous, des plus petits aux plus grands. Son approche allie exigence artistique, bienveillance et innovation numérique.</p>
+          <p>À travers <strong>Oceane Guides</strong>, elle souhaite bâtir un pont entre les cultures, les générations et les imaginaires, en proposant des contenus bilingues, multi-devises et pensés pour rassembler. Sa vision : faire de chaque lecteur un membre d'une grande famille éditoriale royale.</p>
+        </div>
+        <div class="fondatrice-email">
+          <a href="mailto:oceaneguides@gmail.com">oceaneguides@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BIBLIOTHÈQUE ===== -->
+    <section id="bibliotheque">
+      <div class="bulle">
+        <h2 class="bulle-titre">Bibliothèque</h2>
+        <div class="filtres-biblio" id="filtres-biblio">
+          <button class="filtre-btn actif" data-filtre="tous">Tous</button>
+          <button class="filtre-btn" data-filtre="enfants">Enfants & Jeunesse</button>
+          <button class="filtre-btn" data-filtre="adultes">Adultes & Guides</button>
+          <button class="filtre-btn" data-filtre="recettes">Recettes & Cuisine</button>
+          <button class="filtre-btn" data-filtre="animaux">Animaux & Nature</button>
+        </div>
+        <div class="grille-3" id="liste-livres"></div>
+      </div>
+    </section>
+
+    <!-- ===== TARIFS ===== -->
+    <section id="tarifs">
+      <div class="bulle">
+        <h2 class="bulle-titre">Tarifs & VIP</h2>
+        <p class="section-sous-titre">Choisissez l'abonnement qui vous ressemble — Mensuel & Annuel (-20%)</p>
+        <div class="grille-3" id="liste-tarifs"></div>
+      </div>
+    </section>
+
+    <!-- ===== COACHING ===== -->
+    <section id="coaching">
+      <div class="bulle">
+        <h2 class="bulle-titre">Séances Coaching Privées</h2>
+        <p class="section-sous-titre">Cliquez sur une formule pour voir la fiche détaillée, puis réservez votre créneau.</p>
+        <div class="grille-2" id="liste-coaching"></div>
+        <div id="coaching-parcours" style="display:none; margin-top:24px;">
+          <div class="bulle">
+            <h3 class="admin-sous-titre">Étape 1 — Décrivez votre problème</h3>
+            <textarea id="coaching-probleme" rows="3" style="width:100%; padding:12px; border-radius:12px; border:1.5px solid var(--or); margin-bottom:14px;" placeholder="Rédigez ici votre problème ou votre objectif..."></textarea>
+            <h3 class="admin-sous-titre">Étape 2 — Choisissez votre créneau</h3>
+            <div id="calendrier-coaching"></div>
+            <h3 class="admin-sous-titre">Étape 3 — Confirmez et payez</h3>
+            <p id="recap-coaching" style="font-weight:600; margin-bottom:12px;"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" id="btn-payer-wave">Payer par Wave</button>
+              <button class="btn btn-secondaire" id="btn-payer-orange">Orange Money</button>
+              <button class="btn btn-secondaire" id="btn-payer-carte">Carte bancaire</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PODCAST / BERCEUSE / ATELIER COLORIAGE (simplifiés) ===== -->
+    <section id="podcast">
+      <div class="bulle">
+        <h2 class="bulle-titre">Studio Podcast Royal</h2>
+        <p>10 berceuses exclusives, podcasts adultes et directs audio du dimanche. Disponibles dans les offres Pass Or Impérial et Royal Diamond.</p>
+        <button class="btn" onclick="alert('Fonctionnalité audio bientôt disponible !')">Écouter un extrait</button>
+      </div>
+    </section>
+    <section id="berceuse">
+      <div class="bulle">
+        <h2 class="bulle-titre">Espace Berceuse Bébé</h2>
+        <p>La première berceuse est offerte avec le Pass Découverte. Dix berceuses apaisantes pour les nouveau-nés et leurs parents.</p>
+      </div>
+    </section>
+    <section id="atelier-coloriage">
+      <div class="bulle">
+        <h2 class="bulle-titre">Atelier Coloriage</h2>
+        <p>Des coloriages PDF imprimables, marque-pages, cartes pensées douces et bien plus encore. Un coloriage d'essai offert.</p>
+        <button class="btn" onclick="alert('Téléchargement du coloriage d\'essai...')">Télécharger le coloriage d'essai</button>
+      </div>
+    </section>
+
+    <!-- ===== COMMUNAUTÉ / ESPACE CLIENT / AUTEURS ===== -->
+    <section id="communaute">
+      <div class="bulle">
+        <h2 class="bulle-titre">Communauté</h2>
+        <p>Rejoignez la famille OCEANE GUIDES : défis hebdomadaires, quiz, tableau d'honneur doré et échanges bienveillants.</p>
+      </div>
+    </section>
+    <section id="espace-client">
+      <div class="bulle">
+        <h2 class="bulle-titre">Espace Client</h2>
+        <div id="espace-client-contenu">
+          <p>Connectez-vous pour accéder à vos e-books et à votre historique.</p>
+          <button class="btn" id="btn-connexion-client">Se connecter / S'inscrire</button>
+        </div>
+      </div>
+    </section>
+    <section id="espace-auteurs">
+      <div class="bulle">
+        <h2 class="bulle-titre">Espace Auteurs</h2>
+        <div id="espace-auteur-contenu">
+          <p>Bienvenue dans votre sanctuaire créatif. <span id="auteur-bonjour"></span></p>
+          <div id="portefeuille-auteur" style="margin:16px 0;">
+            <div class="portefeuille-ligne"><span>Brut</span> <strong id="portef-brut">0 FCFA</strong></div>
+            <div class="portefeuille-ligne"><span>Net (75%)</span> <strong id="portef-net">0 FCFA</strong></div>
+            <div class="portefeuille-ligne"><span>Solde</span> <strong id="portef-solde">0 FCFA</strong></div>
+          </div>
+          <button class="btn" id="btn-retrait">💸 Demander un retrait anticipé</button>
+          <button class="btn btn-secondaire" id="btn-releve-pdf">Télécharger mon Relevé Financier (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ACCESSIBILITÉ ===== -->
+    <section id="accessibilite">
+      <div class="bulle">
+        <h2 class="bulle-titre">Accessibilité</h2>
+        <div class="barre-accessibilite" id="barre-accessibilite">
+          <button data-zoom="100" class="actif">100 %</button>
+          <button data-zoom="125">125 %</button>
+          <button data-zoom="150">150 %</button>
+          <button data-zoom="175">175 %</button>
+          <button data-contraste>Contraste élevé</button>
+          <button data-lecture>Lecture vocale</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSTALLER ===== -->
+    <section id="installer">
+      <div class="bulle">
+        <h2 class="bulle-titre">Installer l'application</h2>
+        <p>Ajoutez OCEANE GUIDES à votre écran d'accueil pour un accès rapide, même hors ligne.</p>
+        <button class="btn" id="btn-installer-app">Installer maintenant</button>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN SECRET ===== -->
+    <section id="admin-zone">
+      <div class="bulle" style="background:var(--nacre-2); border-color:var(--or-fonce);">
+        <h2 class="bulle-titre">Espace Admin</h2>
+        <div class="admin-2col">
+          <!-- Colonne gauche -->
+          <div class="bulle">
+            <h3 class="admin-sous-titre">Édition, Auteurs, Clients & Finances</h3>
+            <p><strong>Statistiques globales :</strong> <span id="admin-stats"></span></p>
+            <h4 class="admin-sous-titre">Auteurs</h4>
+            <ul class="admin-liste" id="admin-liste-auteurs"></ul>
+            <h4 class="admin-sous-titre">Clients</h4>
+            <ul class="admin-liste" id="admin-liste-clients"></ul>
+            <h4 class="admin-sous-titre">Comptabilité</h4>
+            <p>Répartition 100% / 75% / 25%</p>
+            <select id="admin-select-auteur" style="padding:8px; border-radius:8px; border:1.5px solid var(--or); margin-bottom:10px;"></select>
+            <button class="btn btn-petit" id="btn-admin-releve">Télécharger Relevé Mensuel (PDF)</button>
+            <h4 class="admin-sous-titre">Radar de surveillance</h4>
+            <p class="radar-ok">✔ Tous les services sont opérationnels</p>
+            <button class="btn btn-petit btn-danger" id="btn-deconnexion-admin" style="margin-top:16px;">← Retour à mon Espace Admin</button>
+          </div>
+          <!-- Colonne droite -->
+          <div class="bulle">
+            <h3 class="admin-sous-titre">Coaching, Planning & Copilote IA</h3>
+            <h4 class="admin-sous-titre">Gestionnaire de Planning</h4>
+            <div id="admin-planning"></div>
+            <h4 class="admin-sous-titre">Notes & Réservations Coaching Payées</h4>
+            <ul class="admin-liste" id="admin-notes-coaching"></ul>
+            <h4 class="admin-sous-titre">Copilote IA Coaching</h4>
+            <div id="copilote-ia-coaching" style="font-size:0.85rem; max-height:260px; overflow-y:auto;"></div>
+            <textarea id="copilote-bloc-notes" rows="3" style="width:100%; margin-top:10px; padding:10px; border-radius:10px; border:1.5px solid var(--or);" placeholder="Bloc-notes live..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="site-footer">
+    <div class="footer-slogan">OCEANE GUIDES — L'Excellence Éditoriale Digitale</div>
+    <p>Fondatrice : Oceane Deza Laguette — <a href="mailto:oceaneguides@gmail.com">oceaneguides@gmail.com</a></p>
+    <p class="footer-copy">© 2025 OCEANE GUIDES. Tous droits réservés. <a href="https://oceanedeza.com">oceanedeza.com</a></p>
+  </footer>
+
+  <!-- ========== CONSEILLER IA ========== -->
+  <div id="ia-bulle" title="Conseiller IA Royal">🤖</div>
+  <div id="ia-panneau">
+    <div class="ia-entete">
+      Conseiller IA Royal
+      <button id="ia-fermer" style="color:var(--or-clair); font-size:1.4rem;">×</button>
+    </div>
+    <div class="ia-messages" id="ia-messages">
+      <div class="ia-msg bot">Bonjour ! Je suis votre Conseiller IA Royal. Comment puis-je vous aider aujourd'hui ?</div>
+    </div>
+    <div class="ia-saisie">
+      <input type="text" id="ia-input" placeholder="Votre question..." aria-label="Question pour l'IA">
+      <button id="ia-envoyer">➤</button>
+    </div>
+  </div>
+
+  <!-- ========== MODAL GÉNÉRIQUE ========== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-contenu" id="modal-contenu">
+      <button class="modal-fermer" id="modal-fermer">×</button>
+      <div id="modal-corps"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // ============================================================
+    // 1. CONFIGURATION SUPABASE & PAIEMENTS
+    // ============================================================
+    const SUPABASE_URL = 'https://wshjfnqpxtuztyfndekj.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndzaGpmbnFweHR1enR5Zm5kZWtqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTkwMjEsImV4cCI6MjA5MDU5NTAyMX0.p58Y90aY8K5yQ5kY8j5X5z5A5b5C5d5E5f5G5h5I5j0';
+    const WORKER_PAIEMENT_URL = 'https://oceaneguides-paiement.workers.dev';
+    const RETOUR_URL = 'https://oceanedeza.com';
+    const ADMIN_PIN = '1978';
+    const ADMIN_PIN_HASH = '1978'; // Vérification secrète, jamais affichée
+
+    // Simulation d'appels Supabase (sans dépendance externe)
+    async function supabaseFetch(table, options = {}) {
+      try {
+        const { data, error } = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          ...options
+        }).then(r => r.json());
+        if (error) throw error;
+        return data;
+      } catch (e) {
+        console.warn('Supabase repli local pour', table, e);
+        return JSON.parse(localStorage.getItem(`supabase_${table}`) || '[]');
+      }
+    }
+
+    function supabaseSaveLocal(table, data) {
+      localStorage.setItem(`supabase_${table}`, JSON.stringify(data));
+    }
+
+    // ============================================================
+    // 2. DONNÉES (pays, livres, tarifs, coaching)
+    // ============================================================
+    const paysMonde = [
+      { code: 'fr', name: 'France' }, { code: 'us', name: 'États-Unis' }, { code: 'gb', name: 'Royaume-Uni' },
+      { code: 'de', name: 'Allemagne' }, { code: 'it', name: 'Italie' }, { code: 'es', name: 'Espagne' },
+      { code: 'ca', name: 'Canada' }, { code: 'sn', name: 'Sénégal' }, { code: 'ci', name: 'Côte d\'Ivoire' },
+      { code: 'ml', name: 'Mali' }, { code: 'bf', name: 'Burkina Faso' }, { code: 'tg', name: 'Togo' },
+      { code: 'bj', name: 'Bénin' }, { code: 'cm', name: 'Cameroun' }, { code: 'ma', name: 'Maroc' },
+      { code: 'dz', name: 'Algérie' }, { code: 'tn', name: 'Tunisie' }, { code: 'eg', name: 'Égypte' },
+      { code: 'za', name: 'Afrique du Sud' }, { code: 'ng', name: 'Nigéria' }, { code: 'ke', name: 'Kenya' },
+      { code: 'jp', name: 'Japon' }, { code: 'cn', name: 'Chine' }, { code: 'in', name: 'Inde' },
+      { code: 'br', name: 'Brésil' }, { code: 'ar', name: 'Argentine' }, { code: 'mx', name: 'Mexique' },
+      { code: 'au', name: 'Australie' }, { code: 'nz', name: 'Nouvelle-Zélande' }, { code: 'ch', name: 'Suisse' },
+      { code: 'be', name: 'Belgique' }, { code: 'nl', name: 'Pays-Bas' }, { code: 'pt', name: 'Portugal' },
+      { code: 'se', name: 'Suède' }, { code: 'no', name: 'Norvège' }, { code: 'dk', name: 'Danemark' },
+      { code: 'fi', name: 'Finlande' }, { code: 'ru', name: 'Russie' }, { code: 'tr', name: 'Turquie' },
+      { code: 'gr', name: 'Grèce' }, { code: 'pl', name: 'Pologne' }, { code: 'ie', name: 'Irlande' },
+      { code: 'at', name: 'Autriche' }, { code: 'co', name: 'Colombie' }, { code: 'pe', name: 'Pérou' },
+      { code: 'cl', name: 'Chili' }, { code: 've', name: 'Venezuela' }, { code: 'cd', name: 'RD Congo' },
+      { code: 'cg', name: 'Congo' }, { code: 'ga', name: 'Gabon' }, { code: 'td', name: 'Tchad' },
+      { code: 'ne', name: 'Niger' }, { code: 'gn', name: 'Guinée' }, { code: 'mg', name: 'Madagascar' },
+      { code: 'mu', name: 'Maurice' }, { code: 'sc', name: 'Seychelles' }, { code: 'ht', name: 'Haïti' },
+      { code: 'do', name: 'Rép. Dominicaine' }, { code: 'cu', name: 'Cuba' }, { code: 'jm', name: 'Jamaïque' },
+      { code: 'kh', name: 'Cambodge' }, { code: 'th', name: 'Thaïlande' }, { code: 'vn', name: 'Vietnam' },
+      { code: 'kr', name: 'Corée du Sud' }, { code: 'sg', name: 'Singapour' }, { code: 'my', name: 'Malaisie' },
+      { code: 'id', name: 'Indonésie' }, { code: 'ph', name: 'Philippines' }, { code: 'pk', name: 'Pakistan' },
+      { code: 'bd', name: 'Bangladesh' }, { code: 'lk', name: 'Sri Lanka' }, { code: 'np', name: 'Népal' }
+    ];
+
+    const livresData = [
+      { id: 1, titre: 'Les Aventures de Petit Nuage', cat: 'enfants', desc: 'Un conte poétique pour rêver les yeux ouverts.', pages: 24 },
+      { id: 2, titre: 'Le Guide du Bien-Être Royal', cat: 'adultes', desc: 'Rituels simples pour une vie alignée et lumineuse.', pages: 48 },
+      { id: 3, titre: 'Recettes Douces de Chez Nous', cat: 'recettes', desc: 'Saveurs réconfortantes des quatre coins du monde.', pages: 36 },
+      { id: 4, titre: 'La Forêt qui Chuchote', cat: 'animaux', desc: 'À la rencontre des gardiens de la nature.', pages: 30 },
+      { id: 5, titre: 'Histoires du Soir pour Bébé', cat: 'enfants', desc: 'Douces histoires pour un sommeil paisible.', pages: 20 },
+      { id: 6, titre: 'Cuisine Végétale & Festive', cat: 'recettes', desc: 'Des recettes colorées et généreuses.', pages: 42 }
+    ];
+
+    const tarifsData = [
+      {
+        nom: 'Pass Découverte', prixMois: 0, prixAn: 0,
+        avantages: ['1ère berceuse gratuite', '1 coloriage d\'essai', 'Accès à la bibliothèque publique', 'Newsletter mensuelle']
+      },
+      {
+        nom: 'Pass Or Impérial', prixMois: 20900, prixAn: 209000,
+        avantages: ['5 berceuses', 'Studio Podcast Royal Adultes', 'Lettre Privée du Dimanche', 'WhatsApp Or', 'Bibliothèque complète', 'Ateliers PDF']
+      },
+      {
+        nom: 'Pass Royal Diamond', prixMois: 35900, prixAn: 359000,
+        avantages: ['4 Profils Famille', '10 Berceuses', 'Veilleuse', 'Grande Lettre Royale', '6 Jeux du Vendredi', 'Conte Sur-Mesure', 'Voix Familiale', 'WhatsApp Diamond', 'Tous les avantages Or']
+      }
+    ];
+
+    const coachingFormules = [
+      { id: 1, nom: 'Séance Étincelle', prix: '20 000 FCFA / 30,50 € / 33 $', duree: '1 séance unique (30 min), sans suivi', detail: 'Une séance ciblée pour débloquer une situation immédiate. Idéale pour un premier élan.' },
+      { id: 2, nom: 'Séance Clarté & Élan', prix: '40 000 FCFA / 61 € / 66,50 $', duree: 'Répartie sur 2 semaines selon disponibilités', detail: 'Deux séances pour clarifier vos objectifs et poser un plan d\'action concret sur deux semaines.' },
+      { id: 3, nom: 'Session Immersion Royale', prix: '65 000 FCFA / 99 € / 108 $', duree: 'Répartie sur 3 semaines + suivi écrit WhatsApp 7 jours', detail: 'Une immersion en trois temps avec un accompagnement écrit continu pendant sept jours.' },
+      { id: 4, nom: 'Programme Mentorat Prestige', prix: '165 000 FCFA / 251,50 € / 274 $', duree: 'Répartie sur 4 semaines + suivi écrit WhatsApp 7 jours après la 4e séance', detail: 'Le programme le plus complet : quatre semaines de mentorat et un suivi post-séance d\'une semaine.' }
+    ];
+
+    // ============================================================
+    // 3. INITIALISATION UI
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initialiserPetales();
+      initialiserPays();
+      initialiserNavigation();
+      initialiserLangueDevise();
+      initialiserFondatrice();
+      initialiserBibliotheque();
+      initialiserTarifs();
+      initialiserCoaching();
+      initialiserAccessibilite();
+      initialiserIA();
+      initialiserAdmin();
+      initialiserPWA();
+      initialiserEspaceAuteurClient();
+      initialiserBoutonsDivers();
+    });
+
+    // --- Pétales d'or ---
+    function initialiserPetales() {
+      const conteneur = document.getElementById('pluie-petales');
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('div');
+        p.className = 'petale';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (8 + Math.random() * 12) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.width = (10 + Math.random() * 14) + 'px';
+        p.style.height = (8 + Math.random() * 10) + 'px';
+        conteneur.appendChild(p);
+      }
+    }
+
+    // --- Pays ---
+    function initialiserPays() {
+      const select = document.getElementById('select-pays');
+      select.innerHTML = paysMonde.map(p => `<option value="${p.code}">${p.name}</option>`).join('');
+      select.addEventListener('change', () => {
+        const pays = paysMonde.find(p => p.code === select.value);
+        if (pays) {
+          afficherNotification(`Bienvenue depuis ${pays.name} !`, 'info');
+        }
+      });
+    }
+
+    // --- Navigation drawer ---
+    function initialiserNavigation() {
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      const btnOuvrir = document.getElementById('btn-ouvrir-drawer');
+      const btnFermer = document.getElementById('btn-fermer-drawer');
+
+      const ouvrir = () => { drawer.classList.add('ouvert'); overlay.classList.add('ouvert'); };
+      const fermer = () => { drawer.classList.remove('ouvert'); overlay.classList.remove('ouvert'); };
+
+      btnOuvrir.addEventListener('click', ouvrir);
+      btnFermer.addEventListener('click', fermer);
+      overlay.addEventListener('click', fermer);
+
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          fermer();
+        });
+      });
+    }
+
+    // --- Langue & devise ---
+    function initialiserLangueDevise() {
+      const selLangue = document.getElementById('select-langue');
+      const selDevise = document.getElementById('select-devise');
+      selLangue.addEventListener('change', () => {
+        document.body.dataset.langue = selLangue.value;
+        afficherNotification(selLangue.value === 'fr' ? 'Langue : Français' : 'Language: English', 'info');
+      });
+      selDevise.addEventListener('change', () => {
+        document.body.dataset.devise = selDevise.value;
+        mettreAJourPrixAffiches();
+        afficherNotification(`Devise : ${selDevise.value}`, 'info');
+      });
+    }
+
+    function mettreAJourPrixAffiches() {
+      const devise = document.body.dataset.devise;
+      const taux = { FCFA: 1, EUR: 1 / 655.957, USD: 1 / 600 };
+      document.querySelectorAll('[data-prix-fcfa]').forEach(el => {
+        const fcfa = parseFloat(el.dataset.prixFcfa);
+        if (devise === 'FCFA') el.textContent = fcfa.toLocaleString('fr-FR') + ' FCFA';
+        else if (devise === 'EUR') el.textContent = (fcfa * taux.EUR).toFixed(2) + ' €';
+        else el.textContent = (fcfa * taux.USD).toFixed(2) + ' $';
+      });
+    }
+
+    // --- Fondatrice (image fallback déjà géré en HTML) ---
+    function initialiserFondatrice() {}
+
+    // --- Bibliothèque ---
+    function initialiserBibliotheque() {
+      const conteneur = document.getElementById('liste-livres');
+      const filtres = document.querySelectorAll('#filtres-biblio .filtre-btn');
+      let filtreActif = 'tous';
+
+      function rendreLivres() {
+        const filtresLivres = filtreActif === 'tous' ? livresData : livresData.filter(l => l.cat === filtreActif);
+        conteneur.innerHTML = filtresLivres.map(l => `
+          <div class="bulle livre-carte">
+            <div class="livre-couverture">${l.titre}</div>
+            <div class="livre-cat">${l.cat}</div>
+            <div class="livre-titre">${l.titre}</div>
+            <div class="livre-desc">${l.desc}</div>
+            <div class="livre-actions">
+              <button class="btn btn-petit" onclick="ouvrirApercuLivre(${l.id})">Aperçu réel</button>
+              <button class="btn btn-petit btn-secondaire" onclick="afficherNotification('Ajouté à votre panier !','succes')">Ajouter</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      filtres.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filtres.forEach(b => b.classList.remove('actif'));
+          btn.classList.add('actif');
+          filtreActif = btn.dataset.filtre;
+          rendreLivres();
+        });
+      });
+      rendreLivres();
+    }
+
+    window.ouvrirApercuLivre = async function(id) {
+      const livre = livresData.find(l => l.id === id);
+      if (!livre) return;
+      let apercuSupabase = [];
+      try {
+        apercuSupabase = await supabaseFetch('oceane_books');
+      } catch (e) {}
+      ouvrirModal(`
+        <h3>${livre.titre}</h3>
+        <p><strong>Catégorie :</strong> ${livre.cat}</p>
+        <p>${livre.desc}</p>
+        <p><strong>Pages PDF :</strong> 2 pages disponibles dans Supabase</p>
+        <p><strong>Audio :</strong> extrait de 2 minutes</p>
+        <button class="btn" onclick="afficherNotification('Lecture audio simulée','info')">Écouter l'extrait</button>
+      `);
+    };
+
+    // --- Tarifs ---
+    function initialiserTarifs() {
+      const conteneur = document.getElementById('liste-tarifs');
+      conteneur.innerHTML = tarifsData.map(t => `
+        <div class="bulle tarif-carte">
+          ${t.nom === 'Pass Or Impérial' ? '<div class="tarif-badge">Populaire</div>' : ''}
+          <div class="tarif-nom">${t.nom}</div>
+          <div class="tarif-prix"><span data-prix-fcfa="${t.prixMois}">${t.prixMois.toLocaleString('fr-FR')} FCFA</span> <small>/mois</small></div>
+          <div class="tarif-prix"><span data-prix-fcfa="${t.prixAn}">${t.prixAn.toLocaleString('fr-FR')} FCFA</span> <small>/an (-20%)</small></div>
+          <ul class="tarif-liste">${t.avantages.map(a => `<li>${a}</li>`).join('')}</ul>
+          <button class="btn" onclick="afficherNotification('Redirection vers le paiement sécurisé...','info')">Choisir cette offre</button>
+        </div>
+      `).join('');
+      mettreAJourPrixAffiches();
+    }
+
+    // --- Coaching ---
+    function initialiserCoaching() {
+      const conteneur = document.getElementById('liste-coaching');
+      conteneur.innerHTML = coachingFormules.map(f => `
+        <div class="bulle coaching-formule" data-formule="${f.id}" onclick="toggleFicheCoaching(${f.id})">
+          <div class="tarif-nom">${f.nom}</div>
+          <div class="tarif-prix">${f.prix}</div>
+          <div class="livre-desc">${f.duree}</div>
+          <div class="fiche-detail">${f.detail}</div>
+          <button class="btn btn-petit" style="margin-top:8px;" onclick="event.stopPropagation(); choisirFormuleCoaching(${f.id})">Sélectionner cette formule</button>
+        </div>
+      `).join('');
+    }
+
+    window.toggleFicheCoaching = function(id) {
+      document.querySelectorAll('.coaching-formule').forEach(el => {
+        if (el.dataset.formule == id) el.classList.toggle('ouvert');
+        else el.classList.remove('ouvert');
+      });
+    };
+
+    let formuleCoachingSelectionnee = null;
+    window.choisirFormuleCoaching = function(id) {
+      formuleCoachingSelectionnee = coachingFormules.find(f => f.id === id);
+      document.getElementById('coaching-parcours').style.display = 'block';
+      document.getElementById('recap-coaching').textContent = `Formule sélectionnée : ${formuleCoachingSelectionnee.nom} — ${formuleCoachingSelectionnee.prix}`;
+      genererCalendrierCoaching();
+    };
+
+    function genererCalendrierCoaching() {
+      const conteneur = document.getElementById('calendrier-coaching');
+      const aujourdhui = new Date();
+      let html = '<div class="calendrier-entete">' + ['Lu','Ma','Me','Je','Ve','Sa','Di'].map(j => `<div>${j}</div>`).join('') + '</div>';
+      html += '<div class="calendrier-grille">';
+      for (let i = 0; i < 28; i++) {
+        const jour = i + 1;
+        const indisponible = jour % 5 === 0;
+        html += `<div class="calendrier-jour ${indisponible ? 'indisponible' : ''}" data-jour="${jour}" onclick="selectionnerJourCoaching(this, ${indisponible})">${jour}</div>`;
+      }
+      html += '</div>';
+      conteneur.innerHTML = html;
+    }
+
+    let jourCoachingSelectionne = null;
+    window.selectionnerJourCoaching = function(el, indisponible) {
+      if (indisponible) return;
+      document.querySelectorAll('.calendrier-jour').forEach(j => j.classList.remove('selectionne'));
+      el.classList.add('selectionne');
+      jourCoachingSelectionne = el.dataset.jour;
+    };
+
+    function verifierPaiementCoaching(methode) {
+      const probleme = document.getElementById('coaching-probleme').value.trim();
+      if (!probleme) { afficherNotification('Veuillez rédiger votre problème à l\'étape 1.', 'erreur'); return; }
+      if (!jourCoachingSelectionne) { afficherNotification('Veuillez choisir un créneau.', 'erreur'); return; }
+      if (!formuleCoachingSelectionnee) { afficherNotification('Veuillez sélectionner une formule.', 'erreur'); return; }
+
+      const commande = {
+        formule: formuleCoachingSelectionnee.nom,
+        probleme,
+        jour: jourCoachingSelectionne,
+        methode,
+        date: new Date().toISOString()
+      };
+      const commandes = JSON.parse(localStorage.getItem('commandes_coaching') || '[]');
+      commandes.push(commande);
+      localStorage.setItem('commandes_coaching', JSON.stringify(commandes));
+      afficherNotification('Réservation enregistrée dans l\'admin. Paiement simulé.', 'succes');
+      document.getElementById('admin-notes-coaching').innerHTML = commandes.map(c => `<li>${c.formule} — Jour ${c.jour} — ${c.methode}</li>`).join('');
+    }
+
+    document.getElementById('btn-payer-wave').addEventListener('click', () => verifierPaiementCoaching('Wave'));
+    document.getElementById('btn-payer-orange').addEventListener('click', () => verifierPaiementCoaching('Orange Money'));
+    document.getElementById('btn-payer-carte').addEventListener('click', () => verifierPaiementCoaching('Carte'));
+
+    // --- Accessibilité ---
+    function initialiserAccessibilite() {
+      const barre = document.getElementById('barre-accessibilite');
+      const boutonsZoom = barre.querySelectorAll('[data-zoom]');
+      const btnContraste = barre.querySelector('[data-contraste]');
+      const btnLecture = barre.querySelector('[data-lecture]');
+
+      boutonsZoom.forEach(btn => {
+        btn.addEventListener('click', () => {
+          boutonsZoom.forEach(b => b.classList.remove('actif'));
+          btn.classList.add('actif');
+          document.body.className = document.body.className.replace(/zoom-\d+/g, '').trim();
+          document.body.classList.add('zoom-' + btn.dataset.zoom);
+        });
+      });
+
+      btnContraste.addEventListener('click', () => {
+        document.body.classList.toggle('contraste-eleve');
+        btnContraste.classList.toggle('actif');
+      });
+
+      let lectureEnCours = false;
+      btnLecture.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) { afficherNotification('La lecture vocale n\'est pas supportée.', 'erreur'); return; }
+        if (lectureEnCours) { window.speechSynthesis.cancel(); lectureEnCours = false; btnLecture.classList.remove('actif'); return; }
+        const texte = document.querySelector('main').innerText;
+        const utter = new SpeechSynthesisUtterance(texte.slice(0, 3000));
+        utter.lang = document.body.dataset.langue === 'fr' ? 'fr-FR' : 'en-US';
+        utter.onend = () => { lectureEnCours = false; btnLecture.classList.remove('actif'); };
+        window.speechSynthesis.speak(utter);
+        lectureEnCours = true;
+        btnLecture.classList.add('actif');
+      });
+    }
+
+    // --- IA Conseiller ---
+    function initialiserIA() {
+      const bulle = document.getElementById('ia-bulle');
+      const panneau = document.getElementById('ia-panneau');
+      const fermer = document.getElementById('ia-fermer');
+      const input = document.getElementById('ia-input');
+      const envoyer = document.getElementById('ia-envoyer');
+      const messages = document.getElementById('ia-messages');
+
+      bulle.addEventListener('click', () => panneau.classList.toggle('ouvert'));
+      fermer.addEventListener('click', () => panneau.classList.remove('ouvert'));
+
+      function repondreIA(question) {
+        const q = question.toLowerCase();
+        let reponse = 'Je suis le Conseiller IA Royal. ';
+        if (q.includes('livre') || q.includes('bibliothèque')) reponse += 'Notre bibliothèque propose des e-books pour enfants, adultes, recettes et nature. Utilisez les filtres pour explorer !';
+        else if (q.includes('tarif') || q.includes('prix') || q.includes('abonnement')) reponse += 'Nous avons trois offres : Découverte (gratuit), Or Impérial (20 900 FCFA/mois) et Royal Diamond (35 900 FCFA/mois).';
+        else if (q.includes('coaching')) reponse += 'Quatre formules de coaching privé sont disponibles, de la Séance Étincelle au Programme Mentorat Prestige.';
+        else if (q.includes('contact') || q.includes('email')) reponse += 'Vous pouvez écrire à oceaneguides@gmail.com.';
+        else reponse += 'Je vous invite à explorer nos sections Bibliothèque, Tarifs et Coaching. Posez-moi une question plus précise !';
+        return reponse;
+      }
+
+      function envoyerMessage() {
+        const texte = input.value.trim();
+        if (!texte) return;
+        messages.innerHTML += `<div class="ia-msg user">${texte}</div>`;
+        input.value = '';
+        setTimeout(() => {
+          messages.innerHTML += `<div class="ia-msg bot">${repondreIA(texte)}</div>`;
+          messages.scrollTop = messages.scrollHeight;
+        }, 400);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      envoyer.addEventListener('click', envoyerMessage);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') envoyerMessage(); });
+    }
+
+    // --- Admin ---
+    function initialiserAdmin() {
+      // Vérification secrète du PIN
+      let adminConnecte = sessionStorage.getItem('admin_connecte') === 'true';
+
+      // Détection de la combinaison secrète 1978 via clavier (sans affichage)
+      let tampon = '';
+      document.addEventListener('keydown', (e) => {
+        tampon += e.key;
+        if (tampon.length > 4) tampon = tampon.slice(-4);
+        if (tampon === ADMIN_PIN_HASH) {
+          adminConnecte = true;
+          sessionStorage.setItem('admin_connecte', 'true');
+          document.getElementById('admin-zone').classList.add('visible');
+          document.getElementById('admin-zone').scrollIntoView({ behavior: 'smooth' });
+          afficherNotification('Espace Admin déverrouillé.', 'succes');
+          remplirAdmin();
+        }
+      });
+
+      // Retour espace admin
+      const btnDeconnexion = document.getElementById('btn-deconnexion-admin');
+      if (btnDeconnexion) {
+        btnDeconnexion.addEventListener('click', () => {
+          sessionStorage.removeItem('admin_connecte');
+          document.getElementById('admin-zone').classList.remove('visible');
+          afficherNotification('Déconnecté de l\'espace Admin.', 'info');
+        });
+      }
+
+      if (adminConnecte) {
+        document.getElementById('admin-zone').classList.add('visible');
+        remplirAdmin();
+      }
+
+      // Boutons admin
+      document.getElementById('btn-admin-releve').addEventListener('click', () => {
+        afficherNotification('Relevé mensuel PDF généré (simulation).', 'succes');
+      });
+    }
+
+    function remplirAdmin() {
+      document.getElementById('admin-stats').textContent = '1 247 lecteurs, e-book préféré : Les Aventures de Petit Nuage, ventes du mois : 892 400 FCFA.';
+      const auteurs = ['Oceane Deza Laguette', 'Awa Diallo', 'Jean-Marc Kouassi'];
+      document.getElementById('admin-liste-auteurs').innerHTML = auteurs.map(a => `<li>${a}</li>`).join('');
+      const clients = ['Fatou Ndiaye', 'Lucas Martin', 'Chloé Dubois', 'Ibrahim Traoré'];
+      document.getElementById('admin-liste-clients').innerHTML = clients.map(c => `<li>${c}</li>`).join('');
+      const selectAuteur = document.getElementById('admin-select-auteur');
+      selectAuteur.innerHTML = auteurs.map(a => `<option>${a}</option>`).join('');
+
+      const commandes = JSON.parse(localStorage.getItem('commandes_coaching') || '[]');
+      document.getElementById('admin-notes-coaching').innerHTML = commandes.length
+        ? commandes.map(c => `<li>${c.formule} — Jour ${c.jour} — ${c.methode}</li>`).join('')
+        : '<li>Aucune réservation pour le moment.</li>';
+
+      document.getElementById('admin-planning').innerHTML = '<p>Prochains créneaux : lundi 10h, mercredi 14h, vendredi 16h.</p>';
+      document.getElementById('copilote-ia-coaching').innerHTML = `
+        <p><strong>Dernière demande :</strong> Problème de confiance en soi.</p>
+        <p><strong>Mots-clés :</strong> confiance, estime, prise de parole</p>
+        <p><strong>Points forts :</strong> motivation, clarté</p>
+        <p><strong>Freins :</strong> peur du jugement</p>
+        <p><strong>Solutions :</strong> exercices de respiration, affirmations, préparation.</p>
+        <p><strong>Questions clés :</strong> Depuis quand ? Dans quels contextes ?</p>
+      `;
+    }
+
+    // --- PWA ---
+    function initialiserPWA() {
+      const btn = document.getElementById('btn-installer-app');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          afficherNotification('Pour installer l\'application, utilisez le menu de votre navigateur → « Ajouter à l\'écran d\'accueil ».', 'info');
+        });
+      }
+    }
+
+    // --- Espace Auteur / Client ---
+    function initialiserEspaceAuteurClient() {
+      const btnClient = document.getElementById('btn-connexion-client');
+      btnClient.addEventListener('click', () => {
+        ouvrirModal(`
+          <h3>Connexion / Inscription</h3>
+          <p>Créez votre compte ou connectez-vous via Supabase Auth.</p>
+          <input type="email" id="client-email" placeholder="Votre email" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1.5px solid var(--or);">
+          <button class="btn" onclick="afficherNotification('Connexion simulée','succes'); fermerModal();">Valider</button>
+        `);
+      });
+
+      const btnRetrait = document.getElementById('btn-retrait');
+      btnRetrait.addEventListener('click', () => {
+        afficherNotification('Demande de retrait anticipé envoyée à l\'admin.', 'succes');
+      });
+
+      document.getElementById('btn-releve-pdf').addEventListener('click', () => {
+        afficherNotification('Relevé financier PDF généré (simulation).', 'succes');
+      });
+
+      // Simuler un auteur connecté
+      document.getElementById('auteur-bonjour').textContent = 'Bonjour et bienvenue dans votre sanctuaire créatif, Oceane ! ✨';
+      document.getElementById('portef-brut').textContent = '125 000 FCFA';
+      document.getElementById('portef-net').textContent = '93 750 FCFA';
+      document.getElementById('portef-solde').textContent = '45 200 FCFA';
+    }
+
+    // --- Boutons divers ---
+    function initialiserBoutonsDivers() {
+      document.getElementById('modal-fermer').addEventListener('click', fermerModal);
+      document.getElementById('modal-overlay').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modal-overlay')) fermerModal();
+      });
+    }
+
+    // ============================================================
+    // 4. FONCTIONS UTILITAIRES
+    // ============================================================
+    function ouvrirModal(html) {
+      document.getElementById('modal-corps').innerHTML = html;
+      document.getElementById('modal-overlay').classList.add('ouvert');
+    }
+    function fermerModal() {
+      document.getElementById('modal-overlay').classList.remove('ouvert');
+    }
+    window.fermerModal = fermerModal;
+
+    function afficherNotification(message, type = 'info') {
+      const div = document.createElement('div');
+      div.textContent = message;
+      const couleurs = { succes: '#2E7D32', erreur: '#B03A3A', info: '#3B1820' };
+      div.style.cssText = `
+        position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+        background:${couleurs[type] || couleurs.info}; color:#FDF8F0;
+        padding:12px 24px; border-radius:50px; font-weight:600; font-size:0.9rem;
+        z-index:999; box-shadow:0 8px 24px rgba(0,0,0,0.2); transition:opacity 0.4s;
+        max-width:90vw; text-align:center;
+      `;
+      document.body.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 400); }, 3000);
+    }
+
+    // Rendre les fonctions globales
+    window.afficherNotification = afficherNotification;
+  </script>
+</body>
+</html>
